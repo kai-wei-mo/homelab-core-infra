@@ -56,6 +56,9 @@ spec:
         - protocol: TCP
           port: 443
     - to:
+        # asus-scar-15 (k3s API / Traefik)
+        - ipBlock:
+            cidr: 100.117.142.122/32
         # xps-13-9310
         - ipBlock:
             cidr: 100.112.46.91/32

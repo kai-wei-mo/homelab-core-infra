@@ -15,3 +15,11 @@ spec:
   hostPath:
     path: /var/lib/immich
     type: DirectoryOrCreate
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values:
+                - xps-13-9310

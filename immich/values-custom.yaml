@@ -1,4 +1,6 @@
 defaultPodOptions:
+  nodeSelector:
+    kubernetes.io/hostname: xps-13-9310
   securityContext:
     runAsNonRoot: true
     runAsUser: 1000
