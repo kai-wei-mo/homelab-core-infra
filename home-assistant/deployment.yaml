@@ -19,6 +19,8 @@ spec:
     spec:
       serviceAccountName: home-assistant
       automountServiceAccountToken: false
+      nodeSelector:
+        chaewon.io/machine: mac-mini-i5
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
@@ -99,7 +101,7 @@ spec:
       volumes:
         - name: config
           persistentVolumeClaim:
-            claimName: home-assistant
+            claimName: home-assistant-mac-mini-i5
         - name: casc
           configMap:
             name: home-assistant-casc
