@@ -1,0 +1,135 @@
+rest_command:
+  strip_light_control:
+    url: https://openapi.api.govee.com/router/api/v1/device/control
+    method: post
+    content_type: application/json
+    headers:
+      Govee-API-Key: !env_var GOVEE_API_KEY
+    payload: >-
+      {{ {
+        'requestId': now().timestamp() | string,
+        'payload': {
+          'sku': 'H6110',
+          'device': device_id,
+          'capability': {'type': 'devices.capabilities.' ~ capability, 'instance': instance, 'value': value}
+        }
+      } | to_json }}
+  strip_light_state:
+    url: https://openapi.api.govee.com/router/api/v1/device/state
+    method: post
+    content_type: application/json
+    headers:
+      Govee-API-Key: !env_var GOVEE_API_KEY
+    payload: >-
+      {{ {
+        'requestId': now().timestamp() | string,
+        'payload': {'sku': 'H6110', 'device': device_id}
+      } | to_json }}
+
+script:
+  strip_light_send:
+    alias: Send a command to the strip light
+    mode: queued
+    fields:
+      capability:
+        required: true
+        selector:
+          text:
+      instance:
+        required: true
+        selector:
+          text:
+      value:
+        required: true
+        selector:
+          number:
+            min: 0
+            max: 16777215
+    sequence:
+      - action: rest_command.strip_light_control
+        data:
+          device_id: !env_var GOVEE_DEVICE_ID
+          capability: "{{ capability }}"
+          instance: "{{ instance }}"
+          value: "{{ value | int }}"
+        response_variable: govee_reply
+      - if: "{{ govee_reply.status != 200 or govee_reply.content.code | default(200) != 200 }}"
+        then:
+          - stop: Govee did not accept the command
+            error: true
+      - event: strip_light_command_sent
+
+automation:
+  - id: strip_light_refresh
+    alias: Refresh the strip light after a command
+    mode: restart
+    triggers:
+      - trigger: event
+        event_type: strip_light_command_sent
+    actions:
+      - delay:
+          seconds: 1
+      - event: strip_light_refresh_due
+      - delay:
+          seconds: 2
+      - event: strip_light_refresh_due
+
+template:
+  - triggers:
+      - trigger: homeassistant
+        event: start
+      - trigger: event
+        event_type: event_template_reloaded
+      - trigger: event
+        event_type: strip_light_refresh_due
+      - trigger: time_pattern
+        minutes: /1
+    actions:
+      - action: rest_command.strip_light_state
+        data:
+          device_id: !env_var GOVEE_DEVICE_ID
+        response_variable: govee_reply
+        continue_on_error: true
+      - variables:
+          readings: >-
+            {% set found = namespace(values={}) %}
+            {% if govee_reply is defined and govee_reply.status == 200 and govee_reply.content is mapping %}
+              {% for capability in (govee_reply.content.payload | default({})).capabilities | default([]) %}
+                {% set found.values = dict(found.values, **{capability.instance: capability.state.value}) %}
+              {% endfor %}
+            {% endif %}
+            {{ found.values }}
+    light:
+      - name: Strip Light
+        unique_id: govee_h6110_strip_light
+        default_entity_id: light.strip_light
+        availability: "{{ readings.online | default(false) and readings.powerSwitch is defined }}"
+        state: "{{ readings.powerSwitch | default(0) | int(0) == 1 }}"
+        level: "{{ (readings.brightness | default(100) | int(100) * 255 / 100) | round | int }}"
+        rgb: >-
+          {% set color = readings.colorRgb | default(16777215) | int(16777215) %}
+          {{ (color // 65536, color // 256 % 256, color % 256) }}
+        turn_on:
+          - action: script.strip_light_send
+            data:
+              capability: on_off
+              instance: powerSwitch
+              value: 1
+        turn_off:
+          - action: script.strip_light_send
+            data:
+              capability: on_off
+              instance: powerSwitch
+              value: 0
+        set_level:
+          - action: script.strip_light_send
+            data:
+              capability: range
+              instance: brightness
+              value: "{{ [1, (brightness * 100 / 255) | round | int] | max }}"
+        set_rgb:
+          - action: script.strip_light_send
+            data:
+              capability: color_setting
+              instance: colorRgb
+              value: "{{ r * 65536 + g * 256 + b }}"

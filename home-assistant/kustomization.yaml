@@ -4,12 +4,14 @@ kind: Kustomization
 namespace: home-assistant
 
 resources:
-  - serviceaccount.yaml
-  - pvc.yaml
   - deployment.yaml
-  - service.yaml
   - ingress.yaml
   - networkpolicy.yaml
+  - pvc.yaml
+  - sealed-govee.yaml
+  - service.yaml
+  - serviceaccount.yaml
+  - whisper.yaml
 
 configMapGenerator:
   - name: home-assistant-casc
@@ -17,7 +19,11 @@ configMapGenerator:
       - configuration.yaml=config/configuration.yaml
   - name: home-assistant-packages
     files:
+      - goodnight.yaml=config/packages/goodnight.yaml
+      - lights.yaml=config/packages/lights.yaml
+      - strip_light.yaml=config/packages/strip_light.yaml
       - thinkcentre.yaml=config/packages/thinkcentre.yaml
+      - weather.yaml=config/packages/weather.yaml
   - name: home-assistant-dashboards
     files:
       - homelab.yaml=config/dashboards/homelab.yaml

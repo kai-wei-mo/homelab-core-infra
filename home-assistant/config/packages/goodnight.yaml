@@ -1,0 +1,53 @@
+script:
+  goodnight:
+    alias: Goodnight
+    description: >-
+      Use when Kai Wei says goodnight or is going to bed. Turns off every light.
+      Say the returned reply back word for word.
+    icon: mdi:weather-night
+    sequence:
+      - action: light.turn_off
+        target:
+          entity_id: "{{ states.light | rejectattr('entity_id', 'search', 'yae_miko_led') | map(attribute='entity_id') | list }}"
+        continue_on_error: true
+      - wait_template: "{{ states.light | rejectattr('entity_id', 'search', 'yae_miko_led') | rejectattr('state', 'eq', 'off') | list | count == 0 }}"
+        timeout:
+          seconds: 5
+      - variables:
+          lights_still_on: >-
+            {{ states.light | rejectattr('entity_id', 'search', 'yae_miko_led') | rejectattr('state', 'eq', 'off') | map(attribute='name') | list }}
+          sweet_messages:
+            - Close your eyes now. Tomorrow's mischief can wait.
+            - Dream of something pleasant.
+            - Even you deserve a little beauty sleep.
+            - I'll be here when you wake.
+            - Leave your worries with me tonight.
+            - May your dreams be more entertaining than your day.
+            - No more adventures for tonight, understood?
+            - Now, now. Put that clever little mind to rest.
+            - Off to bed with you.
+            - Rest up, little one. The shrine is in good hands.
+            - Sleep well.
+            - Sweet dreams.
+            - Until tomorrow, my little troublemaker.
+            - You've done enough for today, dear.
+          goodnight_result:
+            reply: >-
+              Goodnight, Kai Wei. {{ sweet_messages | random }}
+              {%- if lights_still_on %} I couldn't turn off {{ lights_still_on | join(' or ') }}, though.{% endif %}
+      - stop: Goodnight finished
+        response_variable: goodnight_result
+
+automation:
+  - id: goodnight_sentence
+    alias: Goodnight when asked
+    mode: queued
+    triggers:
+      - trigger: conversation
+        command:
+          - "(goodnight|good night) [yae] [miko]"
+          - "[i'm|i am] going to (bed|sleep) [now]"
+    actions:
+      - action: script.goodnight
+        response_variable: goodnight_result
+      - set_conversation_response: "{{ goodnight_result.reply }}"

@@ -48,6 +48,9 @@ spec:
               value: /tmp
             - name: UV_SYSTEM_PYTHON
               value: "false"
+          envFrom:
+            - secretRef:
+                name: govee
           ports:
             - name: http
               containerPort: 8123

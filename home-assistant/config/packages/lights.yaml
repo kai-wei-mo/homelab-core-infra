@@ -1,0 +1,30 @@
+automation:
+  - id: all_lights_sentence
+    alias: All lights when asked
+    mode: queued
+    triggers:
+      - trigger: conversation
+        id: turn_on
+        command:
+          - "(turn|switch) on [all] [of] [the|my] lights"
+          - "(turn|switch) [the|my] lights on"
+          - "lights on"
+      - trigger: conversation
+        id: turn_off
+        command:
+          - "(turn|switch) off [all] [of] [the|my] lights"
+          - "(turn|switch) [the|my] lights off"
+          - "lights off"
+    actions:
+      - action: "light.{{ trigger.id }}"
+        target:
+          entity_id: "{{ states.light | rejectattr('entity_id', 'search', 'yae_miko_led') | map(attribute='entity_id') | list }}"
+        continue_on_error: true
+      - variables:
+          wanted_state: "{{ 'on' if trigger.id == 'turn_on' else 'off' }}"
+      - wait_template: "{{ states.light | rejectattr('entity_id', 'search', 'yae_miko_led') | rejectattr('state', 'eq', wanted_state) | list | count == 0 }}"
+        timeout:
+          seconds: 5
+      - set_conversation_response: >-
+          {% set missed = states.light | rejectattr('entity_id', 'search', 'yae_miko_led') | rejectattr('state', 'eq', wanted_state) | map(attribute='name') | list %}
+          {{ "I couldn't turn " ~ wanted_state ~ " " ~ missed | join(' or ') ~ "." if missed else "Lights " ~ wanted_state ~ "." }}

@@ -1,0 +1,97 @@
+script:
+  get_weather:
+    alias: Get the weather
+    description: >-
+      Use for any question about the weather at home, now, today or tomorrow.
+      Answer only from the returned reply.
+    icon: mdi:weather-partly-cloudy
+    fields:
+      day:
+        description: Which weather to report. Use now unless a day was named.
+        required: true
+        selector:
+          select:
+            options:
+              - now
+              - today
+              - tomorrow
+    sequence:
+      - variables:
+          weather_source: "{{ states.weather | map(attribute='entity_id') | first | default('') }}"
+      - if: "{{ weather_source == '' or not has_value(weather_source) }}"
+        then:
+          - variables:
+              weather_result:
+                reply: I can't reach the weather service right now.
+          - stop: No weather available
+            response_variable: weather_result
+      - action: weather.get_forecasts
+        target:
+          entity_id: "{{ weather_source }}"
+        data:
+          type: daily
+        response_variable: forecast_reply
+      - variables:
+          condition_words:
+            clear-night: clear
+            cloudy: cloudy
+            exceptional: unusual
+            fog: foggy
+            hail: hailing
+            lightning: stormy
+            lightning-rainy: stormy with rain
+            partlycloudy: partly cloudy
+            pouring: pouring rain
+            rainy: rainy
+            snowy: snowy
+            snowy-rainy: sleety
+            sunny: sunny
+            windy: windy
+            windy-variant: windy and cloudy
+          requested_date: "{{ (now() + timedelta(days=1 if day == 'tomorrow' else 0)).date() | string }}"
+          forecast: >-
+            {% set matches = namespace(day={}) %}
+            {% for entry in forecast_reply[weather_source].forecast %}
+              {% if (entry.datetime | as_datetime | as_local).date() | string == requested_date %}
+                {% set matches.day = entry %}
+              {% endif %}
+            {% endfor %}
+            {{ matches.day }}
+          weather_result:
+            reply: >-
+              {% if day == 'now' %}
+                It's {{ state_attr(weather_source, 'temperature') | round }} degrees and {{ condition_words.get(states(weather_source), states(weather_source)) }}.
+              {% elif forecast %}
+                {{ day | capitalize }} looks {{ condition_words.get(forecast.condition, forecast.condition) }}, with a high of {{ forecast.temperature | round }}
+                {%- if forecast.templow is defined and forecast.templow is not none %} and a low of {{ forecast.templow | round }}{% endif %}.
+              {% else %}
+                I don't have a forecast for {{ day }}.
+              {% endif %}
+      - stop: Weather finished
+        response_variable: weather_result
+
+automation:
+  - id: weather_sentence
+    alias: Weather when asked
+    mode: queued
+    triggers:
+      - trigger: conversation
+        id: now
+        command:
+          - "(what's|what is|how's|how is) the weather [like] [right now|now|outside]"
+      - trigger: conversation
+        id: today
+        command:
+          - "(what's|what is|how's|how is) the (weather|forecast) [like] [for] today"
+          - "(what's|what is) the forecast"
+      - trigger: conversation
+        id: tomorrow
+        command:
+          - "(what's|what is|how's|how is) the (weather|forecast) [like] [going to be] [for] tomorrow"
+          - "what will the weather be [like] tomorrow"
+    actions:
+      - action: script.get_weather
+        data:
+          day: "{{ trigger.id }}"
+        response_variable: weather_result
+      - set_conversation_response: "{{ weather_result.reply }}"
