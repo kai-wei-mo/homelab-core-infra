@@ -55,3 +55,16 @@ spec:
           port: 80
         - protocol: TCP
           port: 443
+    - to:
+        # kwm-xps-13-9310
+        - ipBlock:
+            cidr: 100.112.46.91/32
+        # mac-mini-i5 (voice assistant microphone)
+        - ipBlock:
+            cidr: 100.102.42.30/32
+        # thinkcentre-m93p
+        - ipBlock:
+            cidr: 100.90.73.64/32
+      ports:
+        - protocol: TCP
+          port: 6053
