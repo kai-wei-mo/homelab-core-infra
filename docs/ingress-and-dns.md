@@ -5,7 +5,7 @@ This repo uses **Traefik** for most ingresses (grafana, health, jellyfin, promet
 ## Hostname scheme
 
 - **`*.home.chaewon.io` — tailnet-only.** A public wildcard A record at Cloudflare
-  (`*.home` → the k3s node's Tailscale IP, `100.112.46.91`, DNS only / grey cloud)
+  (`*.home` → the k3s node's Tailscale IP, `100.117.142.122`, DNS only / grey cloud)
   resolves everywhere, but the IP is only reachable from devices on the tailnet.
   No local DNS server or `/etc/hosts` entries needed.
 - **`health.chaewon.io`, `immich.chaewon.io`,
@@ -47,7 +47,7 @@ kubectl get pods -A -l app.kubernetes.io/name=traefik
    node's Tailscale IP (from the wildcard record). If not, check the Cloudflare
    DNS record.
 2. **Reachability:** the client must be on the tailnet (Tailscale connected).
-   `tailscale ping xps-13-9310` to confirm.
+   `tailscale ping asus-scar-15` to confirm.
 3. **Routing:** `kubectl get ingress -A` must show the host. Ingress only routes
    traffic that already reaches the cluster; the Tailscale IP lands on the node,
    where Traefik listens on 80/443.
