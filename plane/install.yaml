@@ -303,6 +303,8 @@ spec:
           limits:
             memory: "100Mi"
             cpu: "500m"
+      nodeSelector:
+        kubernetes.io/hostname: asus-scar-15
       serviceAccount: plane-srv-account
       serviceAccountName: plane-srv-account
 ---
@@ -370,6 +372,8 @@ spec:
           periodSeconds: 10
           successThreshold: 1
           timeoutSeconds: 1
+      nodeSelector:
+        kubernetes.io/hostname: asus-scar-15
       serviceAccount: plane-srv-account
       serviceAccountName: plane-srv-account
 ---
@@ -428,6 +432,8 @@ spec:
           - secretRef:
               name: plane-doc-store-secrets
               optional: false
+      nodeSelector:
+        kubernetes.io/hostname: asus-scar-15
       serviceAccount: plane-srv-account
       serviceAccountName: plane-srv-account
 ---
@@ -481,6 +487,8 @@ spec:
           - secretRef:
               name: plane-live-secrets
               optional: false
+      nodeSelector:
+        kubernetes.io/hostname: asus-scar-15
       serviceAccount: plane-srv-account
       serviceAccountName: plane-srv-account
 ---
@@ -525,6 +533,8 @@ spec:
           limits:
             memory: "200Mi"
             cpu: "500m"
+      nodeSelector:
+        kubernetes.io/hostname: asus-scar-15
       serviceAccount: plane-srv-account
       serviceAccountName: plane-srv-account
 ---
@@ -569,6 +579,8 @@ spec:
           limits:
             memory: "100Mi"
             cpu: "500m"
+      nodeSelector:
+        kubernetes.io/hostname: asus-scar-15
       serviceAccount: plane-srv-account
       serviceAccountName: plane-srv-account
 ---
@@ -627,6 +639,8 @@ spec:
           - secretRef:
               name: plane-doc-store-secrets
               optional: false
+      nodeSelector:
+        kubernetes.io/hostname: asus-scar-15
       serviceAccount: plane-srv-account
       serviceAccountName: plane-srv-account
 ---
@@ -677,6 +691,8 @@ spec:
         - mountPath: /data
           name: pvc-plane-minio-vol
           subPath: ''
+      nodeSelector:
+        kubernetes.io/hostname: asus-scar-15
       serviceAccount: plane-srv-account
       serviceAccountName: plane-srv-account
   volumeClaimTemplates:
@@ -738,6 +754,8 @@ spec:
         - mountPath: /var/lib/postgresql/data
           name: pvc-plane-pgdb-vol
           subPath: ''
+      nodeSelector:
+        kubernetes.io/hostname: asus-scar-15
       serviceAccount: plane-srv-account
       serviceAccountName: plane-srv-account
   volumeClaimTemplates:
@@ -797,6 +815,8 @@ spec:
         - mountPath: /var/lib/rabbitmq
           name: pvc-plane-rabbitmq-vol
           subPath: ''
+      nodeSelector:
+        kubernetes.io/hostname: asus-scar-15
       serviceAccount: plane-srv-account
       serviceAccountName: plane-srv-account
   volumeClaimTemplates:
@@ -854,6 +874,8 @@ spec:
         - mountPath: /data
           name: pvc-plane-redis-vol
           subPath: ''
+      nodeSelector:
+        kubernetes.io/hostname: asus-scar-15
       serviceAccount: plane-srv-account
       serviceAccountName: plane-srv-account
   volumeClaimTemplates:
@@ -915,6 +937,8 @@ spec:
               name:  plane-doc-store-secrets
               optional: false
       restartPolicy: OnFailure
+      nodeSelector:
+        kubernetes.io/hostname: asus-scar-15
       serviceAccount: plane-srv-account
       serviceAccountName: plane-srv-account
 ---
@@ -959,6 +983,8 @@ spec:
           image: docker.io/pgsty/mc:RELEASE.2026-09-16T00-00-00Z@sha256:cfc83108c3abb371f8fb84d99c1fdc88f8c237e022409b0081fb7c0a3be634dd
           imagePullPolicy: IfNotPresent
           name: plane-minio-bucket
+      nodeSelector:
+        kubernetes.io/hostname: asus-scar-15
       serviceAccount: plane-srv-account
       serviceAccountName: plane-srv-account
       terminationGracePeriodSeconds: 120
