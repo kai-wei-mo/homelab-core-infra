@@ -22,7 +22,7 @@ spec:
             - key: kubernetes.io/hostname
               operator: In
               values:
-                - kwm-xps-13-9310
+                - xps-13-9310
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim

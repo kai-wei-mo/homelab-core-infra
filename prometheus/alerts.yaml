@@ -81,7 +81,7 @@ spec:
     - name: node
       rules:
         - alert: NodeNotReady
-          expr: kube_node_status_condition{condition="Ready", status="true", node=~"kwm-xps-13-9310|mac-mini-i5"} == 0
+          expr: kube_node_status_condition{condition="Ready", status="true", node=~"xps-13-9310|mac-mini-i5"} == 0
           for: 5m
           labels:
             severity: high
