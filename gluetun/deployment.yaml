@@ -25,7 +25,7 @@ spec:
                   - key: chaewon.io/machine
                     operator: NotIn
                     values:
-                      - xps13-9350  # node already fulltunnels using the same VPN
+                      - xps-13-9310  # node already fulltunnels using the same VPN
       securityContext:
         fsGroup: 0
       containers:

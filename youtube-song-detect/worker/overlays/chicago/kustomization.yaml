@@ -29,7 +29,7 @@ patches:
       - op: add
         path: /spec/template/spec/nodeSelector
         value:
-          chaewon.io/machine: xps13-9350
+          chaewon.io/machine: xps-13-9310
       - op: add
         path: /spec/template/spec/tolerations
         value:

@@ -47,7 +47,7 @@ kubectl get pods -A -l app.kubernetes.io/name=traefik
    node's Tailscale IP (from the wildcard record). If not, check the Cloudflare
    DNS record.
 2. **Reachability:** the client must be on the tailnet (Tailscale connected).
-   `tailscale ping xps13-9350` to confirm.
+   `tailscale ping xps-13-9310` to confirm.
 3. **Routing:** `kubectl get ingress -A` must show the host. Ingress only routes
    traffic that already reaches the cluster; the Tailscale IP lands on the node,
    where Traefik listens on 80/443.

@@ -13,6 +13,6 @@ spec:
   scheme: HTTP
   staticConfigs:
     - labels:
-        hostname: xps13-9350
+        hostname: xps-13-9310
       targets:
         - 100.112.46.91:9633
