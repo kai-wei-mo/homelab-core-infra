@@ -1,0 +1,61 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ip-test-via-gluetun
+  labels:
+    app.kubernetes.io/name: gluetun-ip-test
+    gluetun-ip-test: via-proxy
+spec:
+  ttlSecondsAfterFinished: 86400
+  backoffLimit: 3
+  activeDeadlineSeconds: 180
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: gluetun-ip-test
+        gluetun-ip-test: via-proxy
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: curl
+          image: docker.io/curlimages/curl:8.11.1
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - |
+              set -e
+              echo "whats my ip"
+              curl -fsS --max-time 90 --proxy http://gluetun:8888 https://api.ipify.org
+              echo
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ip-test-direct
+  labels:
+    app.kubernetes.io/name: gluetun-ip-test
+    gluetun-ip-test: direct
+spec:
+  ttlSecondsAfterFinished: 86400
+  backoffLimit: 3
+  activeDeadlineSeconds: 120
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: gluetun-ip-test
+        gluetun-ip-test: direct
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: curl
+          image: docker.io/curlimages/curl:8.11.1
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - |
+              set -e
+              echo "whats my ip"
+              curl -fsS --max-time 60 https://api.ipify.org
+              echo

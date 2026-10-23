@@ -16,11 +16,20 @@ spec:
       labels:
         app: gluetun
     spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: chaewon.hardware
+                    operator: NotIn
+                    values:
+                      - xps13-9350  # node already fulltunnels using the same VPN
       securityContext:
         fsGroup: 0
       containers:
         - name: gluetun
-          image: docker.io/qmcgaw/gluetun:v3.41.1
+          image: docker.io/qmcgaw/gluetun:v3.41.3
           imagePullPolicy: IfNotPresent
           securityContext:
             capabilities:
@@ -64,6 +73,13 @@ spec:
             periodSeconds: 30
             timeoutSeconds: 5
             failureThreshold: 5
+          readinessProbe:
+            tcpSocket:
+              port: http-proxy
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
       volumes:
         - name: tun
           hostPath:
