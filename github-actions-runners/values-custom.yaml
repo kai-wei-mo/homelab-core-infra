@@ -1,0 +1,14 @@
+githubConfigUrl: https://github.com/kai-wei-mo/github-actions-shared-module
+githubConfigSecret: github-app
+
+runnerScaleSetName: homelab
+
+minRunners: 0
+maxRunners: 3
+
+containerMode:
+  type: dind
+
+controllerServiceAccount:
+  namespace: github-actions-runner-systems
+  name: controller-gha-rs-controller

@@ -1,0 +1,7 @@
+source: oci
+chart: oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set
+version: "0.15.1"
+releaseName: homelab
+namespace: github-actions-runners
+valuesFiles:
+  - values-custom.yaml
