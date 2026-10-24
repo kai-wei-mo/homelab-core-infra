@@ -5,4 +5,5 @@ namespace: github-actions-runners
 
 resources:
   - sealed-github-app.yaml
+  - networkpolicy.yaml
   - install.yaml

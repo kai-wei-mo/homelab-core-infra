@@ -1,6 +1,6 @@
 # github-actions-runners
 
-Ephemeral self-hosted runners. Sealed `github-app` comes from GitHub App `chaewon-actions-runners`.
+Ephemeral self-hosted runners with rootless BuildKit (`BUILDKIT_HOST`). Sealed `github-app` from App `chaewon-actions-runners`.
 
 ## Regenerate `install.yaml`
 

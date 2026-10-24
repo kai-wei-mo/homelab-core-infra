@@ -4,4 +4,5 @@ kind: Kustomization
 namespace: github-actions-runner-systems
 
 resources:
+  - networkpolicy.yaml
   - install.yaml

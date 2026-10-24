@@ -142,7 +142,7 @@ metadata:
     actions.github.com/scale-set-name: homelab
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 3defae62598bd923f32a58f443fcfa83e2abd7dde2511b2ab7f9cf1bb409a89
+    actions.github.com/values-hash: 7e8575b93ca105f2db57489056849613085df24254555d0a4699cf480148cac
     actions.github.com/cleanup-manager-role-binding: homelab-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: homelab-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: homelab-gha-rs-no-permission
@@ -153,6 +153,26 @@ spec:
   runnerScaleSetName: homelab
   maxRunners: 3
   minRunners: 0
+  listenerTemplate:
+    spec:
+      containers:
+      - name: listener
+        resources:
+          limits:
+            cpu: 200m
+            ephemeral-storage: 512Mi
+            memory: 128Mi
+          requests:
+            cpu: 50m
+            ephemeral-storage: 128Mi
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
   listenerConfig:
     scaler:
       burst: 100
@@ -160,67 +180,78 @@ spec:
 
   template:
     spec:
-      restartPolicy: Never
+      automountServiceAccountToken: 
+        false
+      restartPolicy: 
+        Never
       serviceAccountName: homelab-gha-rs-no-permission
       initContainers:
-      - name: init-dind-externals
-        
-        image: ghcr.io/actions/actions-runner:latest
-        command: ["cp"]
-        args: ["-r", "/home/runner/externals/.", "/home/runner/tmpDir/"]
-        volumeMounts:
-          - name: dind-externals
-            mountPath: /home/runner/tmpDir
-      - name: dind
-        image: docker:dind
-        args:
-          - dockerd
-          - --host=unix:///var/run/docker.sock
-          - --group=$(DOCKER_GROUP_GID)
-        env:
-          - name: DOCKER_GROUP_GID
-            value: "123"
-        securityContext:
-          privileged: true
+      - args:
+        - --addr
+        - tcp://127.0.0.1:1234
+        - --oci-worker-no-process-sandbox
+        image: moby/buildkit:v0.35.1-rootless@sha256:7d02292556e66feea6d2d89b7ec143503b57e4f59a4efc6b7ece8547e4d3e5be
+        name: buildkit
+        resources:
+          limits:
+            cpu: "1"
+            ephemeral-storage: 10Gi
+            memory: 2Gi
+          requests:
+            cpu: 250m
+            ephemeral-storage: 2Gi
+            memory: 512Mi
         restartPolicy: Always
+        securityContext:
+          appArmorProfile:
+            type: Unconfined
+          runAsGroup: 1000
+          runAsUser: 1000
+          seccompProfile:
+            type: Unconfined
         startupProbe:
           exec:
             command:
-              - docker
-              - info
-          initialDelaySeconds: 0
+            - buildctl
+            - --addr
+            - tcp://127.0.0.1:1234
+            - debug
+            - workers
           failureThreshold: 24
+          initialDelaySeconds: 0
           periodSeconds: 5
         volumeMounts:
-          - name: work
-            mountPath: /home/runner/_work
-          - name: dind-sock
-            mountPath: /var/run
-          - name: dind-externals
-            mountPath: /home/runner/externals
+        - mountPath: /home/user/.local/share/buildkit
+          name: buildkit-state
       containers:
+      
       - name: runner
-        
         command: 
           - /home/runner/run.sh
         image: 
-          ghcr.io/actions/actions-runner:latest
+          ghcr.io/actions/actions-runner@sha256:6d0b2d80d80f143f77dcb676e50920100bbb547e39e883454d57f45ab8c31300
+        resources: 
+          limits:
+            cpu: "1"
+            ephemeral-storage: 5Gi
+            memory: 2Gi
+          requests:
+            cpu: 250m
+            ephemeral-storage: 1Gi
+            memory: 512Mi
+        securityContext: 
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          runAsUser: 1001
+          seccompProfile:
+            type: RuntimeDefault
         env:
-          - name: DOCKER_HOST
-            value: unix:///var/run/docker.sock
-          - name: RUNNER_WAIT_FOR_DOCKER_IN_SECONDS
-            value: "120"
-        volumeMounts:
-          - name: work
-            mountPath: /home/runner/_work
-          - name: dind-sock
-            mountPath: /var/run
-      
+          - 
+            name: BUILDKIT_HOST
+            value: tcp://127.0.0.1:1234
       volumes:
-      - name: dind-sock
-        emptyDir: {}
-      - name: dind-externals
-        emptyDir: {}
-      
-      - name: work
-        emptyDir: {}
+      - emptyDir: {}
+        name: buildkit-state

@@ -43775,11 +43775,139 @@ metadata:
     app.kubernetes.io/part-of: gha-rs-controller
     app.kubernetes.io/managed-by: Helm
 ---
-# Source: gha-runner-scale-set-controller/templates/manager_cluster_role.yaml
+# Source: gha-runner-scale-set-controller/templates/manager_listener_role.yaml
 apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRole
+kind: Role
 metadata:
-  name: controller-gha-rs-controller
+  name: controller-gha-rs-controller-listener
+  namespace: github-actions-runner-systems
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  verbs:
+  - create
+  - delete
+  - get
+  - patch
+- apiGroups:
+  - ""
+  resources:
+  - pods/status
+  verbs:
+  - get
+- apiGroups:
+  - ""
+  resources:
+  - secrets
+  verbs:
+  - create
+  - delete
+  - get
+  - patch
+  - update
+- apiGroups:
+  - ""
+  resources:
+  - serviceaccounts
+  verbs:
+  - create
+  - delete
+  - get
+  - patch
+  - update
+---
+# Source: gha-runner-scale-set-controller/templates/manager_single_namespace_controller_role.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: controller-gha-rs-controller-single-namespace
+  namespace: github-actions-runner-systems
+rules:
+- apiGroups:
+  - actions.github.com
+  resources:
+  - autoscalinglisteners
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - actions.github.com
+  resources:
+  - autoscalinglisteners/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - actions.github.com
+  resources:
+  - autoscalinglisteners/finalizers
+  verbs:
+  - patch
+  - update
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  verbs:
+  - list
+  - watch
+- apiGroups:
+  - ""
+  resources:
+  - serviceaccounts
+  verbs:
+  - list
+  - watch
+- apiGroups:
+  - rbac.authorization.k8s.io
+  resources:
+  - rolebindings
+  verbs:
+  - list
+  - watch
+- apiGroups:
+  - rbac.authorization.k8s.io
+  resources:
+  - roles
+  verbs:
+  - list
+  - watch
+- apiGroups:
+  - actions.github.com
+  resources:
+  - autoscalingrunnersets
+  verbs:
+  - list
+  - watch
+- apiGroups:
+  - actions.github.com
+  resources:
+  - ephemeralrunnersets
+  verbs:
+  - list
+  - watch
+- apiGroups:
+  - actions.github.com
+  resources:
+  - ephemeralrunners
+  verbs:
+  - list
+  - watch
+---
+# Source: gha-runner-scale-set-controller/templates/manager_single_namespace_watch_role.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: controller-gha-rs-controller-single-namespace-watch
+  namespace: github-actions-runners
 rules:
 - apiGroups:
   - actions.github.com
@@ -43806,33 +43934,6 @@ rules:
   - autoscalingrunnersets/status
   verbs:
   - get
-  - patch
-  - update
-- apiGroups:
-  - actions.github.com
-  resources:
-  - autoscalinglisteners
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
-- apiGroups:
-  - actions.github.com
-  resources:
-  - autoscalinglisteners/status
-  verbs:
-  - get
-  - patch
-  - update
-- apiGroups:
-  - actions.github.com
-  resources:
-  - autoscalinglisteners/finalizers
-  verbs:
   - patch
   - update
 - apiGroups:
@@ -43890,6 +43991,13 @@ rules:
   - patch
   - update
 - apiGroups:
+  - actions.github.com
+  resources:
+  - autoscalinglisteners
+  verbs:
+  - list
+  - watch
+- apiGroups:
   - ""
   resources:
   - pods
@@ -43919,63 +44027,6 @@ rules:
   - watch
   - patch
 ---
-# Source: gha-runner-scale-set-controller/templates/manager_cluster_role_binding.yaml
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRoleBinding
-metadata:
-  name: controller-gha-rs-controller
-roleRef:
-  apiGroup: rbac.authorization.k8s.io
-  kind: ClusterRole
-  name: controller-gha-rs-controller
-subjects:
-- kind: ServiceAccount
-  name: controller-gha-rs-controller
-  namespace: github-actions-runner-systems
----
-# Source: gha-runner-scale-set-controller/templates/manager_listener_role.yaml
-apiVersion: rbac.authorization.k8s.io/v1
-kind: Role
-metadata:
-  name: controller-gha-rs-controller-listener
-  namespace: github-actions-runner-systems
-rules:
-- apiGroups:
-  - ""
-  resources:
-  - pods
-  verbs:
-  - create
-  - delete
-  - get
-  - patch
-- apiGroups:
-  - ""
-  resources:
-  - pods/status
-  verbs:
-  - get
-- apiGroups:
-  - ""
-  resources:
-  - secrets
-  verbs:
-  - create
-  - delete
-  - get
-  - patch
-  - update
-- apiGroups:
-  - ""
-  resources:
-  - serviceaccounts
-  verbs:
-  - create
-  - delete
-  - get
-  - patch
-  - update
----
 # Source: gha-runner-scale-set-controller/templates/manager_listener_role_binding.yaml
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
@@ -43986,6 +44037,36 @@ roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
   name: controller-gha-rs-controller-listener
+subjects:
+- kind: ServiceAccount
+  name: controller-gha-rs-controller
+  namespace: github-actions-runner-systems
+---
+# Source: gha-runner-scale-set-controller/templates/manager_single_namespace_controller_role_binding.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: controller-gha-rs-controller-single-namespace
+  namespace: github-actions-runner-systems
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: controller-gha-rs-controller-single-namespace
+subjects:
+- kind: ServiceAccount
+  name: controller-gha-rs-controller
+  namespace: github-actions-runner-systems
+---
+# Source: gha-runner-scale-set-controller/templates/manager_single_namespace_watch_role_binding.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: controller-gha-rs-controller-single-namespace-watch
+  namespace: github-actions-runners
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: controller-gha-rs-controller-single-namespace-watch
 subjects:
 - kind: ServiceAccount
   name: controller-gha-rs-controller
@@ -44007,6 +44088,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     actions.github.com/controller-service-account-namespace: github-actions-runner-systems
     actions.github.com/controller-service-account-name: controller-gha-rs-controller
+    actions.github.com/controller-watch-single-namespace: github-actions-runners
 spec:
   replicas: 1
   selector:
@@ -44029,12 +44111,13 @@ spec:
       serviceAccountName: controller-gha-rs-controller
       containers:
       - name: manager
-        image: "ghcr.io/actions/gha-runner-scale-set-controller:0.15.1"
+        image: "ghcr.io/actions/gha-runner-scale-set-controller:0.15.1@sha256:4b51a20db717b194e2f3fa96cfe2ddcb21602811f79053c75fd1a383517b9f90"
         imagePullPolicy: IfNotPresent
         args:
         - "--auto-scaling-runner-set-only"
-        - "--log-level=debug"
+        - "--log-level=info"
         - "--log-format=text"
+        - "--watch-single-namespace=github-actions-runners"
         - "--autoscaling-runner-set-max-concurrent-reconciles=2"
         - "--autoscaling-listener-max-concurrent-reconciles=2"
         - "--ephemeral-runner-set-max-concurrent-reconciles=2"
@@ -44046,17 +44129,29 @@ spec:
         - "/manager"
         env:
         - name: CONTROLLER_MANAGER_CONTAINER_IMAGE
-          value: "ghcr.io/actions/gha-runner-scale-set-controller:0.15.1"
+          value: "ghcr.io/actions/gha-runner-scale-set-controller:0.15.1@sha256:4b51a20db717b194e2f3fa96cfe2ddcb21602811f79053c75fd1a383517b9f90"
         - name: CONTROLLER_MANAGER_POD_NAMESPACE
           valueFrom:
             fieldRef:
               fieldPath: metadata.namespace
         resources:
             limits:
+              ephemeral-storage: 512Mi
               memory: 256Mi
             requests:
               cpu: 25m
+              ephemeral-storage: 128Mi
               memory: 64Mi
+        securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            runAsGroup: 65532
+            runAsNonRoot: true
+            runAsUser: 65532
+            seccompProfile:
+              type: RuntimeDefault
         volumeMounts:
         - mountPath: /tmp
           name: tmp
