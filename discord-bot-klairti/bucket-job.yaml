@@ -10,7 +10,7 @@ spec:
       restartPolicy: OnFailure
       containers:
         - name: bucket
-          image: harbor.home.chaewon.io/kaiweimo/discord-bot-klairti:0.1.1
+          image: harbor.home.chaewon.io/kaiweimo/discord-bot-klairti:0.1.2
           imagePullPolicy: IfNotPresent
           envFrom:
             - configMapRef:
