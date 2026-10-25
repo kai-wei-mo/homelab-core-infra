@@ -2,6 +2,7 @@ apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
 metadata:
   name: gha-runner-scale-set
+  namespace: github-actions-runner-systems
   labels:
     release: prometheus
 spec:
