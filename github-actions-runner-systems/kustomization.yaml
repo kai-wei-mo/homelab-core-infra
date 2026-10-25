@@ -5,4 +5,6 @@ namespace: github-actions-runner-systems
 
 resources:
   - networkpolicy.yaml
+  - podmonitor.yaml
+  - prometheusrule.yaml
   - install.yaml

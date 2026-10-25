@@ -27,3 +27,8 @@ securityContext:
 flags:
   logLevel: info
   watchSingleNamespace: github-actions-runners
+
+metrics:
+  controllerManagerAddr: ":8080"
+  listenerAddr: ":8080"
+  listenerEndpoint: "/metrics"

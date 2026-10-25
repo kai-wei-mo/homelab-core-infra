@@ -10,6 +10,9 @@ configMapGenerator:
   - name: grafana-dashboard-node-exporter-full
     files:
       - node-exporter-full.json
+  - name: grafana-dashboard-arc-autoscaling-runner-set
+    files:
+      - arc-autoscaling-runner-set.json
 
 generatorOptions:
   disableNameSuffixHash: true

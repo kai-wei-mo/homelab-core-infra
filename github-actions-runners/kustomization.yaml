@@ -6,4 +6,5 @@ namespace: github-actions-runners
 resources:
   - sealed-github-app.yaml
   - networkpolicy.yaml
+  - podmonitor.yaml
   - install.yaml
