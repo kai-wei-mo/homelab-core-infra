@@ -5,3 +5,19 @@ releaseName: homelab
 namespace: github-actions-runners
 valuesFiles:
   - values-custom.yaml
+
+# additional runner scale sets
+# remember to add repos to the github-actions-runners app installation
+additionalReleases:
+  - releaseName: discord-bot-klairti
+    githubConfigUrl: https://github.com/kai-wei-mo/discord-bot-klairti
+  - releaseName: finance-investments
+    githubConfigUrl: https://github.com/kai-wei-mo/finance-investments
+  - releaseName: finance-statements
+    githubConfigUrl: https://github.com/kai-wei-mo/finance-statements
+  - releaseName: fx-watchdog
+    githubConfigUrl: https://github.com/kai-wei-mo/fx-watchdog
+  - releaseName: phishing
+    githubConfigUrl: https://github.com/kai-wei-mo/phishing
+  - releaseName: terraform-aws
+    githubConfigUrl: https://github.com/kai-wei-mo/terraform-aws

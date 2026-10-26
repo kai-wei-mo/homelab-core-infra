@@ -4,7 +4,8 @@ kind: Kustomization
 namespace: github-actions-runners
 
 resources:
-  - sealed-github-app.yaml
+  - install-*.yaml
+  - install.yaml
   - networkpolicy.yaml
   - podmonitor.yaml
-  - install.yaml
+  - sealed-github-app.yaml
