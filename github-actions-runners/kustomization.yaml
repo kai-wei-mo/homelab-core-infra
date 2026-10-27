@@ -4,8 +4,13 @@ kind: Kustomization
 namespace: github-actions-runners
 
 resources:
-  - install-*.yaml
   - install.yaml
+  - install-discord-bot-klairti.yaml
+  - install-finance-investments.yaml
+  - install-finance-statements.yaml
+  - install-fx-watchdog.yaml
+  - install-phishing.yaml
+  - install-terraform-aws.yaml
   - networkpolicy.yaml
   - podmonitor.yaml
   - sealed-github-app.yaml
