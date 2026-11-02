@@ -29,8 +29,7 @@ podSecurityContext:
   seccompProfile:
     type: RuntimeDefault
 
-# Root is required for the hostPath library and the linuxserver s6 init.
-# NET_RAW, MKNOD, and SYS_CHROOT are dropped.
+# root is required for hostPath library and linuxserver s6 init
 securityContext:
   runAsUser: 0
   runAsGroup: 0
