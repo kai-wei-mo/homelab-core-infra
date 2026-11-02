@@ -7,6 +7,9 @@ resources:
   - install.yaml
   - kindle-configmap.yaml
   - sealed-smtp.yaml
+  - sealed-backup-secret.yaml
+  - backup-configmap.yaml
+  - backup-cronjobs.yaml
 
 patches:
   - path: serviceaccount-patch.yaml
