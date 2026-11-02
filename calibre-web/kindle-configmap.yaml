@@ -1,0 +1,61 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: calibre-web-kindle
+  namespace: calibre-web
+  labels:
+    app.kubernetes.io/name: calibre-web
+    app.kubernetes.io/component: kindle
+data:
+  kindle: |
+    #!/bin/sh
+    set -eu
+    python3 - << 'PY'
+    import sqlite3
+    import sys
+    from pathlib import Path
+
+    raw = Path("/smtp-secret/KINDLE_EMAILS").read_text()
+    emails = [item.strip() for item in raw.replace("\n", ",").split(",") if item.strip()]
+    if not emails:
+        sys.exit("KINDLE_EMAILS is empty")
+    joined = ",".join(emails)
+
+    db_path = Path("/config/app.db")
+    if not db_path.is_file():
+        print("app.db is not created yet; skipping kindle address", flush=True)
+    else:
+        db = sqlite3.connect(db_path)
+        try:
+            tables = [row[0] for row in db.execute(
+                "SELECT name FROM sqlite_master WHERE type='table'"
+            )]
+            if not tables:
+                db_path.unlink()
+                print("removed empty app.db so calibre-web can initialize", flush=True)
+            elif "user" not in tables:
+                print("app.db has no user table yet; skipping kindle address", flush=True)
+            else:
+                cur = db.execute(
+                    "UPDATE user SET kindle_mail=? WHERE name='admin'",
+                    (joined,),
+                )
+                if cur.rowcount != 1:
+                    sys.exit("expected one admin user; kindle address was not changed")
+                db.commit()
+                print("updated admin kindle address", flush=True)
+        finally:
+            db.close()
+
+    mail = Path("/app/calibre-web/cps/tasks/mail.py")
+    if not mail.is_file():
+        sys.exit(f"missing {mail}")
+    text = mail.read_text()
+    old = 'self.asyncSMTP.sendmail(self.settings["mail_from"], self.recipient, fp.getvalue())'
+    new = 'self.asyncSMTP.sendmail(self.settings["mail_from"], [item.strip() for item in str(self.recipient).split(",") if item.strip()], fp.getvalue())'
+    if old in text:
+        mail.write_text(text.replace(old, new, 1))
+        print("patched mail.py for multiple kindle recipients", flush=True)
+    elif new not in text:
+        sys.exit("calibre-web mail.py no longer matches the kindle patch")
+    PY

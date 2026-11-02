@@ -1,0 +1,127 @@
+controller:
+  replicas: 1
+
+nodeSelector:
+  chaewon.disk: seagate
+
+image:
+  repository: ghcr.io/linuxserver/calibre-web
+  tag: 0.6.26@sha256:7c0464228f2fdcf543b46e5327f36114596b097db6af0297c26b0452ed15f17c
+  pullPolicy: IfNotPresent
+
+env:
+  TZ: America/Chicago
+  PUID: "0"
+  PGID: "0"
+  DOCKER_MODS: linuxserver/mods:universal-calibre
+
+serviceAccount:
+  create: true
+
+automountServiceAccountToken: false
+enableServiceLinks: false
+
+podSecurityContext:
+  runAsUser: 0
+  runAsGroup: 0
+  fsGroup: 0
+  fsGroupChangePolicy: OnRootMismatch
+  seccompProfile:
+    type: RuntimeDefault
+
+# Root is required for the hostPath library and the linuxserver s6 init.
+# NET_RAW, MKNOD, and SYS_CHROOT are dropped.
+securityContext:
+  runAsUser: 0
+  runAsGroup: 0
+  runAsNonRoot: false
+  allowPrivilegeEscalation: false
+  seccompProfile:
+    type: RuntimeDefault
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - FSETID
+      - SETGID
+      - SETUID
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 512Mi
+  limits:
+    cpu: "2"
+    memory: 4Gi
+
+probes:
+  startup:
+    spec:
+      periodSeconds: 10
+      failureThreshold: 180
+
+service:
+  main:
+    type: ClusterIP
+    ports:
+      http:
+        port: 8083
+
+ingress:
+  main:
+    enabled: true
+    ingressClassName: traefik
+    annotations:
+      traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    hosts:
+      - host: books.home.chaewon.io
+        paths:
+          - path: /
+            pathType: Prefix
+      # - host: books.chaewon.io
+      #   paths:
+      #     - path: /
+      #       pathType: Prefix
+    tls:
+      - secretName: home-chaewon-io-wildcard
+        hosts:
+          - books.home.chaewon.io
+          # - books.chaewon.io
+
+persistence:
+  config:
+    enabled: true
+    type: hostPath
+    hostPath: /mnt/seagate/calibre-web/config
+    mountPath: /config
+    hostPathType: Directory
+
+  books:
+    enabled: true
+    type: hostPath
+    hostPath: /mnt/seagate/calibre-web/books
+    mountPath: /books
+    hostPathType: Directory
+
+  kindle:
+    enabled: true
+    type: configMap
+    name: calibre-web-kindle
+    defaultMode: 0555
+    mountPath: /custom-cont-init.d/kindle
+    subPath: kindle
+    readOnly: true
+
+  smtp:
+    enabled: true
+    type: secret
+    name: calibre-web-smtp
+    mountPath: /smtp-secret
+    readOnly: true
+    defaultMode: 0400
+    items:
+      - key: KINDLE_EMAILS
+        path: KINDLE_EMAILS

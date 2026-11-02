@@ -1,0 +1,9 @@
+source: repo
+repository: https://k8s-home-lab.github.io/helm-charts/
+repoName: k8s-home-lab
+chart: calibre-web
+version: "9.1.1"
+releaseName: calibre-web
+namespace: calibre-web
+valuesFiles:
+  - values-custom.yaml
