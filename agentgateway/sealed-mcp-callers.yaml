@@ -1,0 +1,14 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: grafana-mcp-caller
+  namespace: agentgateway-system
+spec:
+  encryptedData:
+    token: AgCdpWwT9S8lmMSDscSJxdzowZTlUKZwfeh4rdLauk22DRofZ6gzWUm9/QdMZm1FKMfzYrpz09q4TUlqfS4TerP+Y4KMlZj8RAsWk4K1nNArbthBSYuU0EbmHjSFF0LGFrXefc69LgK+QPOQXgQNizC2ai/30G2PFm/3KFn0O7Bw0h2sCsoP55Fmj0RiyKL6z1kjHtgNznQIW0ETkBEstnJQmenx58i72ubzGENj8NJNQY7MevlRT7ogjYOKfFakOth6TPA9Tf05rlHqR0ffjgUV3t0rK6geHPrFWXqspbH5h6+tPDrAT9lvCpS8O0x4K9Ivg9qC1Gok/TI3SjYCblkXqCitcbxhfjRQQMeBbutw9pR7s3sSMXMc2xM+iA5o3GYw0nczm0g4gFzzHGEp9QBc/06rffu+WEkVr5wZmXK3m0PWoeCV1JZevP/Tu1Wa5eRYdHgnXm5qJUC6173743Stf7tfIIfmrskc+MYCxrx4MWBDya/q/SHk7f4uPTrOplo0J0EdkWhaLMvAidwHIh4yYxDLl/9cTzmBRY/W+R1p8UGsNJeM6evEYjl+3qsweetBCec1Cu8vLoYx9Eeu74IDBBeMEAR/fPQhWDLF8I2trqb1gNGi1zAo1Dxd6L3OLzkOq4pzeZfUPYWKHxqmQ9Gs3oRynza12+iyiHtpkix7hE8qdG6uEPlEu5DUQ8MOAnr+Vel4Rs8t+uvKzNlkY1l5qYp3uBaTGF/y5FtHCarS8eNzhQpd+np3zcHsW+Om1bi/kUwdMJMdns3JlOuuJUxI
+  template:
+    metadata:
+      name: grafana-mcp-caller
+      namespace: agentgateway-system
+    type: Opaque

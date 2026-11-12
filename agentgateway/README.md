@@ -12,6 +12,6 @@ Chart version and render flags live in [`helm.yaml`](helm.yaml).
 
 ## Setup
 
-JWT private key is `jwt/private.pem` (gitignored). The public JWKS is in `policy-jwt.yaml`.
+Fill `secrets.yaml.template`, seal it to `sealed-mcp-callers.yaml`, and add that file to `kustomization.yaml`. The grafana caller token must match `caller-token` in mcp-grafana.
 
-As each MCP server is deployed, add its backend target, NetworkPolicy egress, tool-access policy, and caller SealedSecret (see `secrets.yaml.template`).
+JWT private key is `jwt/private.pem` (gitignored). The public JWKS is in `policy-jwt.yaml`.

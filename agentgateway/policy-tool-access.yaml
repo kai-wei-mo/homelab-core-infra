@@ -13,4 +13,17 @@ spec:
       authorization:
         action: Allow
         policy:
-          matchExpressions: []
+          matchExpressions:
+            - >-
+              mcp.tool.target == "grafana" && mcp.tool.name in [
+              "search_dashboards", "search_folders",
+              "get_dashboard_by_uid", "get_dashboard_panel_queries",
+              "get_dashboard_property", "get_dashboard_summary",
+              "list_datasources", "get_datasource",
+              "query_prometheus", "query_prometheus_histogram",
+              "list_prometheus_metric_metadata", "list_prometheus_metric_names",
+              "list_prometheus_label_names", "list_prometheus_label_values",
+              "query_loki_logs", "query_loki_stats", "query_loki_patterns",
+              "list_loki_label_names", "list_loki_label_values",
+              "alerting_rules_read",
+              "update_dashboard"]

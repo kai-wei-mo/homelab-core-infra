@@ -12,3 +12,4 @@ resources:
   - policy-ai-placeholder.yaml
   - ingress.yaml
   - networkpolicy.yaml
+  - sealed-mcp-callers.yaml

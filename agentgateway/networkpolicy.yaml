@@ -46,3 +46,13 @@ spec:
       ports:
         - protocol: TCP
           port: 9978
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: mcp
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: mcp-grafana
+      ports:
+        - protocol: TCP
+          port: 8000

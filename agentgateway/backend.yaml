@@ -6,4 +6,15 @@ metadata:
 spec:
   mcp:
     sessionRouting: Stateless
-    targets: []
+    targets:
+      - name: grafana
+        static:
+          host: mcp-grafana.mcp.svc.cluster.local
+          port: 8000
+          path: /mcp
+          protocol: StreamableHTTP
+          policies:
+            auth:
+              secretRef:
+                name: grafana-mcp-caller
+                key: token
