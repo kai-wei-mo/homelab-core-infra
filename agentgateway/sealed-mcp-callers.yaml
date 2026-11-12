@@ -12,3 +12,17 @@ spec:
       name: grafana-mcp-caller
       namespace: agentgateway-system
     type: Opaque
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: argocd-mcp-caller
+  namespace: agentgateway-system
+spec:
+  encryptedData:
+    token: AgAqPa/TopgZo6mxaNzMyDj+0lbdkpSburgIpN88Y2DhHMJ447R9gkE2yRqnMflr3xw4WdW26aNJL+3msN9REHoL7pHxe0QPZamPNHInUfAaHgk5kLYNXItHtnztlK0wV3B/XYSXDKgol5eagqDER2NH4DB8e2rilNTihnxCO8uyjcpCptt8uZ+Qwx+ohwue+pqMP1HQvpuPHe3J8ciJWXRYimZa6Net2s57oXICmbo32vWmJ34ruV2xWUKfpZ047nH5yJlE2X9Ic5IdGkeSbU2rbXfLYpRJaNmNrPudOtLwU3ZmuCr+iXI3Gqc1TtOad+F6KQTqjJbVElHLgcoqrn2qnw78qVFz56g8yOr2tsa9HqUkEaGw3v2UsQhC8P4c3v17eVXA60nFacT26XThyU7Fjy7bheChJmULMFqZuj40QQ3wvblJXPzwMN9ko6wUr5a/wmGR58rBguRjcl47t7lcWJx7II1OyQzDFgW+IxAl85e4V6FgV1atXmM3Nj2ZxmH3cn0CWctRckXR0FrxTOEbfsfstW35R0sTmx6lXO7QVFYtWY0hwCeLD83DrzoqSc66ozE0yKrwi/0QF1kQ8gII0bgYDAAymYv9XMFIg8VPqX+Y0BCHfZswAR6ldSVP4WDHOrveswyKYmJSCQFj4payLl7lqxdUno50eq8kHOcTH1i4da78YDoMPllscGh1r+/aTwOCfFBgyiTaVlbn0s8FWxN/iEqPQR3zD1ZMIRHqLrXeyBBtiE6A5tpR/5Lhuh5TiEnRPmBYWPiI8ledy0L0
+  template:
+    metadata:
+      name: argocd-mcp-caller
+      namespace: agentgateway-system
+    type: Opaque

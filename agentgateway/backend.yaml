@@ -24,3 +24,14 @@ spec:
           port: 8080
           path: /mcp
           protocol: StreamableHTTP
+      - name: argocd
+        static:
+          host: mcp-argocd.mcp.svc.cluster.local
+          port: 3000
+          path: /mcp
+          protocol: StreamableHTTP
+          policies:
+            auth:
+              secretRef:
+                name: argocd-mcp-caller
+                key: token

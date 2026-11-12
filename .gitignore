@@ -5,15 +5,13 @@ secret.yml
 secrets.yaml
 secrets.yml
 
-agentgateway/jwt/*.pem
-agentgateway/jwt/*.jwt
-agentgateway/jwt/*.token
-.agentgateway-chart-cache/
+*.pem
+*.jwt
+*.token
 
 # Scratch WireGuard / VPN configs (never commit keys)
 gluetun/txt.txt
 
 .DS_Store
 *.tmp
-_wildcard*.pem
 **/secret.out.yaml
