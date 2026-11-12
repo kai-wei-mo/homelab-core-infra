@@ -1,0 +1,34 @@
+controller:
+  replicaCount: 1
+  revisionHistoryLimit: 3
+  image:
+    tag: "v1.8.1@sha256:3020537a8a54041b7fdfe011e1510d24956056ca82788beb72e9e2643f465813"
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+istio:
+  enabled: false
+
+monitoring:
+  enabled: true
+  serviceMonitor:
+    enabled: true
+    interval: 30s
+    extraLabels:
+      release: prometheus
+  proxy:
+    podMonitor:
+      enabled: true
+  grafanaDashboard:
+    enabled: false

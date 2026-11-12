@@ -1,0 +1,8 @@
+source: oci
+chart: oci://cr.agentgateway.dev/charts/agentgateway
+version: "v1.8.1"
+releaseName: agentgateway
+namespace: agentgateway-system
+includeCrds: false
+valuesFiles:
+  - values-custom.yaml

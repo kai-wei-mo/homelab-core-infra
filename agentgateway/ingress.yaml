@@ -1,0 +1,49 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mcp
+  namespace: agentgateway-system
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: mcp.home.chaewon.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: agentgateway-proxy
+                port:
+                  number: 80
+  tls:
+    - secretName: home-chaewon-io-wildcard
+      hosts:
+        - mcp.home.chaewon.io
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ai
+  namespace: agentgateway-system
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: ai.home.chaewon.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: agentgateway-proxy
+                port:
+                  number: 80
+  tls:
+    - secretName: home-chaewon-io-wildcard
+      hosts:
+        - ai.home.chaewon.io

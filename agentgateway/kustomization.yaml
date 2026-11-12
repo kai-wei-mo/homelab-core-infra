@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - install.yaml
+  - parameters.yaml
+  - gateway.yaml
+  - backend.yaml
+  - httproute.yaml
+  - policy-jwt.yaml
+  - policy-tool-access.yaml
+  - policy-ai-placeholder.yaml
+  - ingress.yaml
+  - networkpolicy.yaml

@@ -18,6 +18,8 @@ if ! command -v yq >/dev/null 2>&1; then
 fi
 
 HELM_APPS=(
+  agentgateway
+  agentgateway-crds
   alertmanager
   audiobookshelf
   cert-manager

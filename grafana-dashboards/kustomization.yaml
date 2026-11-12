@@ -13,6 +13,9 @@ configMapGenerator:
   - name: grafana-dashboard-arc-autoscaling-runner-set
     files:
       - arc-autoscaling-runner-set.json
+  - name: grafana-dashboard-agentgateway
+    files:
+      - agentgateway.json
 
 generatorOptions:
   disableNameSuffixHash: true

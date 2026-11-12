@@ -1,0 +1,8 @@
+source: oci
+chart: oci://cr.agentgateway.dev/charts/agentgateway-crds
+version: "v1.8.1"
+releaseName: agentgateway-crds
+namespace: agentgateway-system
+includeCrds: true
+valuesFiles:
+  - values-custom.yaml
