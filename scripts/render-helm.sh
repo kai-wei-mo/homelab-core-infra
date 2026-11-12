@@ -34,6 +34,7 @@ HELM_APPS=(
   jellyfin
   jenkins
   loki
+  mcp-kubernetes
   minio
   node-exporter
   plex

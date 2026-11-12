@@ -18,3 +18,9 @@ spec:
               secretRef:
                 name: grafana-mcp-caller
                 key: token
+      - name: kubernetes
+        static:
+          host: mcp-kubernetes.mcp.svc.cluster.local
+          port: 8080
+          path: /mcp
+          protocol: StreamableHTTP

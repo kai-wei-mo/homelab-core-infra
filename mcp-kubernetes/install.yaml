@@ -1,0 +1,273 @@
+---
+# Source: kubernetes-mcp-server/templates/serviceaccount.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: mcp-kubernetes
+  namespace: mcp
+  labels:
+    helm.sh/chart: kubernetes-mcp-server-0.2.0
+    app.kubernetes.io/name: kubernetes-mcp-server
+    app.kubernetes.io/instance: mcp-kubernetes
+    app.kubernetes.io/version: "0.2.0"
+    app.kubernetes.io/managed-by: Helm
+automountServiceAccountToken: true
+---
+# Source: kubernetes-mcp-server/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mcp-kubernetes
+  namespace: mcp
+  labels:
+    helm.sh/chart: kubernetes-mcp-server-0.2.0
+    app.kubernetes.io/name: kubernetes-mcp-server
+    app.kubernetes.io/instance: mcp-kubernetes
+    app.kubernetes.io/version: "0.2.0"
+    app.kubernetes.io/managed-by: Helm
+data:
+  config.toml: |
+    port = "8080"
+    read_only = true
+    stateless = true
+    toolsets = ["core"]
+    
+    [[denied_resources]]
+      group = ""
+      kind = "Secret"
+      version = "v1"
+---
+# Source: kubernetes-mcp-server/templates/rbac.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: mcp-kubernetes-read
+  labels:
+    helm.sh/chart: kubernetes-mcp-server-0.2.0
+    app.kubernetes.io/name: kubernetes-mcp-server
+    app.kubernetes.io/instance: mcp-kubernetes
+    app.kubernetes.io/version: "0.2.0"
+    app.kubernetes.io/managed-by: Helm
+rules:
+  - apiGroups:
+    - ""
+    resources:
+    - pods
+    - pods/log
+    - nodes
+    - events
+    - namespaces
+    - services
+    - endpoints
+    - configmaps
+    verbs:
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - apps
+    resources:
+    - deployments
+    - replicasets
+    - statefulsets
+    - daemonsets
+    verbs:
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - batch
+    resources:
+    - jobs
+    - cronjobs
+    verbs:
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - networking.k8s.io
+    resources:
+    - ingresses
+    - networkpolicies
+    verbs:
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - autoscaling
+    resources:
+    - horizontalpodautoscalers
+    verbs:
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - policy
+    resources:
+    - poddisruptionbudgets
+    verbs:
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - events.k8s.io
+    resources:
+    - events
+    verbs:
+    - get
+    - list
+    - watch
+---
+# Source: kubernetes-mcp-server/templates/rbac.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: mcp-kubernetes-read
+  labels:
+    helm.sh/chart: kubernetes-mcp-server-0.2.0
+    app.kubernetes.io/name: kubernetes-mcp-server
+    app.kubernetes.io/instance: mcp-kubernetes
+    app.kubernetes.io/version: "0.2.0"
+    app.kubernetes.io/managed-by: Helm
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: mcp-kubernetes-read
+subjects:
+  - kind: ServiceAccount
+    name: mcp-kubernetes
+    namespace: mcp
+---
+# Source: kubernetes-mcp-server/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: mcp-kubernetes
+  namespace: mcp
+  labels:
+    helm.sh/chart: kubernetes-mcp-server-0.2.0
+    app.kubernetes.io/name: kubernetes-mcp-server
+    app.kubernetes.io/instance: mcp-kubernetes
+    app.kubernetes.io/version: "0.2.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8080
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    app.kubernetes.io/name: kubernetes-mcp-server
+    app.kubernetes.io/instance: mcp-kubernetes
+---
+# Source: kubernetes-mcp-server/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mcp-kubernetes
+  namespace: mcp
+  labels:
+    helm.sh/chart: kubernetes-mcp-server-0.2.0
+    app.kubernetes.io/name: kubernetes-mcp-server
+    app.kubernetes.io/instance: mcp-kubernetes
+    app.kubernetes.io/version: "0.2.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kubernetes-mcp-server
+      app.kubernetes.io/instance: mcp-kubernetes
+  template:
+    metadata:
+      annotations:
+        checksum/config: e8ee3e8a40b5291d00baee4766ca59507e49740ca1062f318e61b826e5be82bb
+      labels:
+        helm.sh/chart: kubernetes-mcp-server-0.2.0
+        app.kubernetes.io/name: kubernetes-mcp-server
+        app.kubernetes.io/instance: mcp-kubernetes
+        app.kubernetes.io/version: "0.2.0"
+        app.kubernetes.io/managed-by: Helm
+    spec:
+      serviceAccountName: mcp-kubernetes
+      automountServiceAccountToken: true
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: kubernetes-mcp-server
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+          image: "quay.io/containers/kubernetes_mcp_server:v0.2.0@sha256:2435ffc744a763df4df29369b222ff4dac98a23ac10493ecf464b7ececd483e0"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          args:
+            - "--config"
+            - "/etc/kubernetes-mcp-server/config.toml"
+          env:
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            limits:
+              cpu: 500m
+              memory: 256Mi
+            requests:
+              cpu: 50m
+              memory: 128Mi
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: config
+              mountPath: /etc/kubernetes-mcp-server
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        - name: config
+          configMap:
+            name: mcp-kubernetes
+---
+# Source: kubernetes-mcp-server/templates/servicemonitor.yaml
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: mcp-kubernetes
+  namespace: mcp
+  labels:
+    helm.sh/chart: kubernetes-mcp-server-0.2.0
+    app.kubernetes.io/name: kubernetes-mcp-server
+    app.kubernetes.io/instance: mcp-kubernetes
+    app.kubernetes.io/version: "0.2.0"
+    app.kubernetes.io/managed-by: Helm
+    release: prometheus
+spec:
+  endpoints:
+    - port: http
+      path: /metrics
+      honorLabels: true
+      interval: 30s
+  namespaceSelector:
+    matchNames:
+      - mcp
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kubernetes-mcp-server
+      app.kubernetes.io/instance: mcp-kubernetes

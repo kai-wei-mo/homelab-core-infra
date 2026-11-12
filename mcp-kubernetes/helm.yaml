@@ -1,0 +1,8 @@
+source: oci
+chart: oci://ghcr.io/containers/charts/kubernetes-mcp-server
+version: "0.2.0"
+releaseName: mcp-kubernetes
+namespace: mcp
+includeCrds: false
+valuesFiles:
+  - values-custom.yaml

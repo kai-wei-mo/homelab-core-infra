@@ -1,0 +1,86 @@
+fullnameOverride: mcp-kubernetes
+
+image:
+  version: "v0.2.0@sha256:2435ffc744a763df4df29369b222ff4dac98a23ac10493ecf464b7ececd483e0"
+
+ingress:
+  enabled: false
+
+service:
+  port: 8080
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+rbac:
+  create: true
+  extraClusterRoles:
+    - name: read
+      rules:
+        - apiGroups: [""]
+          resources:
+            - pods
+            - pods/log
+            - nodes
+            - events
+            - namespaces
+            - services
+            - endpoints
+            - configmaps
+          verbs: ["get", "list", "watch"]
+        - apiGroups: ["apps"]
+          resources:
+            - deployments
+            - replicasets
+            - statefulsets
+            - daemonsets
+          verbs: ["get", "list", "watch"]
+        - apiGroups: ["batch"]
+          resources:
+            - jobs
+            - cronjobs
+          verbs: ["get", "list", "watch"]
+        - apiGroups: ["networking.k8s.io"]
+          resources:
+            - ingresses
+            - networkpolicies
+          verbs: ["get", "list", "watch"]
+        - apiGroups: ["autoscaling"]
+          resources:
+            - horizontalpodautoscalers
+          verbs: ["get", "list", "watch"]
+        - apiGroups: ["policy"]
+          resources:
+            - poddisruptionbudgets
+          verbs: ["get", "list", "watch"]
+        - apiGroups: ["events.k8s.io"]
+          resources:
+            - events
+          verbs: ["get", "list", "watch"]
+  extraClusterRoleBindings:
+    - name: read
+      roleRef:
+        name: read
+
+metrics:
+  serviceMonitor:
+    enabled: true
+    interval: 30s
+    labels:
+      release: prometheus
+
+config:
+  port: "{{ .Values.service.port }}"
+  read_only: true
+  stateless: true
+  toolsets:
+    - core
+  denied_resources:
+    - group: ""
+      version: v1
+      kind: Secret

@@ -27,3 +27,4 @@ spec:
               "list_loki_label_names", "list_loki_label_values",
               "alerting_rules_read",
               "update_dashboard"]
+            - 'mcp.tool.target == "kubernetes"'
