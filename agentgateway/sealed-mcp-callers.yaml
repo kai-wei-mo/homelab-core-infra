@@ -26,3 +26,19 @@ spec:
       name: argocd-mcp-caller
       namespace: agentgateway-system
     type: Opaque
+
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: plane-mcp-caller
+  namespace: agentgateway-system
+spec:
+  encryptedData:
+    token: AgC7BiRH/hF6Feuq+CzlMd7ErjTO4ORNM3UXrfOiXgLmsOvdiTP8qGS772gup4g5+zvZT+7gj4wrzpSmO2NoTvbcLPO1v5/oSOKx7yn0ZsrfAGsWBKI7mVUmwRmUdfASBxc8W6RVJfJV4mSerShOCICqynyGGfpfRms32C+qLrNsAIgp9RVb5GeVV/KIe5MBNmPb/4KXMVeCq2BYCI4+M6YG0D5LhIhyZnHqW5Qjs134Mk10p/n9Min/OUsf0QYz9oLouhQgmuTjL2GQadr823fdyePbtT28eTH/3gU5Qz7f17GlCbmPFPCPNluCzWWtGyWleSXMDx2UOTASLf98vlNQosdRL8lAOJSD7m5xAuopOzJ9yn+INu+XFDovAb2NZNyjIpSJ3NkxMCAHIXvfcUMhVERoZOhRQSq78pf0FEcfr7bozQHbiISNaIeWcipxQDegaD+J8fp0WzBUNErDzkCAADKVYm4Kd+k/FZToc4FR6HYEmP/GHsv4wwjcsMnupXJwEuL4cv2zBVDxY9V4z2mf8CRIbispN5qx4FHBjAh8ImdDGCZLdBf+nFOgwaBl7krndhf5xxq4eG8byFfKkNNmDv2F1Ie/GSJkq/X1SabEN9V/bbZ4gQHqKWku5mvPIoWf2ksh1nNQucyp+j80cEkSPZLdDH7E5FXvwSVGj72v+/CZDIqM1A0PDmHa1hm/5kbvQyIqfrcnk27gZelo3fXACJaO+MZKSiZz7GEgV67U3udNDtUW79J2DHY=
+    workspace-slug: AgAy0Q2fJhkdhrhgaKXF5UGpk9u7PkuJEc9vxh5Od8rqM/zPpIx47vCux5hj5FJ3I3BYw+AfXWB2UADBEV0F2kEGPbPa+tXaF/ejHQhejAXQs3EsdN/0SVHG66djCulqDiP2OO0RuA9V+SZwRO0/vNEsSHrN18i7HxAxNWcWe6pVE4a65VqsEuNWOYiAquIYB6GnQjXBjl9ld0NPSoAT4Qc0NKlc2+gdDMloX4B2OsY4fM4yAqFhKCsO1i2umEmiGmL0CvmM/Ld0VUksRHX4ZuX5/K0WydGtkQKCMkFiik2FHBmB1RvEdieDnJK5PXYTtHGXyHyxkOg/DsVv19A7C+lHesPiP3ayPqyuKpO8uaqoyP12EUtWUa09uo7qKJJO7SuvI1cxlqLVmo8h6CSc4ziGAqG6DPCBgNEcMyMbZBojlaRwrqzAxvsYE1kbwHFrlPW6CrcLmZcZ6Of/ovSWVZjujc0892u9dVNXUkFLI2gFYrZZkAZAJ7kInf7aIxN/F4Uzfu43Augjc+SyHFTuyYnFOjK0a4NgdzbBwgnZ1HGT0k4VfYTrl0WPTrsyVlulJBCZlj+qNVA5aD90V7mW4w3T+GTholpboSa5jC+ymBhMbHFzaR965jZxqg+JlApcGRya/l6bxzmgyjwQeqyug2yDYmf2jL0EePJ5NhBnLVSlr5QhVBHD5ivxhXtcmtftJON3nDI7eftt
+  template:
+    metadata:
+      name: plane-mcp-caller
+      namespace: agentgateway-system
+    type: Opaque

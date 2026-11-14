@@ -35,3 +35,21 @@ spec:
               secretRef:
                 name: argocd-mcp-caller
                 key: token
+      - name: plane
+        static:
+          host: mcp-plane.mcp.svc.cluster.local
+          port: 8211
+          path: /http/api-key/mcp
+          protocol: StreamableHTTP
+          policies:
+            auth:
+              secretRef:
+                name: plane-mcp-caller
+                key: token
+              credentials:
+                - location:
+                    header:
+                      name: X-Workspace-slug
+                  secretRef:
+                    name: plane-mcp-caller
+                    key: workspace-slug

@@ -12,6 +12,6 @@ Chart version and render flags live in [`helm.yaml`](helm.yaml).
 
 ## Setup
 
-Fill `secrets.yaml.template`, seal it to `sealed-mcp-callers.yaml`, and add that file to `kustomization.yaml`. Those caller tokens must match `caller-token` in mcp-grafana and mcp-argocd.
+Fill `secrets.yaml.template`, seal it to `sealed-mcp-callers.yaml`, and add that file to `kustomization.yaml`. Grafana/Argo CD caller tokens must match `caller-token` in mcp-grafana and mcp-argocd. Plane uses `plane-mcp-caller` (`token` = Plane API key, `workspace-slug` = workspace) injected into Plane's header-auth MCP mount.
 
 JWT private key is `jwt/private.pem` (gitignored). The public JWKS is in `policy-jwt.yaml`.

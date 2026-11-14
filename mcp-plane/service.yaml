@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mcp-plane
+  labels:
+    app.kubernetes.io/name: mcp-plane
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: mcp-plane
+  ports:
+    - name: http
+      port: 8211
+      targetPort: http
+      protocol: TCP
+      appProtocol: agentgateway.dev/mcp

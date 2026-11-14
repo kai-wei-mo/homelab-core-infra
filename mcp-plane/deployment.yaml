@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mcp-plane
+  labels:
+    app.kubernetes.io/name: mcp-plane
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mcp-plane
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: mcp-plane
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: mcp-plane
+          image: makeplane/plane-mcp-server:v0.3.7@sha256:535b7c250e81eeb078d62f487162b8b86d82c882373dd323137f788db7336d39
+          imagePullPolicy: IfNotPresent
+          args:
+            - http
+          env:
+            - name: PLANE_BASE_URL
+              value: http://plane-api.plane.svc.cluster.local:8000
+            - name: PLANE_INTERNAL_BASE_URL
+              value: http://plane-api.plane.svc.cluster.local:8000
+            - name: PLANE_OAUTH_PROVIDER_CLIENT_ID
+              value: unused-ce-placeholder
+            - name: PLANE_OAUTH_PROVIDER_CLIENT_SECRET
+              value: unused-ce-placeholder
+            - name: PLANE_OAUTH_PROVIDER_BASE_URL
+              value: http://127.0.0.1:8211
+            - name: LOG_PAYLOADS
+              value: "false"
+            - name: HOME
+              value: /tmp
+          ports:
+            - name: http
+              containerPort: 8211
+          readinessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
