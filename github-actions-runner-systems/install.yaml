@@ -44141,7 +44141,7 @@ spec:
         resources:
             limits:
               ephemeral-storage: 512Mi
-              memory: 256Mi
+              memory: 100Mi
             requests:
               cpu: 25m
               ephemeral-storage: 128Mi

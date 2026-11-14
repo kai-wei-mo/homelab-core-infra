@@ -142,10 +142,10 @@ spec:
           resources:
             limits:
               cpu: "2"
-              memory: 4Gi
+              memory: 300Mi
             requests:
               cpu: 100m
-              memory: 512Mi
+              memory: 250Mi
       volumes:
         - name: books
           hostPath:

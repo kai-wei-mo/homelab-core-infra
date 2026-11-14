@@ -51,10 +51,10 @@ securityContext:
 resources:
   requests:
     cpu: 100m
-    memory: 512Mi
+    memory: 250Mi
   limits:
     cpu: "2"
-    memory: 4Gi
+    memory: 300Mi
 
 probes:
   startup:

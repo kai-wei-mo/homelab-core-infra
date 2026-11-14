@@ -489,7 +489,7 @@ spec:
               port: http
           resources:
             limits:
-              memory: 128Mi
+              memory: 100Mi
             requests:
               cpu: 25m
               memory: 32Mi

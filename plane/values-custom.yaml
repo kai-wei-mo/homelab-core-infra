@@ -32,20 +32,37 @@ minio:
 
 web:
   assign_cluster_ip: true
+  cpuRequest: 25m
+  memoryLimit: 100Mi
 
 space:
   assign_cluster_ip: true
+  cpuRequest: 25m
+  memoryLimit: 200Mi
 
 admin:
   assign_cluster_ip: true
+  cpuRequest: 25m
+  memoryLimit: 100Mi
 
 live:
   assign_cluster_ip: true
+  cpuRequest: 25m
+  memoryLimit: 200Mi
 
 api:
   assign_cluster_ip: true
-  cpuRequest: 250m
-  memoryRequest: 256Mi
+  cpuRequest: 25m
+  memoryRequest: 250Mi
+  memoryLimit: 300Mi
+
+worker:
+  cpuRequest: 25m
+  memoryLimit: 900Mi
+
+beatworker:
+  cpuRequest: 25m
+  memoryLimit: 200Mi
 
 external_secrets:
   app_env_existingSecret: plane-app-secrets

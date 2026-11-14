@@ -8,10 +8,29 @@ mode: standalone
 image:
   repository: bitnamilegacy/minio
 
+resources:
+  requests:
+    cpu: 25m
+    memory: 256Mi
+    ephemeral-storage: 50Mi
+  limits:
+    cpu: 375m
+    memory: 300Mi
+    ephemeral-storage: 2Gi
+
 console:
   enabled: true
   image:
     repository: bitnamilegacy/minio-object-browser
+  resources:
+    requests:
+      cpu: 25m
+      memory: 100Mi
+      ephemeral-storage: 50Mi
+    limits:
+      cpu: 150m
+      memory: 100Mi
+      ephemeral-storage: 2Gi
 
 auth:
   rootUser: minio

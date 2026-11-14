@@ -11,11 +11,11 @@ controller:
 
 resources:
   requests:
-    cpu: 50m
-    memory: 128Mi
+    cpu: 25m
+    memory: 100Mi
   limits:
     cpu: 500m
-    memory: 256Mi
+    memory: 100Mi
 
 istio:
   enabled: false

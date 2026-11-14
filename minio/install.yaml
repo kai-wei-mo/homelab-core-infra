@@ -345,9 +345,9 @@ spec:
             limits:
               cpu: 375m
               ephemeral-storage: 2Gi
-              memory: 384Mi
+              memory: 300Mi
             requests:
-              cpu: 250m
+              cpu: 25m
               ephemeral-storage: 50Mi
               memory: 256Mi
           volumeMounts:
@@ -462,11 +462,11 @@ spec:
             limits:
               cpu: 150m
               ephemeral-storage: 2Gi
-              memory: 192Mi
+              memory: 100Mi
             requests:
-              cpu: 100m
+              cpu: 25m
               ephemeral-storage: 50Mi
-              memory: 128Mi
+              memory: 100Mi
           ports:
             - name: http
               containerPort: 9090

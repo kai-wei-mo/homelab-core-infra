@@ -13830,7 +13830,7 @@ spec:
                 fieldPath: metadata.namespace
           resources:
             limits:
-              memory: 256Mi
+              memory: 100Mi
             requests:
               cpu: 25m
               memory: 64Mi

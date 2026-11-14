@@ -299,9 +299,9 @@ spec:
         resources:
           requests:
             memory: "50Mi"
-            cpu: "50m"
+            cpu: "25m"
           limits:
-            memory: "1000Mi"
+            memory: "100Mi"
             cpu: "500m"
       serviceAccount: plane-srv-account
       serviceAccountName: plane-srv-account
@@ -344,10 +344,10 @@ spec:
         tty: true
         resources:
           requests:
-            memory: "256Mi"
-            cpu: "250m"
+            memory: "250Mi"
+            cpu: "25m"
           limits:
-            memory: "1000Mi"
+            memory: "300Mi"
             cpu: "500m"
         command:
           - ./bin/docker-entrypoint-api.sh
@@ -412,9 +412,9 @@ spec:
         resources:
           requests:
             memory: "50Mi"
-            cpu: "50m"
+            cpu: "25m"
           limits:
-            memory: "1000Mi"
+            memory: "200Mi"
             cpu: "500m"
         command:
           - ./bin/docker-entrypoint-beat.sh
@@ -470,9 +470,9 @@ spec:
         resources:
           requests:
             memory: "50Mi"
-            cpu: "50m"
+            cpu: "25m"
           limits:
-            memory: "1000Mi"
+            memory: "200Mi"
             cpu: "500m"
         envFrom:
           - configMapRef:
@@ -521,9 +521,9 @@ spec:
         resources:
           requests:
             memory: "50Mi"
-            cpu: "50m"
+            cpu: "25m"
           limits:
-            memory: "1000Mi"
+            memory: "200Mi"
             cpu: "500m"
       serviceAccount: plane-srv-account
       serviceAccountName: plane-srv-account
@@ -565,9 +565,9 @@ spec:
         resources:
           requests:
             memory: "50Mi"
-            cpu: "50m"
+            cpu: "25m"
           limits:
-            memory: "1000Mi"
+            memory: "100Mi"
             cpu: "500m"
       serviceAccount: plane-srv-account
       serviceAccountName: plane-srv-account
@@ -611,9 +611,9 @@ spec:
         resources:
           requests:
             memory: "50Mi"
-            cpu: "50m"
+            cpu: "25m"
           limits:
-            memory: "1000Mi"
+            memory: "900Mi"
             cpu: "500m"
         command:
           - ./bin/docker-entrypoint-worker.sh

@@ -47,3 +47,12 @@ registry:
 database:
   external:
     existingSecret: harbor-credentials
+
+trivy:
+  resources:
+    requests:
+      cpu: 25m
+      memory: 100Mi
+    limits:
+      cpu: 1
+      memory: 100Mi
