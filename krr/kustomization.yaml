@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: monitoring
+
+resources:
+  - clusterrole.yaml
+  - clusterrolebinding.yaml
+  - cronjob.yaml
+  - networkpolicy.yaml
+  - sealed-discord.yaml
+  - serviceaccount.yaml
+
+configMapGenerator:
+  - name: krr-scripts
+    files:
+      - main.py=scripts/main.py
+    options:
+      disableNameSuffixHash: true

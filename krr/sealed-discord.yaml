@@ -1,0 +1,14 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: krr-discord
+  namespace: monitoring
+spec:
+  encryptedData:
+    webhook-url: AgBzGu4JPixN4bqT78Cef326uLtxbF5KBu8VWVhslHAffONgW0c+AOdgBwJjuVfgA9P84fzQES8AztVvvNnLJX3t8OPUD6pspnGqadFq1R4M9HlCnNf63goZ7NQfdNykKRHVruMbNTStd4Drri1FAByXJt9kOADLHMqtv6GHcxPxbN0WcWx+8RzEEnw2uTD//ANhLZCgCMf1Ecyh24C2Hy/YOQ09UADK1RisIvXkJy2iMJpcaNhaIbZeIpr1yAJKnWIO0CWpcVg606u+Lj7rpn3WoH9YHqhgkEhUfbPagK9n8MzMGqECIkb20nng7m1xPeLEHHOg5RGXeNPWd5fYNlzldfzzLMWkCuJaUhiByji5NxjHZeklZRnsbNa9NTbH3y9EPwxqq8FOHuyyDBJa7GBBSM3jQdGIbEQyQcxvJ7rfq9+2uGWD9l57VaREoTQaeuooNGfg4ENO4FV4NzTyELIcrtoYzqyfirDNizfUP+GCHynJ6Jz0jYyIPH8MA4vTQoyhHA/khH0HwAHNwVTwDMagOW8OgW+IBdrZ4rKWd9ZwRsIeDEcBiacr1j0SUWcJb7Ucnxq+kdviNp3jkZVwSR+VtLbbWuesKiRaVq35S/cUeecsgi8pH8QsjbSsmXnclDztnB9Ds/P0+XT5QVpcpb8Yj+sXt3OWXALBwe1obdODJJWZ23yOqN3guolEKwrK1e3Mt8fSsOEhhVD9D5oJSN93qiy/INAm0xaeevOuBzmqzigz3sgOeiGInzuArlxpW5g6APt4Vh4YCoicSNBkhgVyZOhX09c327Qys+ZmtTQ9Mp2qk9SQfbhMvKp+5730rvUUdj6S9kv2cc870aoMOyod8S0T1UjK0dPo
+  template:
+    metadata:
+      name: krr-discord
+      namespace: monitoring
+    type: Opaque
