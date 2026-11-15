@@ -33,21 +33,25 @@ minio:
 web:
   assign_cluster_ip: true
   cpuRequest: 25m
+  memoryRequest: 100Mi
   memoryLimit: 100Mi
 
 space:
   assign_cluster_ip: true
   cpuRequest: 25m
+  memoryRequest: 150Mi
   memoryLimit: 200Mi
 
 admin:
   assign_cluster_ip: true
   cpuRequest: 25m
+  memoryRequest: 100Mi
   memoryLimit: 100Mi
 
 live:
   assign_cluster_ip: true
   cpuRequest: 25m
+  memoryRequest: 200Mi
   memoryLimit: 200Mi
 
 api:
@@ -58,10 +62,12 @@ api:
 
 worker:
   cpuRequest: 25m
+  memoryRequest: 900Mi
   memoryLimit: 900Mi
 
 beatworker:
   cpuRequest: 25m
+  memoryRequest: 200Mi
   memoryLimit: 200Mi
 
 external_secrets:

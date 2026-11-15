@@ -11,7 +11,7 @@ image:
 resources:
   requests:
     cpu: 25m
-    memory: 256Mi
+    memory: 300Mi
     ephemeral-storage: 50Mi
   limits:
     cpu: 375m

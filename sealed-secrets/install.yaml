@@ -492,7 +492,7 @@ spec:
               memory: 100Mi
             requests:
               cpu: 25m
-              memory: 32Mi
+              memory: 100Mi
           securityContext:
             capabilities:
               drop:

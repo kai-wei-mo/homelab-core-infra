@@ -38,8 +38,8 @@ spec:
             periodSeconds: 30
           resources:
             requests:
-              cpu: 10m
-              memory: 64Mi
+              cpu: 25m
+              memory: 100Mi
             limits:
               cpu: 200m
               memory: 100Mi

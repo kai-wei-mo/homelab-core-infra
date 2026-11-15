@@ -44145,7 +44145,7 @@ spec:
             requests:
               cpu: 25m
               ephemeral-storage: 128Mi
-              memory: 64Mi
+              memory: 100Mi
         securityContext:
             allowPrivilegeEscalation: false
             capabilities:
