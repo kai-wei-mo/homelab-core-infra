@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: krr-pushgateway
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/name: krr-pushgateway
+    app.kubernetes.io/component: pushgateway
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: krr-pushgateway
+  ports:
+    - name: http
+      port: 9091
+      targetPort: http
+      protocol: TCP

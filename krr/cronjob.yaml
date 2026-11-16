@@ -40,6 +40,8 @@ spec:
               env:
                 - name: HOME
                   value: /tmp
+                - name: PUSHGATEWAY_URL
+                  value: http://krr-pushgateway.monitoring.svc:9091
                 - name: DISCORD_WEBHOOK_URL
                   valueFrom:
                     secretKeyRef:

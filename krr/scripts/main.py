@@ -23,6 +23,8 @@ MAX_SECTION_ITEMS = 5
 SIGNIFICANT_INCREASE_RATIO = 0.5
 HTTP_ATTEMPTS = 5
 HTTP_BASE_DELAY_S = 1.5
+DEFAULT_PUSHGATEWAY_URL = "http://krr-pushgateway.monitoring.svc:9091"
+PUSHGATEWAY_JOB = "krr"
 
 KRR_ARGS = [
     "python",
@@ -418,6 +420,88 @@ def failure_message(reason: str) -> str:
     return f"# `{report_date}` Kubernetes Rightsizing Recommendations\nStatus: `failed`\nReason: `" + safe + "`"
 
 
+def prom_escape(value: str) -> str:
+    return value.replace("\\", "\\\\").replace("\n", "\\n").replace('"', '\\"')
+
+
+def prom_labels(**labels: str) -> str:
+    parts = [f'{key}="{prom_escape(val)}"' for key, val in labels.items() if val]
+    return "{" + ",".join(parts) + "}"
+
+
+def build_prometheus_metrics(data: dict) -> str:
+    """Build exposition text for Grafana dashboard 21540 (krr_recommended_*).
+
+    CPU values are cores; memory values are bytes. Label `namespace` becomes
+    `exported_namespace` when Prometheus scrapes Pushgateway via kube SD.
+    """
+    lines = [
+        "# TYPE krr_recommended_requests_cpu gauge",
+        "# TYPE krr_recommended_requests_memory gauge",
+        "# TYPE krr_recommended_limits_cpu gauge",
+        "# TYPE krr_recommended_limits_memory gauge",
+    ]
+    samples = 0
+    for scan in data.get("scans") or []:
+        obj = scan.get("object") or {}
+        rec = scan.get("recommended") or {}
+        rec_req = rec.get("requests") or {}
+        rec_lim = rec.get("limits") or {}
+        labels = prom_labels(
+            kind=str(obj.get("kind") or ""),
+            name=str(obj.get("name") or ""),
+            namespace=str(obj.get("namespace") or ""),
+            container=str(obj.get("container") or ""),
+        )
+        metrics = (
+            ("krr_recommended_requests_cpu", parse_cpu_cores(extract_value(rec_req.get("cpu")))),
+            ("krr_recommended_requests_memory", parse_mem_bytes(extract_value(rec_req.get("memory")))),
+            ("krr_recommended_limits_cpu", parse_cpu_cores(extract_value(rec_lim.get("cpu")))),
+            ("krr_recommended_limits_memory", parse_mem_bytes(extract_value(rec_lim.get("memory")))),
+        )
+        for metric_name, value in metrics:
+            if value is None:
+                continue
+            lines.append(f"{metric_name}{labels} {value}")
+            samples += 1
+    lines.append(f"# samples {samples}")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def push_metrics(pushgateway_url: str, data: dict) -> None:
+    body = build_prometheus_metrics(data).encode("utf-8")
+    base = pushgateway_url.rstrip("/")
+    url = f"{base}/metrics/job/{PUSHGATEWAY_JOB}"
+    last_error: Optional[Exception] = None
+    for attempt in range(HTTP_ATTEMPTS):
+        req = urllib.request.Request(
+            url,
+            data=body,
+            headers={"Content-Type": "text/plain; version=0.0.4; charset=utf-8", "User-Agent": "homelab-krr"},
+            method="PUT",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                if 200 <= resp.status < 300:
+                    print(f"pushed krr metrics to {url} ({len(body)} bytes)", flush=True)
+                    return
+                raise RuntimeError(f"pushgateway status {resp.status}")
+        except urllib.error.HTTPError as exc:
+            last_error = exc
+            retryable = exc.code == 429 or 500 <= exc.code < 600
+            if not retryable or attempt == HTTP_ATTEMPTS - 1:
+                raise RuntimeError(f"pushgateway http {exc.code}") from exc
+            time.sleep(HTTP_BASE_DELAY_S * (2**attempt))
+        except Exception as exc:
+            last_error = exc
+            if attempt == HTTP_ATTEMPTS - 1:
+                raise
+            time.sleep(HTTP_BASE_DELAY_S * (2**attempt))
+    if last_error:
+        raise last_error
+
+
 def post_discord(webhook_url: str, content: str) -> None:
     payload = json.dumps(
         {
@@ -472,10 +556,12 @@ def main() -> int:
     if not webhook:
         print("DISCORD_WEBHOOK_URL is required", file=sys.stderr)
         return 1
+    pushgateway = os.environ.get("PUSHGATEWAY_URL", DEFAULT_PUSHGATEWAY_URL).strip()
 
     krr_rc = run_krr()
     content: str
     fatal = False
+    report_data: Optional[dict] = None
 
     if krr_rc != 0:
         fatal = True
@@ -490,10 +576,18 @@ def main() -> int:
             data = json.loads(raw)
             if not isinstance(data, dict) or "scans" not in data:
                 raise ValueError("unexpected krr json schema")
+            report_data = data
             content = build_report_message(data)
         except Exception as exc:
             fatal = True
             content = failure_message(f"report parse failed: {exc}")
+
+    if report_data is not None and pushgateway:
+        try:
+            push_metrics(pushgateway, report_data)
+        except Exception as exc:
+            print(f"metrics push failed: {exc}", file=sys.stderr)
+            fatal = True
 
     try:
         post_discord(webhook, content)

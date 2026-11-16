@@ -2,7 +2,7 @@
 
 [Kubernetes Resource Recommender (KRR)](https://github.com/robusta-dev/krr) CronJob. Reads metrics from in-cluster Prometheus and reports recommended changes to resource utilization.
 
-A summary is also posted to Discord via webhook.
+A summary is posted to Discord via webhook. After each successful scan, recommendations are also pushed to an in-cluster [Pushgateway](https://github.com/prometheus/pushgateway) (`krr-pushgateway`) as `krr_recommended_*` gauges for the Grafana KRR dashboard.
 
 
 ## Manual run (using krr directly)

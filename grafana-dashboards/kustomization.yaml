@@ -16,6 +16,9 @@ configMapGenerator:
   - name: grafana-dashboard-agentgateway
     files:
       - agentgateway.json
+  - name: grafana-dashboard-krr
+    files:
+      - krr.json
 
 generatorOptions:
   disableNameSuffixHash: true

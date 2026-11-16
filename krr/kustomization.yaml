@@ -8,6 +8,10 @@ resources:
   - clusterrolebinding.yaml
   - cronjob.yaml
   - networkpolicy.yaml
+  - pushgateway-deployment.yaml
+  - pushgateway-networkpolicy.yaml
+  - pushgateway-service.yaml
+  - pushgateway-servicemonitor.yaml
   - sealed-discord.yaml
   - serviceaccount.yaml
 
