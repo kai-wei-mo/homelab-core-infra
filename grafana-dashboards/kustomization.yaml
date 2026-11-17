@@ -19,6 +19,9 @@ configMapGenerator:
   - name: grafana-dashboard-krr
     files:
       - krr.json
+  - name: grafana-dashboard-kyverno
+    files:
+      - kyverno.json
 
 generatorOptions:
   disableNameSuffixHash: true

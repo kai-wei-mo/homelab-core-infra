@@ -1,0 +1,41 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: block-kyverno-smoke-test-pod
+  annotations:
+    policies.kyverno.io/title: Block Kyverno smoke-test pod by name
+    policies.kyverno.io/category: Smoke Test
+    policies.kyverno.io/severity: low
+    policies.kyverno.io/description: >-
+      Denies Pods named kyverno-smoke-test-block-pod-by-name.
+      kube-system namespace is excluded.
+spec:
+  validationActions:
+    - Deny
+  evaluation:
+    admission:
+      enabled: true
+    background:
+      enabled: true
+  matchConstraints:
+    resourceRules:
+      - apiGroups:
+          - ""
+        apiVersions:
+          - v1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - pods
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: NotIn
+          values:
+            - kube-system
+  validations:
+    - expression: "object.metadata.name != 'kyverno-smoke-test-block-pod-by-name'"
+      message: >-
+        Pods named kyverno-smoke-test-block-pod-by-name are blocked by the
+        Kyverno smoke-test policy.

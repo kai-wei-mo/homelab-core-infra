@@ -22,6 +22,9 @@ HELM_APPS=(
   agentgateway-crds
   alertmanager
   audiobookshelf
+  calibre-web
+  github-actions-runner-systems
+  github-actions-runners
   cert-manager
   cloudflare-tunnel-remote
   cloudnative-pg
@@ -33,6 +36,7 @@ HELM_APPS=(
   immich-private
   jellyfin
   jenkins
+  kyverno
   loki
   mcp-kubernetes
   minio
@@ -123,6 +127,38 @@ render_app() {
     done
 
     helm "${template_args[@]}" > install.yaml
+
+    # Extra scale sets share valuesFiles and differ by release name and GitHub repo.
+    # Each writes install-<releaseName>.yaml next to install.yaml.
+    local extra_count
+    extra_count="$(yq -r '.additionalReleases // [] | length' "$meta")"
+    local n_extra
+    for ((n_extra = 0; n_extra < extra_count; n_extra++)); do
+      local extra_release extra_url
+      extra_release="$(yq -r ".additionalReleases[$n_extra].releaseName" "$meta")"
+      extra_url="$(yq -r ".additionalReleases[$n_extra].githubConfigUrl" "$meta")"
+      if [[ -z "$extra_release" || "$extra_release" == "null" || -z "$extra_url" || "$extra_url" == "null" ]]; then
+        echo "error: additionalReleases[$n_extra] in $meta needs releaseName and githubConfigUrl" >&2
+        return 1
+      fi
+      local -a extra_args=("${template_args[@]}")
+      extra_args[1]="$extra_release"
+      # The chart uses runnerScaleSetName as the Kubernetes object name.
+      # Keep that unique per repo, then point the GitHub scale set name back
+      # at homelab so workflows can keep runs-on: homelab.
+      extra_args+=(--set "githubConfigUrl=${extra_url}" --set "runnerScaleSetName=${extra_release}")
+      helm "${extra_args[@]}" > "install-${extra_release}.yaml"
+      yq eval-all '(select(.kind == "AutoscalingRunnerSet") | .spec.runnerScaleSetName) = "homelab"' -i "install-${extra_release}.yaml"
+      echo "    wrote $app/install-${extra_release}.yaml"
+    done
+
+    # Plane injects `timestamp: {{ now }}` into pod template annotations.
+    # Drop them because they force needless rollouts/churn and break Jobs
+    # (spec.template is immutable).
+    if [[ "$app" == "plane" ]] && grep -q '^[[:space:]]*timestamp:' install.yaml; then
+      grep -v '^[[:space:]]*timestamp:' install.yaml > install.yaml.tmp
+      mv install.yaml.tmp install.yaml
+    fi
   )
 
   echo "    wrote $app/values-default.yaml and $app/install.yaml"

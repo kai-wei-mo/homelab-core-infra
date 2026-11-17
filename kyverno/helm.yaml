@@ -1,0 +1,12 @@
+source: repo
+repository: https://kyverno.github.io/kyverno/
+repoName: kyverno
+chart: kyverno
+version: "3.10.0"
+releaseName: kyverno
+namespace: kyverno
+includeCrds: true
+valuesFiles:
+  - values-custom.yaml
+apiVersions:
+  - monitoring.coreos.com/v1

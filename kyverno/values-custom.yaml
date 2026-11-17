@@ -1,0 +1,79 @@
+crds:
+  install: true
+  migration:
+    # Helm post-upgrade Job; immutable Jobs fight Argo CD prune/apply.
+    enabled: false
+
+# Helm pre-/post-delete Jobs are not useful under plain manifests + Argo CD.
+webhooksCleanup:
+  enabled: false
+
+upgrade:
+  legacyPolicyCheck:
+    # pre-install/pre-upgrade Job; same Argo Job immutability problem.
+    enabled: false
+
+grafana:
+  enabled: false
+
+admissionController:
+  replicas: 1
+  rbac:
+    createViewRoleBinding: false
+  initContainer:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+      limits:
+        memory: 256Mi
+  container:
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        memory: 512Mi
+  serviceMonitor:
+    enabled: true
+    additionalLabels:
+      release: prometheus
+
+backgroundController:
+  replicas: 1
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 256Mi
+  serviceMonitor:
+    enabled: true
+    additionalLabels:
+      release: prometheus
+
+cleanupController:
+  replicas: 1
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      memory: 128Mi
+  serviceMonitor:
+    enabled: true
+    additionalLabels:
+      release: prometheus
+
+reportsController:
+  replicas: 1
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 256Mi
+  serviceMonitor:
+    enabled: true
+    additionalLabels:
+      release: prometheus
