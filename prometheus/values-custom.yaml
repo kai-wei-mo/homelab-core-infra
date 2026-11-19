@@ -2,6 +2,9 @@ prometheus:
   prometheusSpec:
     retention: 7d
     serviceMonitorSelectorNilUsesHelmValues: false
+    image:
+      tag: v3.8.1
+      sha: "2b6f734e372c1b4717008f7d0a0152316aedd4d13ae17ef1e3268dbfaf68041b"
     resources:
       requests:
         cpu: 150m
@@ -29,6 +32,12 @@ grafana:
 alertmanager:
   enabled: false
 
+# Standalone node-exporter Argo app owns the DaemonSet. Keeping the
+# kube-prometheus-stack copy enabled fights over hostNetwork:9100 and leaves
+# Pending pods on every node that already runs the standalone exporter.
+nodeExporter:
+  enabled: false
+
 kubeControllerManager:
   enabled: false
 kubeScheduler:
@@ -39,6 +48,14 @@ kubeProxy:
   enabled: false
 
 prometheusOperator:
+  image:
+    tag: v0.87.1
+    sha: "6dbbbbeca6d7b94aa30723bfaa55262e41b9f8c15304c484611c696503840aac"
+  admissionWebhooks:
+    patch:
+      image:
+        tag: 1.7.3
+        sha: "c7f925cc3ec386e11b7393f941a8844786311fd2328943fe3e7c744c373ed864"
   resources:
     requests:
       cpu: 25m
@@ -47,6 +64,9 @@ prometheusOperator:
       cpu: 50m
       memory: 100Mi
   prometheusConfigReloader:
+    image:
+      tag: v0.87.1
+      sha: "257ce3543e8f45c059dab488bcf897d8cc598cabd78afba12f41d6dbe36e22d2"
     resources:
       requests:
         cpu: 25m
@@ -56,6 +76,9 @@ prometheusOperator:
         memory: 100Mi
 
 kube-state-metrics:
+  image:
+    tag: v2.17.0
+    sha: "sha256:2bbc915567334b13632bf62c0a97084aff72a36e13c4dabd5f2f11c898c5bacd"
   resources:
     requests:
       cpu: 25m

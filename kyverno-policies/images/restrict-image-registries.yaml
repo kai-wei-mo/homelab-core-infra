@@ -18,6 +18,12 @@ spec:
       enabled: true
 
   matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: NotIn
+          values:
+            - kube-system
     resourceRules:
       - apiGroups: [""]
         apiVersions: ["v1"]
@@ -57,7 +63,12 @@ spec:
           'registry.k8s.io/',
           'gcr.io/',
           'public.ecr.aws/',
-          'proxy.golang.org/'
+          'ecr-public.aws.com/',
+          'proxy.golang.org/',
+          'reg.kyverno.io/',
+          'artifacts.plane.so/',
+          'cr.agentgateway.dev/',
+          'cr.fluentbit.io/'
         ]
   validations:
     - expression: >-

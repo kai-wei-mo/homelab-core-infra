@@ -1,6 +1,13 @@
 adminUser: admin
 adminPassword: admin   # OK for private network
 
+image:
+  tag: "12.3.0"
+  sha: "70d9599b186ce287be0d2c5ba9a78acb2e86c1a68c9c41449454d0fc3eeb84e8"
+
+testFramework:
+  enabled: false
+
 resources:
   requests:
     cpu: 25m
@@ -10,6 +17,9 @@ resources:
     memory: 400Mi
 
 sidecar:
+  image:
+    tag: 2.1.2
+    sha: "716b0b33ff2dc938a3f2bc64e5ea791d81fb09760bcd27cec1eb896968d6e134"
   resources:
     requests:
       cpu: 25m

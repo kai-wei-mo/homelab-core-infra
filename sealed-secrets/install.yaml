@@ -175,7 +175,7 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: sealed-secrets-controller
-  namespace: jellyfin
+  namespace: kube-system
   labels:
     app.kubernetes.io/name: sealed-secrets
     helm.sh/chart: sealed-secrets-2.18.3
@@ -252,14 +252,14 @@ subjects:
   - apiGroup: ""
     kind: ServiceAccount
     name: sealed-secrets-controller
-    namespace: jellyfin
+    namespace: kube-system
 ---
 # Source: sealed-secrets/templates/role.yaml
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   name: sealed-secrets-controller-key-admin
-  namespace: jellyfin
+  namespace: kube-system
   labels:
     app.kubernetes.io/name: sealed-secrets
     helm.sh/chart: sealed-secrets-2.18.3
@@ -290,7 +290,7 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   name: sealed-secrets-controller-service-proxier
-  namespace: jellyfin
+  namespace: kube-system
   labels:
     app.kubernetes.io/name: sealed-secrets
     helm.sh/chart: sealed-secrets-2.18.3
@@ -324,7 +324,7 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   name: sealed-secrets-controller-key-admin
-  namespace: jellyfin
+  namespace: kube-system
   labels:
     app.kubernetes.io/name: sealed-secrets
     helm.sh/chart: sealed-secrets-2.18.3
@@ -341,14 +341,14 @@ subjects:
   - apiGroup: ""
     kind: ServiceAccount
     name: sealed-secrets-controller
-    namespace: jellyfin
+    namespace: kube-system
 ---
 # Source: sealed-secrets/templates/role-binding.yaml
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   name: sealed-secrets-controller-service-proxier
-  namespace: jellyfin
+  namespace: kube-system
   labels:
     app.kubernetes.io/name: sealed-secrets
     helm.sh/chart: sealed-secrets-2.18.3
@@ -371,7 +371,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: sealed-secrets-controller
-  namespace: jellyfin
+  namespace: kube-system
   labels:
     app.kubernetes.io/name: sealed-secrets
     helm.sh/chart: sealed-secrets-2.18.3
@@ -395,7 +395,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: sealed-secrets-controller-metrics
-  namespace: jellyfin
+  namespace: kube-system
   labels:
     app.kubernetes.io/name: sealed-secrets
     helm.sh/chart: sealed-secrets-2.18.3
@@ -420,7 +420,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: sealed-secrets-controller
-  namespace: jellyfin
+  namespace: kube-system
   labels:
     app.kubernetes.io/name: sealed-secrets
     helm.sh/chart: sealed-secrets-2.18.3
@@ -456,7 +456,7 @@ spec:
             - :8080
             - --listen-metrics-addr
             - :8081
-          image: docker.io/bitnami/sealed-secrets-controller:0.36.0
+          image: docker.io/bitnami/sealed-secrets-controller:0.36.0@sha256:a9054cb82fcc54c3cda131e11c6df816531398d1cfd7f36848ce2b6624e90d49
           imagePullPolicy: IfNotPresent
           env:
             - name: GOMEMLIMIT

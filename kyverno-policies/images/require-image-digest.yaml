@@ -18,6 +18,12 @@ spec:
       enabled: true
 
   matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: NotIn
+          values:
+            - kube-system
     resourceRules:
       - apiGroups: [""]
         apiVersions: ["v1"]

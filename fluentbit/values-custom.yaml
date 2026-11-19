@@ -2,6 +2,10 @@
 # ghcr.io is the upstream source of truth for Fluent Bit images.
 image:
   repository: ghcr.io/fluent/fluent-bit
+  tag: "5.0.9@sha256:ccda4cbd0f87be1e04cc1d5425bc84a6669051d4ac93a6b7a053c3ba9832aa14"
+
+testFramework:
+  enabled: false
 
 tolerations:
   - operator: Exists
@@ -34,7 +38,7 @@ resources:
 # Raise host inotify limits before tail starts (fs.inotify is not namespaced)
 initContainers:
   - name: raise-inotify-limits
-    image: busybox:1.36
+    image: docker.io/library/busybox:1.36@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
     securityContext:
       privileged: true
       resources:

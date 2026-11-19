@@ -4,6 +4,7 @@ repoName: sealed-secrets
 chart: sealed-secrets
 version: "2.18.3"
 releaseName: sealed-secrets
+namespace: kube-system
 includeCrds: true
 valuesFiles:
   - values-custom.yaml

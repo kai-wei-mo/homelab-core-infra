@@ -886,7 +886,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: canary
-          image: docker.io/grafana/loki-canary:3.7.3
+          image: docker.io/grafana/loki-canary@sha256:8073c4a5cb70191f4ebf5481704b3a665a92c764de3f03e7f42578aa3b8c2e6a
           imagePullPolicy: IfNotPresent
           args:
             - -addr=loki-gateway.logging.svc.cluster.local.:80
@@ -975,7 +975,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: nginx
-          image: docker.io/nginxinc/nginx-unprivileged:1.31-alpine
+          image: docker.io/nginxinc/nginx-unprivileged@sha256:592b23aa79a6e6c08ba4b20f1fff700e1328895705966722608e115d62e52d39
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -1010,7 +1010,7 @@ spec:
               cpu: 25m
               memory: 50Mi
         - name: exporter
-          image: ghcr.io/jkroepke/access-log-exporter:0.4.6
+          image: ghcr.io/jkroepke/access-log-exporter@sha256:9a38823360dcdebf06a98ec8d1950f77459a89cc63debee7945cc3461ddef3e5
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 4040
@@ -1157,7 +1157,7 @@ spec:
           emptyDir: {}
       containers:
         - name: loki
-          image: docker.io/grafana/loki:3.7.3
+          image: docker.io/grafana/loki@sha256:70b9f699fc9bb868b62f1cfd4f787dfa50242f1fd92e6089787d5d7daea75fe8
           imagePullPolicy: IfNotPresent
           args:
             - -config.file=/etc/loki/config/config.yaml
@@ -1227,7 +1227,7 @@ spec:
               cpu: 100m
               memory: 550Mi
         - name: loki-sc-rules
-          image: docker.io/kiwigrid/k8s-sidecar:2.8.1
+          image: docker.io/kiwigrid/k8s-sidecar@sha256:abb55b2165c60e8f97e473862c7a3123df6f67d44f592949577c29b8fb2df9d6
           imagePullPolicy: IfNotPresent
           ports:
             - name: http-sidecar

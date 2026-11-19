@@ -91,7 +91,7 @@ spec:
             readOnlyRootFilesystem: true
             runAsNonRoot: true
             runAsUser: 1000
-          image: "docker.io/emberstack/kubernetes-reflector:10.0.15"
+          image: "docker.io/emberstack/kubernetes-reflector:10.0.15@sha256:6a4b18332e061a5432a1902b5ca1b940b7d2bb12bace89441302507f9fda1c52"
           imagePullPolicy: IfNotPresent
           env:
             - name: ES_Serilog__MinimumLevel__Default

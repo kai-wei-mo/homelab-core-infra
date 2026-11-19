@@ -91396,7 +91396,7 @@ spec:
       automountServiceAccountToken: true
       initContainers:
         - name: kyverno-pre
-          image: "reg.kyverno.io/kyverno/kyvernopre:v1.20.0"
+          image: "reg.kyverno.io/kyverno/kyvernopre:v1.20.0@sha256:339067e083430e0c97007541bef9cfdbac89bee13f7228772c77ae8aead14b8b"
           imagePullPolicy: IfNotPresent
           args:
             - --loggingFormat=text
@@ -91444,7 +91444,7 @@ spec:
             value: kyverno-svc
       containers:
         - name: kyverno
-          image: "reg.kyverno.io/kyverno/kyverno:v1.20.0"
+          image: "reg.kyverno.io/kyverno/kyverno:v1.20.0@sha256:9de49c5416ea536f00a205527197ac048abdf32c5a75d633cd9afff8928f359d"
           imagePullPolicy: IfNotPresent
           args:
             - --caSecretName=kyverno-svc.kyverno.svc.kyverno-tls-ca
@@ -91636,7 +91636,7 @@ spec:
       automountServiceAccountToken: true
       containers:
         - name: controller
-          image: "reg.kyverno.io/kyverno/background-controller:v1.20.0"
+          image: "reg.kyverno.io/kyverno/background-controller:v1.20.0@sha256:c72df38320a48fc9de10f9d23d087a117853bb08207b7f60f6d1e8457fb3ddb7"
           imagePullPolicy: IfNotPresent
           ports:
           - containerPort: 9443
@@ -91770,7 +91770,7 @@ spec:
       automountServiceAccountToken: true
       containers:
         - name: controller
-          image: "reg.kyverno.io/kyverno/cleanup-controller:v1.20.0"
+          image: "reg.kyverno.io/kyverno/cleanup-controller:v1.20.0@sha256:0f9ce0c203561c52499e871a987ff987371f57385fcafe7af1a01dfd6db1feee"
           imagePullPolicy: IfNotPresent
           ports:
           - containerPort: 9443
@@ -91938,7 +91938,7 @@ spec:
       automountServiceAccountToken: true
       containers:
         - name: controller
-          image: "reg.kyverno.io/kyverno/reports-controller:v1.20.0"
+          image: "reg.kyverno.io/kyverno/reports-controller:v1.20.0@sha256:f54e3cc106fadb1a615d0ec11c42f741f51d3580a5f70dfbe7bd7ec58864ef03"
           imagePullPolicy: IfNotPresent
           ports:
           - containerPort: 9443
@@ -92166,7 +92166,7 @@ spec:
   restartPolicy: Never
   containers:
     - name: test
-      image: ghcr.io/kyverno/readiness-checker:v1.20.0
+      image: ghcr.io/kyverno/readiness-checker:v1.20.0@sha256:6079a30d75fe7ba868a5a7e5dfa71ee92a3a8bae97adcea1c8cfb1009280ee6c
       imagePullPolicy: IfNotPresent
       resources:
         limits:
@@ -92216,7 +92216,7 @@ spec:
   restartPolicy: Never
   containers:
     - name: test
-      image: ghcr.io/kyverno/readiness-checker:v1.20.0
+      image: ghcr.io/kyverno/readiness-checker:v1.20.0@sha256:6079a30d75fe7ba868a5a7e5dfa71ee92a3a8bae97adcea1c8cfb1009280ee6c
       imagePullPolicy: IfNotPresent
       resources:
         limits:
@@ -92267,7 +92267,7 @@ spec:
   restartPolicy: Never
   containers:
     - name: test
-      image: ghcr.io/kyverno/readiness-checker:v1.20.0
+      image: ghcr.io/kyverno/readiness-checker:v1.20.0@sha256:6079a30d75fe7ba868a5a7e5dfa71ee92a3a8bae97adcea1c8cfb1009280ee6c
       imagePullPolicy: IfNotPresent
       resources:
         limits:
@@ -92317,7 +92317,7 @@ spec:
   restartPolicy: Never
   containers:
     - name: test
-      image: ghcr.io/kyverno/readiness-checker:v1.20.0
+      image: ghcr.io/kyverno/readiness-checker:v1.20.0@sha256:6079a30d75fe7ba868a5a7e5dfa71ee92a3a8bae97adcea1c8cfb1009280ee6c
       imagePullPolicy: IfNotPresent
       resources:
         limits:
@@ -92368,7 +92368,7 @@ spec:
   restartPolicy: Never
   containers:
     - name: test
-      image: ghcr.io/kyverno/readiness-checker:v1.20.0
+      image: ghcr.io/kyverno/readiness-checker:v1.20.0@sha256:6079a30d75fe7ba868a5a7e5dfa71ee92a3a8bae97adcea1c8cfb1009280ee6c
       imagePullPolicy: IfNotPresent
       resources:
         limits:

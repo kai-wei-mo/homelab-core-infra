@@ -1,6 +1,14 @@
-prometheus:
-  monitor:
-    enabled: true
+image:
+  tag: v1.10.2
+  digest: "sha256:337ff1d356b68d39cef853e8c6345de11ce7556bb34cda8bd205bcf2ed30b565"
+
+podLabels:
+  # Used by ServiceMonitor jobLabel so dashboards/rules see job="node-exporter"
+  jobLabel: node-exporter
+
+service:
+  labels:
+    jobLabel: node-exporter
 
 resources:
   requests:
@@ -9,3 +17,8 @@ resources:
   limits:
     cpu: 50m
     memory: 100Mi
+
+prometheus:
+  monitor:
+    enabled: true
+    jobLabel: jobLabel

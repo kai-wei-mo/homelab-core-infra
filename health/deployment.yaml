@@ -14,18 +14,18 @@ spec:
     spec:
       containers:
         - name: echo
-          image: hashicorp/http-echo:0.2.3
+          image: docker.io/hashicorp/http-echo:0.2.3@sha256:ba27d460cd1f22a1a4331bdf74f4fccbc025552357e8a3249c40ae216275de96
           args:
             - "-text=OK - service healthy"
           ports:
             - containerPort: 5678
-                  resources:
-                    requests:
-                      cpu: 25m
-                      memory: 50Mi
-                    limits:
-                      cpu: 50m
-                      memory: 100Mi
+          resources:
+            requests:
+              cpu: 25m
+              memory: 50Mi
+            limits:
+              cpu: 50m
+              memory: 100Mi
           readinessProbe:
             httpGet:
               path: /

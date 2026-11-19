@@ -57,7 +57,7 @@ spec:
       serviceAccountName: plex-cloudflare-tunnel-remote
       containers:
       - name: cloudflared
-        image: "cloudflare/cloudflared:latest"
+        image: "docker.io/cloudflare/cloudflared:latest@sha256:404528c1cd63c3eb882c257ae524919e4376115e6fe57befca8d603656a91a4c"
         imagePullPolicy: IfNotPresent
         command:
           - cloudflared

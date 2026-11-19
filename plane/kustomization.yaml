@@ -13,6 +13,18 @@ resources:
   - caddy.yaml
   - install.yaml
 
+images:
+  - name: artifacts.plane.so/makeplane/plane-frontend
+    newTag: v1.5.0@sha256:d6e8afb888431c8d2bc77d4ff7244a5cd28f8c674aa46f114315b8300014b8ce
+  - name: artifacts.plane.so/makeplane/plane-space
+    newTag: v1.5.0@sha256:e7fd925a61796c4e37c2c42b39bf0c660dd0d4ca220705df70bee9f5e28e9273
+  - name: artifacts.plane.so/makeplane/plane-admin
+    newTag: v1.5.0@sha256:3857dc1000f08446375c277674ccda119ab092562f454e935bdba3aca5c5f4ee
+  - name: artifacts.plane.so/makeplane/plane-live
+    newTag: v1.5.0@sha256:f285e6979ed213b39207fcdf62abee9b5bde5dcc3731b4346d71e3a4f595810f
+  - name: artifacts.plane.so/makeplane/plane-backend
+    newTag: v1.5.0@sha256:386f659e0e43c9cb29050fb71439f04f40c5c7e1d93cca2c810bc7e2b1134daf
+
 # Chart PathPrefix routes send /god-mode to admin nginx, which 301s to :3000.
 # Insert a 302 trailing-slash middleware ahead of the service (regex is exact
 # path only, so /god-mode/ is unchanged).

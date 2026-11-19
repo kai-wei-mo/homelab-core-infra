@@ -1,5 +1,8 @@
 fullnameOverride: policy-reporter
 
+image:
+  tag: "3.11.2@sha256:2b33409d34be3195f16d9ed2c89f8b58001aeec986b254ba6bb45323d6d1e884"
+
 metrics:
   enabled: true
 
@@ -12,6 +15,8 @@ resources:
 
 ui:
   enabled: true
+  image:
+    tag: "2.9.1@sha256:642762427ef5bc941b22f51f6e7c5c8f116a0635132239d11fc89826edbd3eaf"
   resources:
     requests:
       cpu: 50m
@@ -36,6 +41,8 @@ ui:
 plugin:
   kyverno:
     enabled: true
+    image:
+      tag: "0.7.3@sha256:777d2318ff194c666ce1cb1f881c0556d6dc2c1cda6b3990d5c1a42bdb64ae2e"
     resources:
       requests:
         cpu: 50m

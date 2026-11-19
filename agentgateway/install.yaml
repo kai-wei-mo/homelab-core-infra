@@ -366,6 +366,8 @@ spec:
               value: cr.agentgateway.dev
             - name: AGW_PROXY_IMAGE_REPOSITORY
               value: agentgateway
+            - name: AGW_PROXY_IMAGE_TAG
+              value: "v1.8.1@sha256:d6298255637ec9712b02287d7eb097dc419dd2093b0946567714b51838b9b695"
 
             - name: AGW_LOG_LEVEL
               value: "info"
