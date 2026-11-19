@@ -39,3 +39,11 @@ persistence:
     type: hostPath
     hostPath: /mnt/seagate/audiobookshelf
     mountPath: /data
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 300Mi
+  limits:
+    cpu: "1"
+    memory: 1100Mi

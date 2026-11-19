@@ -922,6 +922,13 @@ spec:
               port: http-metrics
             initialDelaySeconds: 15
             timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 50m
+              memory: 100Mi
+            requests:
+              cpu: 25m
+              memory: 50Mi
 ---
 # Source: loki/templates/gateway/deployment.yaml
 apiVersion: apps/v1
@@ -995,6 +1002,13 @@ spec:
               mountPath: /tmp
             - name: docker-entrypoint-d-override
               mountPath: /docker-entrypoint.d
+          resources:
+            limits:
+              cpu: 50m
+              memory: 100Mi
+            requests:
+              cpu: 25m
+              memory: 50Mi
         - name: exporter
           image: ghcr.io/jkroepke/access-log-exporter:0.4.6
           imagePullPolicy: IfNotPresent
@@ -1009,8 +1023,12 @@ spec:
             - --preset
             - loki
           resources:
-            limits: {}
-            requests: {}
+            limits:
+              cpu: 50m
+              memory: 100Mi
+            requests:
+              cpu: 25m
+              memory: 50Mi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -1157,6 +1175,8 @@ spec:
               containerPort: 7946
               protocol: TCP
           env:
+            - name: GOMEMLIMIT
+              value: 680MiB
             - name: GOGC
               value: "80"
             - name: POD_IP
@@ -1199,6 +1219,13 @@ spec:
               mountPath: /tmp
             - name: sc-rules-volume
               mountPath: "/rules"
+          resources:
+            limits:
+              cpu: 200m
+              memory: 800Mi
+            requests:
+              cpu: 100m
+              memory: 550Mi
         - name: loki-sc-rules
           image: docker.io/kiwigrid/k8s-sidecar:2.8.1
           imagePullPolicy: IfNotPresent
@@ -1206,6 +1233,13 @@ spec:
             - name: http-sidecar
               containerPort: 8080
               protocol: TCP
+          resources:
+            limits:
+              cpu: 50m
+              memory: 200Mi
+            requests:
+              cpu: 25m
+              memory: 100Mi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

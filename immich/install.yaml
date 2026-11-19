@@ -222,6 +222,13 @@ spec:
             initialDelaySeconds: 0
             periodSeconds: 10
             timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 50m
+              memory: 400Mi
+            requests:
+              cpu: 25m
+              memory: 300Mi
           startupProbe:
             failureThreshold: 60
             httpGet:
@@ -319,6 +326,13 @@ spec:
             initialDelaySeconds: 0
             periodSeconds: 10
             timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: "2"
+              memory: 1600Mi
+            requests:
+              cpu: 100m
+              memory: 1050Mi
           startupProbe:
             failureThreshold: 30
             httpGet:
@@ -421,6 +435,13 @@ spec:
             initialDelaySeconds: 5
             periodSeconds: 10
             timeoutSeconds: 5
+          resources:
+            limits:
+              cpu: 50m
+              memory: 100Mi
+            requests:
+              cpu: 25m
+              memory: 50Mi
           startupProbe:
             exec:
               command:

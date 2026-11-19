@@ -27,3 +27,10 @@ spec:
                   name: karina-minio
                   key: secret-key
           command: ["python", "-c", "import db; db._s3()"]
+                  resources:
+                    requests:
+                      cpu: 25m
+                      memory: 50Mi
+                    limits:
+                      cpu: 50m
+                      memory: 100Mi

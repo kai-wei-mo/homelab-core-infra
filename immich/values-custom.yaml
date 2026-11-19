@@ -24,6 +24,17 @@ immich:
 
 valkey:
   enabled: true
+  controllers:
+    main:
+      containers:
+        main:
+          resources:
+            requests:
+              cpu: 25m
+              memory: 50Mi
+            limits:
+              cpu: 50m
+              memory: 100Mi
   persistence:
     data:
       type: persistentVolumeClaim
@@ -31,6 +42,17 @@ valkey:
       size: 1Gi
 
 server:
+  controllers:
+    main:
+      containers:
+        main:
+          resources:
+            requests:
+              cpu: 100m
+              memory: 1050Mi
+            limits:
+              cpu: "2"
+              memory: 1600Mi
   ingress:
     main:
       enabled: true
@@ -55,3 +77,16 @@ server:
         - secretName: home-chaewon-io-wildcard
           hosts:
             - immich.home.chaewon.io
+
+machine-learning:
+  controllers:
+    main:
+      containers:
+        main:
+          resources:
+            requests:
+              cpu: 25m
+              memory: 300Mi
+            limits:
+              cpu: 50m
+              memory: 400Mi

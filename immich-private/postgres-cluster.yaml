@@ -9,6 +9,13 @@ spec:
   instances: 1
   storage:
     size: 5Gi
+  resources:
+    requests:
+      cpu: 25m
+      memory: 300Mi
+    limits:
+      cpu: 100m
+      memory: 700Mi
   imageName: ghcr.io/tensorchord/cloudnative-vectorchord:16.9-0.4.3
   postgresql:
     shared_preload_libraries:

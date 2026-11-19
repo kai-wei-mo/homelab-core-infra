@@ -31,6 +31,13 @@ spec:
               readOnly: true
             - name: work
               mountPath: /work
+          resources:
+            requests:
+              cpu: 25m
+              memory: 50Mi
+            limits:
+              cpu: 50m
+              memory: 100Mi
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -79,7 +86,7 @@ spec:
               cpu: 25m
               memory: 150Mi
             limits:
-              cpu: 500m
+              cpu: 50m
               memory: 200Mi
           securityContext:
             allowPrivilegeEscalation: false

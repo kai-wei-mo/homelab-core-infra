@@ -42,3 +42,11 @@ ingress:
 
 networkPolicy:
   enabled: false
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 550Mi
+  limits:
+    cpu: 200m
+    memory: 800Mi

@@ -1,6 +1,28 @@
 adminUser: admin
 adminPassword: admin   # OK for private network
 
+resources:
+  requests:
+    cpu: 25m
+    memory: 200Mi
+  limits:
+    cpu: 50m
+    memory: 400Mi
+
+sidecar:
+  resources:
+    requests:
+      cpu: 25m
+      memory: 400Mi
+    limits:
+      cpu: 50m
+      memory: 600Mi
+  dashboards:
+    enabled: true
+    label: grafana_dashboard
+    labelValue: "1"
+    searchNamespace: monitoring
+
 service:
   type: ClusterIP
 
@@ -31,11 +53,3 @@ datasources:
         type: loki
         url: http://loki-gateway.logging.svc.cluster.local
         access: proxy
-
-# Pick up ConfigMaps labeled grafana_dashboard (Fluent Bit, grafana-dashboards, etc.)
-sidecar:
-  dashboards:
-    enabled: true
-    label: grafana_dashboard
-    labelValue: "1"
-    searchNamespace: monitoring

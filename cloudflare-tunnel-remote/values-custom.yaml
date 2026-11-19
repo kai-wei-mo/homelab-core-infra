@@ -5,7 +5,8 @@ replicaCount: 1
 
 resources:
   requests:
-    cpu: 50m
-    memory: 64Mi
+    cpu: 25m
+    memory: 50Mi
   limits:
-    memory: 128Mi
+    cpu: 50m
+    memory: 100Mi

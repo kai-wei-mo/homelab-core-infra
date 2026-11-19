@@ -2,6 +2,24 @@ controller:
   replicas: 0
   serviceType: ClusterIP
 
+  resources:
+    requests:
+      cpu: 50m
+      memory: 300Mi
+    limits:
+      cpu: "2"
+      memory: 4100Mi
+
+  sidecars:
+    configAutoReload:
+          resources:
+            requests:
+              cpu: 25m
+              memory: 50Mi
+            limits:
+              cpu: 50m
+              memory: 100Mi
+
   admin:
     # createSecret must stay true so the chart mounts the secret as
     # chart-admin-username/password for JCasC; existingSecret skips creating one.

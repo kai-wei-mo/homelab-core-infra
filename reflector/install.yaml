@@ -129,6 +129,11 @@ spec:
             periodSeconds: 10
             timeoutSeconds: 10
           resources:
-            {}
+            limits:
+              cpu: 50m
+              memory: 400Mi
+            requests:
+              cpu: 25m
+              memory: 300Mi
           volumeMounts:
             []

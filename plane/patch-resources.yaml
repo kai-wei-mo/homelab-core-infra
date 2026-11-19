@@ -1,0 +1,107 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: plane-pgdb-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      containers:
+        - name: plane-pgdb
+          resources:
+            requests:
+              cpu: 25m
+              memory: 100Mi
+            limits:
+              cpu: 50m
+              memory: 100Mi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: plane-redis-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      containers:
+        - name: plane-redis
+          resources:
+            requests:
+              cpu: 25m
+              memory: 50Mi
+            limits:
+              cpu: 50m
+              memory: 100Mi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: plane-rabbitmq-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      containers:
+        - name: plane-rabbitmq
+          resources:
+            requests:
+              cpu: 25m
+              memory: 200Mi
+            limits:
+              cpu: 50m
+              memory: 300Mi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: plane-minio-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      containers:
+        - name: plane-minio
+          resources:
+            requests:
+              cpu: 25m
+              memory: 150Mi
+            limits:
+              cpu: 50m
+              memory: 200Mi
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: plane-api-migrate-1
+  namespace: plane
+spec:
+  template:
+    spec:
+      containers:
+        - name: plane-api-migrate
+          resources:
+            requests:
+              cpu: 100m
+              memory: 50Mi
+            limits:
+              cpu: 200m
+              memory: 100Mi
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: plane-minio-bucket-1
+  namespace: plane
+spec:
+  template:
+    spec:
+      containers:
+        - name: plane-minio-bucket
+          resources:
+            requests:
+              cpu: 25m
+              memory: 50Mi
+            limits:
+              cpu: 50m
+              memory: 100Mi

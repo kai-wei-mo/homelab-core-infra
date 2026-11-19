@@ -35,18 +35,75 @@ core:
   existingSecret: harbor-credentials
   existingXsrfSecret: harbor-credentials
   secretName: harbor-credentials
+  resources:
+    requests:
+      cpu: 25m
+      memory: 100Mi
+    limits:
+      cpu: 50m
+      memory: 100Mi
 
 jobservice:
   existingSecret: harbor-credentials
+  resources:
+    requests:
+      cpu: 25m
+      memory: 50Mi
+    limits:
+      cpu: 50m
+      memory: 100Mi
+
+portal:
+  resources:
+    requests:
+      cpu: 25m
+      memory: 50Mi
+    limits:
+      cpu: 50m
+      memory: 100Mi
 
 registry:
   existingSecret: harbor-credentials
   credentials:
     existingSecret: harbor-credentials
+  registry:
+    resources:
+      requests:
+        cpu: 25m
+        memory: 50Mi
+      limits:
+        cpu: 50m
+        memory: 100Mi
+  controller:
+    resources:
+      requests:
+        cpu: 25m
+        memory: 50Mi
+      limits:
+        cpu: 50m
+        memory: 100Mi
 
 database:
   external:
     existingSecret: harbor-credentials
+  internal:
+    resources:
+      requests:
+        cpu: 25m
+        memory: 100Mi
+      limits:
+        cpu: 50m
+        memory: 200Mi
+
+redis:
+  internal:
+    resources:
+      requests:
+        cpu: 25m
+        memory: 50Mi
+      limits:
+        cpu: 50m
+        memory: 100Mi
 
 trivy:
   resources:
@@ -54,5 +111,5 @@ trivy:
       cpu: 25m
       memory: 100Mi
     limits:
-      cpu: 1
+      cpu: "1"
       memory: 100Mi

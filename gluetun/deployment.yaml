@@ -78,8 +78,13 @@ spec:
               port: http-proxy
             initialDelaySeconds: 15
             periodSeconds: 10
-            timeoutSeconds: 5
-            failureThreshold: 6
+                  resources:
+                    requests:
+                      cpu: 25m
+                      memory: 100Mi
+                    limits:
+                      cpu: 200m
+                      memory: 200Mi
       volumes:
         - name: tun
           hostPath:

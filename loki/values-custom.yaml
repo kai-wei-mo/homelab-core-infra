@@ -48,6 +48,48 @@ singleBinary:
   persistence:
     enabled: true
     size: 2Gi
+  resources:
+    requests:
+      cpu: 100m
+      memory: 550Mi
+    limits:
+      cpu: 200m
+      memory: 800Mi
+
+gateway:
+  resources:
+    requests:
+      cpu: 25m
+      memory: 50Mi
+    limits:
+      cpu: 50m
+      memory: 100Mi
+  metrics:
+      resources:
+        requests:
+          cpu: 25m
+          memory: 50Mi
+        limits:
+          cpu: 50m
+          memory: 100Mi
+
+lokiCanary:
+  resources:
+    requests:
+      cpu: 25m
+      memory: 50Mi
+    limits:
+      cpu: 50m
+      memory: 100Mi
+
+sidecar:
+  resources:
+    requests:
+      cpu: 25m
+      memory: 100Mi
+    limits:
+      cpu: 50m
+      memory: 200Mi
 
 # Zero out other deployment modes
 backend:

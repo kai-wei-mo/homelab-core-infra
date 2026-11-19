@@ -13755,6 +13755,13 @@ spec:
               drop:
               - ALL
             readOnlyRootFilesystem: true
+          resources:
+            limits:
+              cpu: 50m
+              memory: 200Mi
+            requests:
+              cpu: 25m
+              memory: 100Mi
       nodeSelector:
         kubernetes.io/os: "linux"
 ---
@@ -13830,10 +13837,11 @@ spec:
                 fieldPath: metadata.namespace
           resources:
             limits:
+              cpu: 50m
               memory: 100Mi
             requests:
               cpu: 25m
-              memory: 100Mi
+              memory: 50Mi
           # LivenessProbe settings are based on those used for the Kubernetes
           # controller-manager. See:
           # https://github.com/kubernetes/kubernetes/blob/806b30170c61a38fedd54cc9ede4cd6275a1ad3b/cmd/kubeadm/app/util/staticpod/utils.go#L241-L245
@@ -13945,6 +13953,13 @@ spec:
             valueFrom:
               fieldRef:
                 fieldPath: metadata.namespace
+          resources:
+            limits:
+              cpu: 50m
+              memory: 100Mi
+            requests:
+              cpu: 25m
+              memory: 50Mi
       nodeSelector:
         kubernetes.io/os: "linux"
 ---

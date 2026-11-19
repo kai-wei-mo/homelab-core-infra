@@ -779,6 +779,13 @@ spec:
           mountPath: /etc/core/ca
         - name: psc
           mountPath: /etc/core/token
+        resources:
+          limits:
+            cpu: 50m
+            memory: 100Mi
+          requests:
+            cpu: 25m
+            memory: 100Mi
       volumes:
       - name: config
         configMap:
@@ -878,6 +885,13 @@ spec:
           timeoutSeconds: 1
           failureThreshold: 3
           successThreshold: 1
+        resources:
+          limits:
+            cpu: 50m
+            memory: 100Mi
+          requests:
+            cpu: 25m
+            memory: 50Mi
         env:
           - name: CORE_SECRET
             valueFrom:
@@ -976,6 +990,13 @@ spec:
       - name: portal
         image: docker.io/goharbor/harbor-portal:v2.15.4
         imagePullPolicy: IfNotPresent
+        resources:
+          limits:
+            cpu: 50m
+            memory: 100Mi
+          requests:
+            cpu: 25m
+            memory: 50Mi
         securityContext: 
           allowPrivilegeEscalation: false
           capabilities:
@@ -1094,6 +1115,13 @@ spec:
           timeoutSeconds: 1
           failureThreshold: 3
           successThreshold: 1
+        resources:
+          limits:
+            cpu: 50m
+            memory: 100Mi
+          requests:
+            cpu: 25m
+            memory: 50Mi
         securityContext: 
           allowPrivilegeEscalation: false
           capabilities:
@@ -1148,6 +1176,13 @@ spec:
           timeoutSeconds: 1
           failureThreshold: 3
           successThreshold: 1
+        resources:
+          limits:
+            cpu: 50m
+            memory: 100Mi
+          requests:
+            cpu: 25m
+            memory: 50Mi
         securityContext: 
           allowPrivilegeEscalation: false
           capabilities:
@@ -1308,6 +1343,13 @@ spec:
           timeoutSeconds: 1
           failureThreshold: 3
           successThreshold: 1
+        resources:
+          limits:
+            cpu: 50m
+            memory: 200Mi
+          requests:
+            cpu: 25m
+            memory: 100Mi
         envFrom:
           - secretRef:
               name: "harbor-database"
@@ -1419,6 +1461,13 @@ spec:
           timeoutSeconds: 1
           failureThreshold: 3
           successThreshold: 1
+        resources:
+          limits:
+            cpu: 50m
+            memory: 100Mi
+          requests:
+            cpu: 25m
+            memory: 50Mi
         volumeMounts:
         - name: data
           mountPath: /var/lib/redis
@@ -1589,7 +1638,7 @@ spec:
             successThreshold: 1
           resources:
             limits:
-              cpu: 1
+              cpu: "1"
               memory: 100Mi
             requests:
               cpu: 25m

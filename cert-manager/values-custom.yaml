@@ -13,9 +13,28 @@ replicaCount: 1
 resources:
   requests:
     cpu: 25m
-    memory: 100Mi
+    memory: 50Mi
   limits:
+    cpu: 50m
     memory: 100Mi
+
+cainjector:
+  resources:
+    requests:
+      cpu: 25m
+      memory: 100Mi
+    limits:
+      cpu: 50m
+      memory: 200Mi
+
+webhook:
+  resources:
+    requests:
+      cpu: 25m
+      memory: 50Mi
+    limits:
+      cpu: 50m
+      memory: 100Mi
 
 # Post-install smoke-check Job; immutable Jobs fight with Argo CD's
 # apply/prune loop, and Argo's own health checks cover the same ground.

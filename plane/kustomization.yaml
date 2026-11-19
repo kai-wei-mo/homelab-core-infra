@@ -19,6 +19,7 @@ resources:
 patches:
   - path: patch-web-url.yaml
   - path: patch-caddy.yaml
+  - path: patch-resources.yaml
   # Job pod templates are immutable, need this to upgrade chart
   - target:
       group: batch

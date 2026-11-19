@@ -1827,6 +1827,13 @@ spec:
           name: raise-inotify-limits
           securityContext:
             privileged: true
+            resources:
+              limits:
+                cpu: 50m
+                memory: 100Mi
+              requests:
+                cpu: 25m
+                memory: 50Mi
           volumeMounts:
           - mountPath: /mnt/host-proc-sys
             name: host-proc-sys
@@ -1858,6 +1865,13 @@ spec:
             httpGet:
               path: /api/v2/health
               port: http
+          resources:
+            limits:
+              cpu: "1"
+              memory: 3100Mi
+            requests:
+              cpu: 100m
+              memory: 550Mi
           volumeMounts:
             - name: config
               mountPath: /fluent-bit/etc/conf

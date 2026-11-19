@@ -19,6 +19,13 @@ spec:
             - "-text=OK - service healthy"
           ports:
             - containerPort: 5678
+                  resources:
+                    requests:
+                      cpu: 25m
+                      memory: 50Mi
+                    limits:
+                      cpu: 50m
+                      memory: 100Mi
           readinessProbe:
             httpGet:
               path: /
