@@ -1,0 +1,12 @@
+source: repo
+repository: https://kyverno.github.io/policy-reporter
+repoName: policy-reporter
+chart: policy-reporter
+version: "3.11.2"
+releaseName: policy-reporter
+namespace: policy-reporter
+includeCrds: true
+valuesFiles:
+  - values-custom.yaml
+apiVersions:
+  - monitoring.coreos.com/v1

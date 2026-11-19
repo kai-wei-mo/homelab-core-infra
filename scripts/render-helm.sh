@@ -43,6 +43,7 @@ HELM_APPS=(
   node-exporter
   plex
   plane
+  policy-reporter
   prometheus
   qbittorrent
   reflector

@@ -1,0 +1,56 @@
+fullnameOverride: policy-reporter
+
+metrics:
+  enabled: true
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    memory: 256Mi
+
+ui:
+  enabled: true
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      memory: 128Mi
+  ingress:
+    enabled: true
+    className: traefik
+    annotations:
+      traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    hosts:
+      - host: policy-reporter.home.chaewon.io
+        paths:
+          - path: /
+            pathType: Prefix
+    tls:
+      - secretName: home-chaewon-io-wildcard
+        hosts:
+          - policy-reporter.home.chaewon.io
+
+plugin:
+  kyverno:
+    enabled: true
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        memory: 128Mi
+
+monitoring:
+  enabled: true
+  serviceMonitor:
+    labels:
+      release: prometheus
+  grafana:
+    namespace: monitoring
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      value: "1"
