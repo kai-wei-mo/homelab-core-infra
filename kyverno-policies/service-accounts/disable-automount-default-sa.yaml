@@ -1,0 +1,31 @@
+# https://kubernetes.io/docs/concepts/security/application-security-checklist/
+apiVersion: policies.kyverno.io/v1
+kind: MutatingPolicy
+metadata:
+  name: disable-automount-default-sa
+  annotations:
+    policies.kyverno.io/title: Disable automountServiceAccountToken on default SA
+    policies.kyverno.io/category: Service Account
+    policies.kyverno.io/severity: high
+    policies.kyverno.io/description: >-
+      Mutates the default ServiceAccount so tokens are not auto-mounted into Pods.
+spec:
+  evaluation:
+    admission:
+      enabled: true
+    mutateExisting:
+      enabled: true
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["serviceaccounts"]
+        resourceNames: ["default"]
+  mutations:
+    - patchType: ApplyConfiguration
+      applyConfiguration:
+        expression: |
+          Object{
+            automountServiceAccountToken: false
+          }

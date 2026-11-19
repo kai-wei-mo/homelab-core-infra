@@ -1,0 +1,31 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: restrict-nodeport-loadbalancer
+  annotations:
+    policies.kyverno.io/title: Restrict NodePort and LoadBalancer Services
+    policies.kyverno.io/category: Networking
+    policies.kyverno.io/severity: medium
+    policies.kyverno.io/description: >-
+      Services of type NodePort or LoadBalancer are disallowed in favor of tunnel/ingress routing.
+spec:
+  validationActions:
+    - Audit
+  evaluation:
+    admission:
+      enabled: true
+    background:
+      enabled: true
+
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["services"]
+  validations:
+    - expression: >-
+        object.spec.?type.orValue('ClusterIP') != 'NodePort' &&
+        object.spec.?type.orValue('ClusterIP') != 'LoadBalancer'
+      message: >-
+        Services of type NodePort or LoadBalancer are disallowed.

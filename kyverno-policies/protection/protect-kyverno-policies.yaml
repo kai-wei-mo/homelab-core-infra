@@ -1,0 +1,51 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: protect-kyverno-policies
+  annotations:
+    policies.kyverno.io/title: Protect Kyverno policies and exceptions
+    policies.kyverno.io/category: Protection
+    policies.kyverno.io/severity: critical
+    policies.kyverno.io/description: >-
+      Kyverno policy and exception resources may only be changed by allowlisted identities.
+spec:
+  validationActions:
+    - Audit
+  evaluation:
+    admission:
+      enabled: true
+    background:
+      enabled: false
+
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["policies.kyverno.io"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE", "DELETE"]
+        resources:
+          - validatingpolicies
+          - mutatingpolicies
+          - generatingpolicies
+          - deletingpolicies
+          - imagevalidatingpolicies
+          - policyexceptions
+      - apiGroups: ["kyverno.io"]
+        apiVersions: ["v1", "v2", "v2beta1"]
+        operations: ["CREATE", "UPDATE", "DELETE"]
+        resources:
+          - clusterpolicies
+          - policies
+          - policyexceptions
+  matchConditions:
+    - name: not-allowlisted
+      expression: >-
+        !(request.userInfo.username in [
+          'system:serviceaccount:argocd:argocd-application-controller',
+          'system:serviceaccount:argocd:argocd-server',
+          'system:serviceaccount:kyverno:kyverno-admission-controller',
+          'system:serviceaccount:kyverno:kyverno-background-controller'
+        ] || request.userInfo.groups.exists(g, g == 'system:masters'))
+  validations:
+    - expression: "false"
+      message: >-
+        Kyverno policies and exceptions may only be changed by allowlisted administrators and GitOps controllers.

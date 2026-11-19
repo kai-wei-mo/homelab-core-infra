@@ -1,0 +1,69 @@
+# https://kubernetes.io/docs/concepts/security/application-security-checklist/
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: restrict-rbac-wildcards-and-escalation
+  annotations:
+    policies.kyverno.io/title: Restrict RBAC wildcards and escalation verbs
+    policies.kyverno.io/category: RBAC
+    policies.kyverno.io/severity: critical
+    policies.kyverno.io/description: >-
+      Roles and ClusterRoles must not use wildcards or bind/escalate/impersonate, and must not grant sensitive secret, exec, proxy, or token permissions unless allowlisted.
+spec:
+  validationActions:
+    - Audit
+  evaluation:
+    admission:
+      enabled: true
+    background:
+      enabled: false
+
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["rbac.authorization.k8s.io"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["roles", "clusterroles"]
+  matchConditions:
+    - name: not-allowlisted
+      expression: >-
+        !(request.userInfo.username in [
+          'system:serviceaccount:argocd:argocd-application-controller',
+          'system:serviceaccount:argocd:argocd-server',
+          'system:serviceaccount:kyverno:kyverno-admission-controller',
+          'system:serviceaccount:kyverno:kyverno-background-controller'
+        ] || request.userInfo.groups.exists(g, g == 'system:masters'))
+  variables:
+    - name: rules
+      expression: "object.?rules.orValue([])"
+    - name: hasWildcard
+      expression: >-
+        variables.rules.exists(rule,
+          rule.?apiGroups.orValue([]).exists(g, g == '*') ||
+          rule.?resources.orValue([]).exists(r, r == '*') ||
+          rule.?verbs.orValue([]).exists(v, v == '*'))
+    - name: hasEscalationVerb
+      expression: >-
+        variables.rules.exists(rule,
+          rule.?verbs.orValue([]).exists(v, v in ['bind', 'escalate', 'impersonate']))
+    - name: hasSensitiveAccess
+      expression: >-
+        variables.rules.exists(rule,
+          (
+            rule.?resources.orValue([]).exists(r, r == 'secrets') &&
+            rule.?verbs.orValue([]).exists(v, v in ['get', 'list', 'watch', 'create', 'update', 'patch', 'delete', '*'])
+          ) ||
+          (
+            rule.?resources.orValue([]).exists(r, r in ['pods/exec', 'pods/attach', 'pods/portforward']) &&
+            rule.?verbs.orValue([]).exists(v, v in ['create', 'update', 'patch', '*'])
+          ) ||
+          (
+            rule.?resources.orValue([]).exists(r, r in ['nodes/proxy', 'serviceaccounts/token']) &&
+            rule.?verbs.orValue([]).exists(v, v in ['get', 'create', 'update', 'patch', '*'])
+          )
+        )
+  validations:
+    - expression: >-
+        !variables.hasWildcard && !variables.hasEscalationVerb && !variables.hasSensitiveAccess
+      message: >-
+        RBAC must not use wildcards, bind/escalate/impersonate, or grant secrets, pods/exec, nodes/proxy, or serviceaccounts/token access unless created by an allowlisted identity.

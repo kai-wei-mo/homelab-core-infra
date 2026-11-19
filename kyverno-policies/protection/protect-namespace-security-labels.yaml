@@ -1,0 +1,55 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: protect-namespace-security-labels
+  annotations:
+    policies.kyverno.io/title: Protect namespace security labels
+    policies.kyverno.io/category: Protection
+    policies.kyverno.io/severity: high
+    policies.kyverno.io/description: >-
+      Pod Security Admission and related security labels on Namespaces may only be changed by allowlisted identities.
+spec:
+  validationActions:
+    - Audit
+  evaluation:
+    admission:
+      enabled: true
+    background:
+      enabled: false
+
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["namespaces"]
+  matchConditions:
+    - name: security-labels-changing
+      expression: >-
+        (
+          request.operation == 'CREATE' &&
+          object.metadata.?labels.orValue({}).exists(k, k.startsWith('pod-security.kubernetes.io/'))
+        ) ||
+        (
+          request.operation == 'UPDATE' &&
+          (
+            object.metadata.?labels.orValue({}).exists(k,
+              k.startsWith('pod-security.kubernetes.io/') &&
+              object.metadata.labels[k] != oldObject.metadata.?labels.orValue({})[k]) ||
+            oldObject.metadata.?labels.orValue({}).exists(k,
+              k.startsWith('pod-security.kubernetes.io/') &&
+              !(k in object.metadata.?labels.orValue({})))
+          )
+        )
+    - name: not-allowlisted
+      expression: >-
+        !(request.userInfo.username in [
+          'system:serviceaccount:argocd:argocd-application-controller',
+          'system:serviceaccount:argocd:argocd-server',
+          'system:serviceaccount:kyverno:kyverno-admission-controller',
+          'system:serviceaccount:kyverno:kyverno-background-controller'
+        ] || request.userInfo.groups.exists(g, g == 'system:masters'))
+  validations:
+    - expression: "false"
+      message: >-
+        Namespace pod-security.kubernetes.io labels may only be changed by allowlisted administrators and GitOps controllers.

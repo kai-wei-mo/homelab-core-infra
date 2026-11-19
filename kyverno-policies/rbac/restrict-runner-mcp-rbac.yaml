@@ -1,0 +1,41 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: restrict-runner-mcp-rbac
+  annotations:
+    policies.kyverno.io/title: Restrict runner and MCP RBAC mutations
+    policies.kyverno.io/category: RBAC
+    policies.kyverno.io/severity: critical
+    policies.kyverno.io/description: >-
+      ServiceAccounts in mcp, GitHub Actions runner, and agentgateway namespaces cannot create or modify Roles, ClusterRoles, or bindings.
+spec:
+  validationActions:
+    - Audit
+  evaluation:
+    admission:
+      enabled: true
+    background:
+      enabled: false
+
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["rbac.authorization.k8s.io"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE", "DELETE"]
+        resources:
+          - roles
+          - rolebindings
+          - clusterroles
+          - clusterrolebindings
+  matchConditions:
+    - name: is-restricted-identity
+      expression: >-
+        request.userInfo.username.startsWith('system:serviceaccount:mcp:') ||
+        request.userInfo.username.startsWith('system:serviceaccount:github-actions-runners:') ||
+        request.userInfo.username.startsWith('system:serviceaccount:github-actions-runner-systems:') ||
+        request.userInfo.username.startsWith('system:serviceaccount:agentgateway-system:')
+
+  validations:
+    - expression: "false"
+      message: >-
+        MCP, GitHub Actions runner, and agentgateway identities cannot create or modify RBAC objects.

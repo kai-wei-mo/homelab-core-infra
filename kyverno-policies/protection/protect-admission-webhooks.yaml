@@ -1,0 +1,40 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: protect-admission-webhooks
+  annotations:
+    policies.kyverno.io/title: Protect admission webhook configurations
+    policies.kyverno.io/category: Protection
+    policies.kyverno.io/severity: critical
+    policies.kyverno.io/description: >-
+      Validating and mutating webhook configurations may only be changed by allowlisted identities.
+spec:
+  validationActions:
+    - Audit
+  evaluation:
+    admission:
+      enabled: true
+    background:
+      enabled: false
+
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["admissionregistration.k8s.io"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE", "DELETE"]
+        resources:
+          - validatingwebhookconfigurations
+          - mutatingwebhookconfigurations
+  matchConditions:
+    - name: not-allowlisted
+      expression: >-
+        !(request.userInfo.username in [
+          'system:serviceaccount:argocd:argocd-application-controller',
+          'system:serviceaccount:argocd:argocd-server',
+          'system:serviceaccount:kyverno:kyverno-admission-controller',
+          'system:serviceaccount:kyverno:kyverno-background-controller'
+        ] || request.userInfo.groups.exists(g, g == 'system:masters'))
+  validations:
+    - expression: "false"
+      message: >-
+        Admission webhook configurations may only be changed by allowlisted administrators and GitOps controllers.

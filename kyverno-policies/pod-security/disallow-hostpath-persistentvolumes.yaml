@@ -1,0 +1,29 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: disallow-hostpath-persistentvolumes
+  annotations:
+    policies.kyverno.io/title: Disallow hostPath PersistentVolumes
+    policies.kyverno.io/category: Pod Security
+    policies.kyverno.io/severity: high
+    policies.kyverno.io/description: >-
+      PersistentVolumes must not use hostPath, which bypasses pod hostPath restrictions.
+spec:
+  validationActions:
+    - Audit
+  evaluation:
+    admission:
+      enabled: true
+    background:
+      enabled: true
+
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["persistentvolumes"]
+  validations:
+    - expression: "!has(object.spec.hostPath)"
+      message: >-
+        PersistentVolumes with hostPath are disallowed.

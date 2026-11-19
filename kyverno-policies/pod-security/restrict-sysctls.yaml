@@ -1,0 +1,64 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: restrict-sysctls
+  annotations:
+    policies.kyverno.io/title: Restrict unsafe sysctls
+    policies.kyverno.io/category: Pod Security
+    policies.kyverno.io/severity: high
+    policies.kyverno.io/description: >-
+      Only the Kubernetes safe sysctl subset may be set on Pods.
+spec:
+  validationActions:
+    - Audit
+  evaluation:
+    admission:
+      enabled: true
+    background:
+      enabled: true
+
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods", "replicationcontrollers"]
+      - apiGroups: ["apps"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["deployments", "daemonsets", "statefulsets", "replicasets"]
+      - apiGroups: ["batch"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["jobs", "cronjobs"]
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["UPDATE"]
+        resources: ["pods/ephemeralcontainers"]
+
+  variables:
+    - name: podSpec
+      expression: >-
+        object.spec.?jobTemplate.?spec.?template.?spec.orValue(
+          object.spec.?template.?spec.orValue(object.spec))
+    - name: allContainers
+      expression: >-
+        variables.podSpec.containers +
+        variables.podSpec.?initContainers.orValue([]) +
+        variables.podSpec.?ephemeralContainers.orValue([])
+
+    - name: allowedSysctls
+      expression: >-
+        ['kernel.shm_rmid_forced', 'net.ipv4.ip_local_port_range',
+         'net.ipv4.ip_local_reserved_ports', 'net.ipv4.ip_unprivileged_port_start',
+         'net.ipv4.ping_group_range', 'net.ipv4.tcp_fin_timeout',
+         'net.ipv4.tcp_keepalive_intvl', 'net.ipv4.tcp_keepalive_probes',
+         'net.ipv4.tcp_keepalive_time', 'net.ipv4.tcp_notsent_lowat',
+         'net.ipv4.tcp_rmem', 'net.ipv4.tcp_slow_start_after_idle',
+         'net.ipv4.tcp_syncookies', 'net.ipv4.tcp_wmem']
+  validations:
+    - expression: >-
+        variables.podSpec.?securityContext.?sysctls.orValue([]).all(sysctl,
+          sysctl.?name.orValue('') in variables.allowedSysctls)
+      message: >-
+        Unsafe sysctls are disallowed. Only the Kubernetes safe sysctl list may be used.

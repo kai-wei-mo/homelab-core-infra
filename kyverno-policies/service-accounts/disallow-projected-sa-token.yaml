@@ -1,0 +1,56 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: disallow-projected-sa-token
+  annotations:
+    policies.kyverno.io/title: Disallow projected ServiceAccount tokens
+    policies.kyverno.io/category: Service Account
+    policies.kyverno.io/severity: high
+    policies.kyverno.io/description: >-
+      Blocks manually projected serviceAccountToken volumes that bypass automountServiceAccountToken defaults.
+spec:
+  validationActions:
+    - Audit
+  evaluation:
+    admission:
+      enabled: true
+    background:
+      enabled: true
+
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods", "replicationcontrollers"]
+      - apiGroups: ["apps"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["deployments", "daemonsets", "statefulsets", "replicasets"]
+      - apiGroups: ["batch"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["jobs", "cronjobs"]
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["UPDATE"]
+        resources: ["pods/ephemeralcontainers"]
+
+  variables:
+    - name: podSpec
+      expression: >-
+        object.spec.?jobTemplate.?spec.?template.?spec.orValue(
+          object.spec.?template.?spec.orValue(object.spec))
+    - name: allContainers
+      expression: >-
+        variables.podSpec.containers +
+        variables.podSpec.?initContainers.orValue([]) +
+        variables.podSpec.?ephemeralContainers.orValue([])
+
+  validations:
+    - expression: >-
+        variables.podSpec.?volumes.orValue([]).all(volume,
+          !has(volume.projected) ||
+          volume.projected.?sources.orValue([]).all(src, !has(src.serviceAccountToken)))
+      message: >-
+        Projected serviceAccountToken volumes are disallowed.

@@ -1,0 +1,71 @@
+# https://kubernetes.io/docs/concepts/security/application-security-checklist/
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-requests-limits
+  annotations:
+    policies.kyverno.io/title: Require resource requests and memory limits
+    policies.kyverno.io/category: Best Practices
+    policies.kyverno.io/severity: medium
+    policies.kyverno.io/description: >-
+      Containers must set CPU and memory requests and a memory limit at least equal to the request.
+spec:
+  validationActions:
+    - Audit
+  evaluation:
+    admission:
+      enabled: true
+    background:
+      enabled: true
+
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods", "replicationcontrollers"]
+      - apiGroups: ["apps"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["deployments", "daemonsets", "statefulsets", "replicasets"]
+      - apiGroups: ["batch"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["jobs", "cronjobs"]
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["UPDATE"]
+        resources: ["pods/ephemeralcontainers"]
+
+  variables:
+    - name: podSpec
+      expression: >-
+        object.spec.?jobTemplate.?spec.?template.?spec.orValue(
+          object.spec.?template.?spec.orValue(object.spec))
+    - name: allContainers
+      expression: >-
+        variables.podSpec.containers +
+        variables.podSpec.?initContainers.orValue([]) +
+        variables.podSpec.?ephemeralContainers.orValue([])
+
+  validations:
+    - expression: >-
+        variables.podSpec.containers.all(c,
+          has(c.resources) &&
+          has(c.resources.requests) &&
+          has(c.resources.requests.memory) &&
+          has(c.resources.requests.cpu) &&
+          has(c.resources.limits) &&
+          has(c.resources.limits.memory))
+      message: >-
+        Containers must set CPU and memory requests and a memory limit.
+    - expression: >-
+        variables.podSpec.?initContainers.orValue([]).all(c,
+          has(c.resources) &&
+          has(c.resources.requests) &&
+          has(c.resources.requests.memory) &&
+          has(c.resources.requests.cpu) &&
+          has(c.resources.limits) &&
+          has(c.resources.limits.memory))
+      message: >-
+        Init containers must set CPU and memory requests and a memory limit.

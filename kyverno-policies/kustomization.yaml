@@ -2,4 +2,41 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - block-kyverno-smoke-test-pod.yaml
+  - images/require-image-digest.yaml
+  - images/restrict-image-registries.yaml
+
+  - networking/disallow-external-ips.yaml
+  - networking/protect-default-deny-networkpolicies.yaml
+  - networking/restrict-nodeport-loadbalancer.yaml
+
+  - pod-security/disallow-host-namespaces.yaml
+  - pod-security/disallow-host-path.yaml
+  - pod-security/disallow-host-ports.yaml
+  - pod-security/disallow-hostpath-persistentvolumes.yaml
+  - pod-security/disallow-privilege-escalation.yaml
+  - pod-security/disallow-privileged-containers.yaml
+  - pod-security/disallow-run-as-user-0.yaml
+  - pod-security/require-readonly-rootfs.yaml
+  - pod-security/require-requests-limits.yaml
+  - pod-security/require-run-as-nonroot.yaml
+  - pod-security/require-seccomp-runtime-default.yaml
+  - pod-security/restrict-capabilities.yaml
+  - pod-security/restrict-proc-mount.yaml
+  - pod-security/restrict-storageclass-create.yaml
+  - pod-security/restrict-sysctls.yaml
+  - pod-security/restrict-volume-types.yaml
+
+  - protection/protect-admission-webhooks.yaml
+  - protection/protect-kyverno-policies.yaml
+  - protection/protect-namespace-security-labels.yaml
+
+  - rbac/restrict-privileged-serviceaccount-usage.yaml
+  - rbac/restrict-rbac-wildcards-and-escalation.yaml
+  - rbac/restrict-runner-mcp-rbac.yaml
+
+  - service-accounts/disable-automount-default-sa.yaml
+  - service-accounts/disallow-default-serviceaccount.yaml
+  - service-accounts/disallow-projected-sa-token.yaml
+  - service-accounts/require-automount-sa-token-false.yaml
+
+  - smoke/block-kyverno-smoke-test-pod.yaml
