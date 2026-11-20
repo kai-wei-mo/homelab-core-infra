@@ -6,7 +6,7 @@ data:
   WISE_API: "https://api.wise-sandbox.com/v1/rates"
   MARKET_TZ: "America/Toronto"
   POLL_CRON: "0 13 * * *"
-  POLL_ON_START: "true"
+  POLL_ON_START: "false"
   IGNORE_WEEKEND: "true"
   RATE_THRESHOLD: "1.42"
   HISTORY_DAYS: "30"
