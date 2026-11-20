@@ -83,10 +83,10 @@ spec:
           resources:
             requests:
               cpu: 100m
-              memory: 50Mi
+              memory: 250Mi
             limits:
               cpu: 200m
-              memory: 100Mi
+              memory: 500Mi
 ---
 apiVersion: batch/v1
 kind: Job
