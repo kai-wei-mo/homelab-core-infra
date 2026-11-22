@@ -53,3 +53,9 @@ spec:
                   secretRef:
                     name: plane-mcp-caller
                     key: workspace-slug
+      - name: homeassistant
+        static:
+          host: mcp-homeassistant.mcp.svc.cluster.local
+          port: 8086
+          path: /mcp
+          protocol: StreamableHTTP

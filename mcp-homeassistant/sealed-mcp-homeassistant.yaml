@@ -1,0 +1,14 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: mcp-homeassistant
+  namespace: mcp
+spec:
+  encryptedData:
+    token: AgBywklrVYpTiBrcdLIu+ru/H7mIR1I5S95FxblcVOpIGcXx8pW7ae1xa/g0AP4cx/wqVLLc+oIU5o/EFJTu40/kKNw8E32Ivrj4Wlj1Xch3AxjJVnQNVj+3ilN8SOh6EcqixpX0QsCwudhnNmf6hDuXl3uX6PMvymCN2XcusNJkr3HnHcjvHoLFYCAs1pBo0AGnod6Sf4G1XXLoqnMYoB5OnJ3vOWeWUXO7xlYWVTQ9FVzO6Fg7FIAyav/vjDLqSDj6EfnJCW14UwUItwy/wOCV0S0DKN8RNdXW6yP/qHLMAkeJFVGFsYUyQ5VVQsG9mkDzVNaX03v2AxG35hIZBXHkCFA553LXd9zLA/VGa9fdOqda1I1TxvqGKZW5FuuMwFSb+p3a8wf/XJXDL0/zHDZshO8AmVPyfKLcfi2+oTXCEebwk+9BBsMbQovdkxpPalJVkBx9Owqny3D0ZgTnzb6kaFFSsstE0eqJ9OvpNemE31VT19PbpXO3besOMkEYEhpUKgp9JcmxvsINp8Hl2OXJ6GAZ/YuwQ42hNPGcAk2xqlrcQce86ZQWj4zV7UplM/gir7/l+0nwS0N/ahKHRsNrVBG4h9gSwPhMv5APN03bVojSH6uhAb5z9PDEcFV7x4P8iCVqUXD1zp1CZ0WFm2juxaKdK0w93Azcnw5R/ElraJirju0CU0vMPo2KlGPoD/EDUTYjKQz1oA1oVT+gn/5iEUbYzRvki4WBoYOyyJ8nnDIJNgsDVSXi8lcPCBwun1QRdMPbBRpHkyUqrt6hdqBIp4oo1x+lY6pvBLssrTn4gW24NV976L1G1swWrMLY6fULlWth+1uEZMkRR6Tzx2uBUcF5oVJNm9mlzJ6JpmmkE23f0mCJ1dqQ0aOfjHlb6RswWnzjz1vLUAzhX2+LsrjzhJR8jJ92eAy6AMzOp/o+193c+a8WT34=
+  template:
+    metadata:
+      name: mcp-homeassistant
+      namespace: mcp
+    type: Opaque

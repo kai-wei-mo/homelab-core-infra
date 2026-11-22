@@ -86,3 +86,13 @@ spec:
       ports:
         - protocol: TCP
           port: 8211
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: mcp
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: mcp-homeassistant
+      ports:
+        - protocol: TCP
+          port: 8086

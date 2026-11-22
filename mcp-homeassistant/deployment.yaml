@@ -1,0 +1,98 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mcp-homeassistant
+  labels:
+    app.kubernetes.io/name: mcp-homeassistant
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mcp-homeassistant
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: mcp-homeassistant
+    spec:
+      serviceAccountName: mcp-homeassistant
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 999
+        fsGroup: 999
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: mcp-homeassistant
+          image: ghcr.io/homeassistant-ai/ha-mcp:7.14.0@sha256:198fa1567c6661d3b4b20cff10dfaf0c6ddecd2c4dbf13828df2a1ce23eac2fd
+          imagePullPolicy: IfNotPresent
+          args:
+            - ha-mcp-web
+          env:
+            - name: HOMEASSISTANT_URL
+              value: http://home-assistant.home-assistant.svc.cluster.local:8123
+            - name: HOMEASSISTANT_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: mcp-homeassistant
+                  key: token
+            - name: HOME
+              value: /home/mcpuser
+            - name: MCP_HOST
+              value: 0.0.0.0
+            - name: MCP_PORT
+              value: "8086"
+            - name: MCP_SECRET_PATH
+              value: /mcp
+            - name: HA_MCP_DISABLE_SETTINGS_UI
+              value: "1"
+            - name: ENABLE_SNAPSHOT_ACTIONS
+              value: "false"
+            - name: BACKUP_READ_ONLY
+              value: "true"
+            - name: TMPDIR
+              value: /tmp
+          ports:
+            - name: http
+              containerPort: 8086
+          readinessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 25m
+              memory: 200Mi
+            limits:
+              cpu: 500m
+              memory: 200Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 999
+            runAsGroup: 999
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: data
+              mountPath: /home/mcpuser/.ha-mcp
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: mcp-homeassistant
+        - name: tmp
+          emptyDir: {}
