@@ -1,0 +1,13 @@
+title: Homelab
+views:
+  - title: Overview
+    path: overview
+    icon: mdi:view-dashboard
+    cards:
+      - type: markdown
+        content: |
+          # Homelab
+          CasC packages and dashboards live under `config/`.
+      - type: entities
+        entities:
+          - input_boolean.thinkcentre_placeholder

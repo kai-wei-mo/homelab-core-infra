@@ -1,0 +1,5 @@
+input_boolean:
+  thinkcentre_placeholder:
+    name: ThinkCentre placeholder
+    icon: mdi:desktop-classic
+    initial: false

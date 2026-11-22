@@ -1,0 +1,23 @@
+default_config:
+
+homeassistant:
+  name: Homelab
+  unit_system: metric
+  currency: USD
+  country: US
+  time_zone: America/Chicago
+  packages: !include_dir_named packages
+
+http:
+  use_x_forwarded_for: true
+  trusted_proxies:
+    - 10.42.0.0/16
+
+lovelace:
+  dashboards:
+    homelab-overview:
+      mode: yaml
+      title: Homelab
+      icon: mdi:home-assistant
+      show_in_sidebar: true
+      filename: dashboards/homelab.yaml
