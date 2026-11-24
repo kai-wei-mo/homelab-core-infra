@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: fx-watchdog
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 7760b71157cab5489f0143f76825f6063caa2d2f3cb0c7d53c9d7bb6c41741d
+    actions.github.com/values-hash: de7087242724f8fc9aec4014edfbf0b8c2279bf01fc82495d37eb5b36e7cb2d
     actions.github.com/cleanup-manager-role-binding: fx-watchdog-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: fx-watchdog-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: fx-watchdog-gha-rs-no-permission
@@ -168,8 +168,15 @@ spec:
             capabilities:
               drop:
                 - ALL
+            runAsGroup: 1000
+            runAsNonRoot: true
+            runAsUser: 1000
             seccompProfile:
               type: RuntimeDefault
+      securityContext:
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
   listenerConfig:
     scaler:
       burst: 100

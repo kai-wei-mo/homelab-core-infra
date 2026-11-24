@@ -4,6 +4,7 @@ controllers:
       main:
         securityContext:
           allowPrivilegeEscalation: false
+          runAsNonRoot: true
         env:
           DB_HOSTNAME: immich-private-database-rw.immich-private.svc.cluster.local
           DB_PORT: "5432"

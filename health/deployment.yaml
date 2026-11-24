@@ -13,6 +13,10 @@ spec:
         app: healthcheck
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
       containers:
         - name: echo
           image: docker.io/hashicorp/http-echo:0.2.3@sha256:ba27d460cd1f22a1a4331bdf74f4fccbc025552357e8a3249c40ae216275de96
@@ -20,6 +24,9 @@ spec:
             - "-text=OK - service healthy"
           securityContext:
             allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
           ports:
             - containerPort: 5678
           resources:

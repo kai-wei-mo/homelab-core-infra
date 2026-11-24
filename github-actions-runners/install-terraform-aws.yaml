@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: terraform-aws
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: b5969fb0a72578713d8a48d963f925b80dff56c0bc3242794f34d9878247fe9
+    actions.github.com/values-hash: 0537847eb44ff33a9fd37c628ffeb223ebc6a85cf1d9320a8fb3b9af0731404
     actions.github.com/cleanup-manager-role-binding: terraform-aws-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: terraform-aws-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: terraform-aws-gha-rs-no-permission
@@ -168,8 +168,15 @@ spec:
             capabilities:
               drop:
                 - ALL
+            runAsGroup: 1000
+            runAsNonRoot: true
+            runAsUser: 1000
             seccompProfile:
               type: RuntimeDefault
+      securityContext:
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
   listenerConfig:
     scaler:
       burst: 100

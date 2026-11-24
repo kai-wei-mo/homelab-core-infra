@@ -33,6 +33,9 @@ spec:
               imagePullPolicy: IfNotPresent
               securityContext:
                 allowPrivilegeEscalation: false
+                runAsNonRoot: true
+                runAsUser: 1000
+                runAsGroup: 1000
               command: ["/bin/sh", "/scripts/run.sh", "backup"]
               env:
                 - name: BACKUP_NAME
@@ -118,6 +121,9 @@ spec:
               imagePullPolicy: IfNotPresent
               securityContext:
                 allowPrivilegeEscalation: false
+                runAsNonRoot: true
+                runAsUser: 1000
+                runAsGroup: 1000
               command: ["/bin/sh", "/scripts/run.sh", "check"]
               env:
                 - name: BACKUP_NAME
@@ -188,6 +194,9 @@ spec:
               imagePullPolicy: IfNotPresent
               securityContext:
                 allowPrivilegeEscalation: false
+                runAsNonRoot: true
+                runAsUser: 1000
+                runAsGroup: 1000
               command: ["/bin/sh", "/scripts/run.sh", "watch"]
               env:
                 - name: BACKUP_NAME

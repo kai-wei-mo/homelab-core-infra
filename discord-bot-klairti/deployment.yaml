@@ -15,6 +15,10 @@ spec:
         app.kubernetes.io/name: discord-bot-klairti
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
       containers:
         - name: karina
           image: harbor.home.chaewon.io/kaiweimo/discord-bot-klairti:0.1.2@sha256:435752b3dbbd8c834dbc58e5caffaa4e490b584f63fc38fa0943a7535c703a34
@@ -22,6 +26,9 @@ spec:
           command: ["python", "cosmic_bot.py"]
           securityContext:
             allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
           envFrom:
             - configMapRef:
                 name: karina-config
@@ -72,6 +79,9 @@ spec:
           command: ["python", "winter_bot.py"]
           securityContext:
             allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
           envFrom:
             - configMapRef:
                 name: karina-config

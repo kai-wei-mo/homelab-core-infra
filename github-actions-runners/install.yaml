@@ -142,7 +142,7 @@ metadata:
     actions.github.com/scale-set-name: homelab
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 7e8575b93ca105f2db57489056849613085df24254555d0a4699cf480148cac
+    actions.github.com/values-hash: 26091fbf625817e1aec95ce667e19c90fcd803975966713204b08705cf7781f
     actions.github.com/cleanup-manager-role-binding: homelab-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: homelab-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: homelab-gha-rs-no-permission
@@ -171,8 +171,15 @@ spec:
           capabilities:
             drop:
             - ALL
+          runAsGroup: 1000
+          runAsNonRoot: true
+          runAsUser: 1000
           seccompProfile:
             type: RuntimeDefault
+      securityContext:
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
   listenerConfig:
     scaler:
       burst: 100

@@ -231,6 +231,7 @@ spec:
               memory: 300Mi
           securityContext:
             allowPrivilegeEscalation: false
+            runAsNonRoot: true
           startupProbe:
             failureThreshold: 60
             httpGet:
@@ -337,6 +338,7 @@ spec:
               memory: 1300Mi
           securityContext:
             allowPrivilegeEscalation: false
+            runAsNonRoot: true
           startupProbe:
             failureThreshold: 30
             httpGet:
@@ -448,6 +450,7 @@ spec:
               memory: 50Mi
           securityContext:
             allowPrivilegeEscalation: false
+            runAsNonRoot: true
           startupProbe:
             exec:
               command:

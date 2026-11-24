@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: discord-bot-klairti
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: edd65c15929a4bd786f05490d62555b52d40efe4386bdb9c168732f35e1d4eb
+    actions.github.com/values-hash: 83cd2439732444896ab1f95ba044f5d6f5402027923b67c16e6b060358a0f8a
     actions.github.com/cleanup-manager-role-binding: discord-bot-klairti-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: discord-bot-klairti-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: discord-bot-klairti-gha-rs-no-permission
@@ -168,8 +168,15 @@ spec:
             capabilities:
               drop:
                 - ALL
+            runAsGroup: 1000
+            runAsNonRoot: true
+            runAsUser: 1000
             seccompProfile:
               type: RuntimeDefault
+      securityContext:
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
   listenerConfig:
     scaler:
       burst: 100

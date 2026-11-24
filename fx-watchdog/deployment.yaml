@@ -15,12 +15,19 @@ spec:
         app: fx-watchdog
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
       containers:
         - name: fx-watchdog
           image: harbor.home.chaewon.io/kaiweimo/fx-watchdog:0.1.1@sha256:8a46cbecdce8a15f99a6ef8beb11aab0ceeee1d41fb81dfe748a3c19ddbe1f82
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
           envFrom:
             - configMapRef:
                 name: fx-watchdog

@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: finance-investments
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 786382544b44bcd33beefb3e24079253e9b2617218010d374cb833979652ade
+    actions.github.com/values-hash: 78eb5a88304e0b4099da3ed0f218048e811d3aad878893b9cd8e93f6879d69c
     actions.github.com/cleanup-manager-role-binding: finance-investments-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: finance-investments-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: finance-investments-gha-rs-no-permission
@@ -168,8 +168,15 @@ spec:
             capabilities:
               drop:
                 - ALL
+            runAsGroup: 1000
+            runAsNonRoot: true
+            runAsUser: 1000
             seccompProfile:
               type: RuntimeDefault
+      securityContext:
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
   listenerConfig:
     scaler:
       burst: 100

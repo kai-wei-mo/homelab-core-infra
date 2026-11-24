@@ -15,12 +15,19 @@ spec:
         app: price-watcher
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
       containers:
         - name: price-watcher
           image: harbor.home.chaewon.io/kaiweimo/price_watcher:0.1.0
           imagePullPolicy: Always
           securityContext:
             allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
           envFrom:
             - configMapRef:
                 name: price-watcher
