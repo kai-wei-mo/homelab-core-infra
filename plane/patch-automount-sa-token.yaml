@@ -1,0 +1,129 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plane-admin-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plane-api-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plane-beat-worker-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plane-live-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plane-space-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plane-web-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plane-worker-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: plane-minio-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: plane-pgdb-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: plane-rabbitmq-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: plane-redis-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      automountServiceAccountToken: false
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: plane-api-migrate-1
+  namespace: plane
+spec:
+  template:
+    spec:
+      automountServiceAccountToken: false
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: plane-minio-bucket-1
+  namespace: plane
+spec:
+  template:
+    spec:
+      automountServiceAccountToken: false

@@ -15,6 +15,8 @@ resources:
 
 ui:
   enabled: true
+  serviceAccount:
+    automount: false
   image:
     tag: "2.9.1@sha256:642762427ef5bc941b22f51f6e7c5c8f116a0635132239d11fc89826edbd3eaf"
   resources:

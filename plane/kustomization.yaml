@@ -33,6 +33,7 @@ patches:
   - path: patch-caddy.yaml
   - path: patch-resources.yaml
   - path: patch-disallow-privilege-escalation.yaml
+  - path: patch-automount-sa-token.yaml
   # Job pod templates are immutable, need this to upgrade chart
   - target:
       group: batch

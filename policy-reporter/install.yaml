@@ -40,7 +40,7 @@ metadata:
     app.kubernetes.io/version: "3.11.2"
     app.kubernetes.io/managed-by: Helm
     helm.sh/chart: policy-reporter-3.11.2
-automountServiceAccountToken: true
+automountServiceAccountToken: false
 ---
 # Source: policy-reporter/templates/cluster-secret.yaml
 apiVersion: v1
@@ -3158,7 +3158,7 @@ spec:
         helm.sh/chart: policy-reporter-3.11.2
     spec:
       serviceAccountName: policy-reporter-ui
-      automountServiceAccountToken: true
+      automountServiceAccountToken: false
       securityContext:
         runAsGroup: 1234
         runAsUser: 1234

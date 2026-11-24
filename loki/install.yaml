@@ -52,7 +52,7 @@ metadata:
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
     app.kubernetes.io/version: "3.7.3"
-automountServiceAccountToken: true
+automountServiceAccountToken: false
 ---
 # Source: loki/templates/config.yaml
 apiVersion: v1
@@ -648,10 +648,7 @@ metadata:
     app.kubernetes.io/instance: loki
     app.kubernetes.io/version: "3.7.3"
   name: loki-clusterrole
-rules:
-- apiGroups: [""] # "" indicates the core API group
-  resources: ["configmaps", "secrets"]
-  verbs: ["get", "watch", "list"]
+rules: []
 ---
 # Source: loki/templates/backend/clusterrolebinding.yaml
 kind: ClusterRoleBinding
@@ -1120,7 +1117,7 @@ spec:
     spec:
       serviceAccountName: loki
       enableServiceLinks: true
-      automountServiceAccountToken: true
+      automountServiceAccountToken: false
       securityContext:
         fsGroup: 10001
         fsGroupChangePolicy: OnRootMismatch
@@ -1151,10 +1148,6 @@ spec:
         - name: runtime-config
           configMap:
             name: loki-runtime
-        - name: sc-rules-volume
-          emptyDir: {}
-        - name: sc-rules-temp
-          emptyDir: {}
       containers:
         - name: loki
           image: docker.io/grafana/loki@sha256:70b9f699fc9bb868b62f1cfd4f787dfa50242f1fd92e6089787d5d7daea75fe8
@@ -1217,8 +1210,6 @@ spec:
               mountPath: /var/loki
             - name: temp
               mountPath: /tmp
-            - name: sc-rules-volume
-              mountPath: "/rules"
           resources:
             limits:
               cpu: 200m
@@ -1226,68 +1217,6 @@ spec:
             requests:
               cpu: 100m
               memory: 550Mi
-        - name: loki-sc-rules
-          image: docker.io/kiwigrid/k8s-sidecar@sha256:abb55b2165c60e8f97e473862c7a3123df6f67d44f592949577c29b8fb2df9d6
-          imagePullPolicy: IfNotPresent
-          ports:
-            - name: http-sidecar
-              containerPort: 8080
-              protocol: TCP
-          resources:
-            limits:
-              cpu: 50m
-              memory: 200Mi
-            requests:
-              cpu: 25m
-              memory: 100Mi
-          securityContext:
-            allowPrivilegeEscalation: false
-            capabilities:
-              drop:
-              - ALL
-            readOnlyRootFilesystem: true
-            seccompProfile:
-              type: RuntimeDefault
-          livenessProbe:
-                failureThreshold: 3
-                httpGet:
-                  path: /healthz
-                  port: http-sidecar
-                initialDelaySeconds: 30
-                periodSeconds: 30
-                successThreshold: 1
-                timeoutSeconds: 1
-          readinessProbe:
-                failureThreshold: 3
-                httpGet:
-                  path: /healthz
-                  port: http-sidecar
-                initialDelaySeconds: 3
-                periodSeconds: 10
-                successThreshold: 1
-                timeoutSeconds: 1
-          env:
-            - name: METHOD
-              value: WATCH
-            - name: LABEL
-              value: "loki_rule"
-            - name: FOLDER
-              value: "/rules"
-            - name: RESOURCE
-              value: "both"
-            - name: WATCH_SERVER_TIMEOUT
-              value: "60"
-            - name: WATCH_CLIENT_TIMEOUT
-              value: "60"
-            - name: LOG_LEVEL
-              value: "INFO"
-            - name: HEALTH_PORT
-              value: "8080"
-          volumeMounts:
-            - name: sc-rules-temp
-              mountPath: /tmp
-            - name: sc-rules-volume
-              mountPath: "/rules"
   volumeClaimTemplates:
     - apiVersion: v1
       kind: PersistentVolumeClaim

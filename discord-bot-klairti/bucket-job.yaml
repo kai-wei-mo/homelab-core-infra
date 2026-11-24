@@ -8,6 +8,7 @@ spec:
   template:
     spec:
       restartPolicy: OnFailure
+      automountServiceAccountToken: false
       containers:
         - name: bucket
           image: harbor.home.chaewon.io/kaiweimo/discord-bot-klairti:0.1.2@sha256:435752b3dbbd8c834dbc58e5caffaa4e490b584f63fc38fa0943a7535c703a34

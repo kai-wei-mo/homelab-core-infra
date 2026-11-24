@@ -42,3 +42,6 @@ patches:
         value:
           runAsNonRoot: true
           runAsUser: 65532
+      - op: add
+        path: /spec/template/spec/automountServiceAccountToken
+        value: false

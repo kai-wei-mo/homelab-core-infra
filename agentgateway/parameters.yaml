@@ -28,3 +28,6 @@ spec:
         rollingUpdate:
           maxUnavailable: 0
           maxSurge: 1
+      template:
+        spec:
+          automountServiceAccountToken: false
