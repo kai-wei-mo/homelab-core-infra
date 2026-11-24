@@ -1308,6 +1308,13 @@ spec:
             type: RuntimeDefault
         command: ["/bin/sh"]
         args: ["-c", "chmod -R 700 /var/lib/postgresql/data/pgdata || true"]
+        resources:
+          limits:
+            cpu: 50m
+            memory: 100Mi
+          requests:
+            cpu: 25m
+            memory: 50Mi
         volumeMounts:
           - name: database-data
             mountPath: /var/lib/postgresql/data
