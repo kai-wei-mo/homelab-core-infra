@@ -85,6 +85,7 @@ spec:
       containers:
         - name: reflector
           securityContext:
+            allowPrivilegeEscalation: false
             capabilities:
               drop:
               - ALL

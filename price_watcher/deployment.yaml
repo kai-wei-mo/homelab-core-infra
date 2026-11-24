@@ -19,6 +19,8 @@ spec:
         - name: price-watcher
           image: harbor.home.chaewon.io/kaiweimo/price_watcher:0.1.0
           imagePullPolicy: Always
+          securityContext:
+            allowPrivilegeEscalation: false
           envFrom:
             - configMapRef:
                 name: price-watcher

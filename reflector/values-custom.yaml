@@ -1,5 +1,14 @@
 replicaCount: 1
 
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
+  runAsUser: 1000
+
 image:
   tag: "10.0.15@sha256:6a4b18332e061a5432a1902b5ca1b940b7d2bb12bace89441302507f9fda1c52"
 

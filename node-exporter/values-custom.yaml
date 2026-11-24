@@ -6,6 +6,10 @@ podLabels:
   # Used by ServiceMonitor jobLabel so dashboards/rules see job="node-exporter"
   jobLabel: node-exporter
 
+containerSecurityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+
 service:
   labels:
     jobLabel: node-exporter

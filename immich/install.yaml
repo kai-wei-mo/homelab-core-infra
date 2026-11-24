@@ -229,6 +229,8 @@ spec:
             requests:
               cpu: 25m
               memory: 300Mi
+          securityContext:
+            allowPrivilegeEscalation: false
           startupProbe:
             failureThreshold: 60
             httpGet:
@@ -333,6 +335,8 @@ spec:
             requests:
               cpu: 100m
               memory: 1050Mi
+          securityContext:
+            allowPrivilegeEscalation: false
           startupProbe:
             failureThreshold: 30
             httpGet:
@@ -442,6 +446,8 @@ spec:
             requests:
               cpu: 25m
               memory: 50Mi
+          securityContext:
+            allowPrivilegeEscalation: false
           startupProbe:
             exec:
               command:

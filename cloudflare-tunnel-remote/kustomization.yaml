@@ -19,7 +19,7 @@ patches:
           secretKeyRef:
             name: cloudflare-tunnel-remote-chaewon-io
             key: token
-      # chart declares Values.resources but never templates them (lol?)
+      # chart declares Values.resources / securityContext but never templates them (lol?)
       - op: add
         path: /spec/template/spec/containers/0/resources
         value:
@@ -29,3 +29,16 @@ patches:
           limits:
             cpu: 50m
             memory: 100Mi
+      - op: add
+        path: /spec/template/spec/containers/0/securityContext
+        value:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          readOnlyRootFilesystem: true
+      - op: add
+        path: /spec/template/spec/securityContext
+        value:
+          runAsNonRoot: true
+          runAsUser: 65532

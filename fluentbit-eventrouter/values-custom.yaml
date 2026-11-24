@@ -21,6 +21,9 @@ dashboards:
 testFramework:
   enabled: false
 
+securityContext:
+  allowPrivilegeEscalation: false
+
 extraVolumes:
   - name: flb-state
     emptyDir: {}

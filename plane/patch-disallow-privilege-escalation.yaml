@@ -1,0 +1,172 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plane-admin-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      containers:
+        - name: plane-admin
+          securityContext:
+            allowPrivilegeEscalation: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plane-api-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      containers:
+        - name: plane-api
+          securityContext:
+            allowPrivilegeEscalation: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plane-beat-worker-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      containers:
+        - name: plane-beat-worker
+          securityContext:
+            allowPrivilegeEscalation: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plane-live-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      containers:
+        - name: plane-live
+          securityContext:
+            allowPrivilegeEscalation: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plane-space-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      containers:
+        - name: plane-space
+          securityContext:
+            allowPrivilegeEscalation: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plane-web-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      containers:
+        - name: plane-web
+          securityContext:
+            allowPrivilegeEscalation: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plane-worker-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      containers:
+        - name: plane-worker
+          securityContext:
+            allowPrivilegeEscalation: false
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: plane-minio-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      containers:
+        - name: plane-minio
+          securityContext:
+            allowPrivilegeEscalation: false
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: plane-pgdb-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      containers:
+        - name: plane-pgdb
+          securityContext:
+            allowPrivilegeEscalation: false
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: plane-rabbitmq-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      containers:
+        - name: plane-rabbitmq
+          securityContext:
+            allowPrivilegeEscalation: false
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: plane-redis-wl
+  namespace: plane
+spec:
+  template:
+    spec:
+      containers:
+        - name: plane-redis
+          securityContext:
+            allowPrivilegeEscalation: false
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: plane-api-migrate-1
+  namespace: plane
+spec:
+  template:
+    spec:
+      containers:
+        - name: plane-api-migrate
+          securityContext:
+            allowPrivilegeEscalation: false
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: plane-minio-bucket-1
+  namespace: plane
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: init
+          securityContext:
+            allowPrivilegeEscalation: false
+      containers:
+        - name: plane-minio-bucket
+          securityContext:
+            allowPrivilegeEscalation: false

@@ -1,5 +1,8 @@
 fullnameOverride: sealed-secrets-controller
 
+containerSecurityContext:
+  allowPrivilegeEscalation: false
+
 image:
   tag: "0.36.0@sha256:a9054cb82fcc54c3cda131e11c6df816531398d1cfd7f36848ce2b6624e90d49"
 

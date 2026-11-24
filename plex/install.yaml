@@ -57,6 +57,8 @@ spec:
         - name: plex
           image: "ghcr.io/home-operations/plex:1.43.0@sha256:8cb062f2b0660bd7811387e6c799da0ce5f18112078fe21485c11adcc83a9c1c"
           imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
           env:
             - name: ADVERTISE_IP
               value: http://plex.home.chaewon.io,https://plex.chaewon.io

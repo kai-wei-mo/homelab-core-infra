@@ -2,6 +2,8 @@ controllers:
   main:
     containers:
       main:
+        securityContext:
+          allowPrivilegeEscalation: false
         env:
           DB_HOSTNAME: immich-database-rw.immich.svc.cluster.local
           DB_PORT: "5432"

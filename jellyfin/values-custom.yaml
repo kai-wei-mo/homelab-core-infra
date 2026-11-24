@@ -47,6 +47,9 @@ ingress:
 networkPolicy:
   enabled: false
 
+securityContext:
+  allowPrivilegeEscalation: false
+
 resources:
   requests:
     cpu: 50m
