@@ -51,6 +51,19 @@ admissionController:
 
 backgroundController:
   replicas: 1
+  rbac:
+    clusterRole:
+      extraResources:
+        - apiGroups:
+            - ""
+          resources:
+            - serviceaccounts
+          verbs:
+            - get
+            - list
+            - watch
+            - update
+            - patch
   image:
     registry: reg.kyverno.io
     tag: "v1.20.0@sha256:c72df38320a48fc9de10f9d23d087a117853bb08207b7f60f6d1e8457fb3ddb7"

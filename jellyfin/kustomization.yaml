@@ -5,3 +5,6 @@ namespace: jellyfin
 
 resources:
   - install.yaml
+
+patches:
+  - path: automount-patch.yaml

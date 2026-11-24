@@ -10,7 +10,7 @@ metadata:
     app.kubernetes.io/instance: jellyfin
     app.kubernetes.io/version: "10.11.5"
     app.kubernetes.io/managed-by: Helm
-automountServiceAccountToken: true
+automountServiceAccountToken: false
 ---
 # Source: jellyfin/templates/persistentVolumeClaim.yaml
 apiVersion: v1

@@ -14,6 +14,7 @@ spec:
       labels:
         app: phishing
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: phishing
           image: harbor.home.chaewon.io/kaiweimo/phishing:0.1.5@sha256:ec4835a2849bb9d170332a3ec297c29f3e33e470137050a36bc63c7f5e550fa7

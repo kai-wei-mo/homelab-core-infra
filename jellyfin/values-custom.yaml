@@ -1,5 +1,8 @@
 replicaCount: 1
 
+serviceAccount:
+  automount: false
+
 image:
   repository: docker.io/jellyfin/jellyfin
   tag: "10.11.5@sha256:6d819e9ab067efcf712993b23455cc100ee5585919bb297ea5a109ac00cb626e"

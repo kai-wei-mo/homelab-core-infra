@@ -14,6 +14,7 @@ spec:
       labels:
         app: price-watcher
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: price-watcher
           image: harbor.home.chaewon.io/kaiweimo/price_watcher:0.1.0

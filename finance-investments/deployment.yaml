@@ -14,6 +14,7 @@ spec:
       labels:
         app: finance-investments
     spec:
+      automountServiceAccountToken: false
       initContainers:
         - name: unpack-data
           image: harbor.home.chaewon.io/kaiweimo/finance-investments:0.1.2@sha256:b2f2eb8a692dcf80fd43ae45de25a9480fdc7c25a531dc4f810dff4851df8aff

@@ -14,6 +14,7 @@ spec:
       labels:
         app: finance-statements
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: finance-statements
           image: harbor.home.chaewon.io/kaiweimo/finance-statements:0.2.2@sha256:24c87d02e8f6a35dc33f3df0a0f8882556a1fe74434142ebcef6196e5879ff39

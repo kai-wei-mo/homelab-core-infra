@@ -12,6 +12,7 @@ spec:
       labels:
         app: healthcheck
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: echo
           image: docker.io/hashicorp/http-echo:0.2.3@sha256:ba27d460cd1f22a1a4331bdf74f4fccbc025552357e8a3249c40ae216275de96

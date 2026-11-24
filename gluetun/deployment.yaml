@@ -16,6 +16,7 @@ spec:
       labels:
         app: gluetun
     spec:
+      automountServiceAccountToken: false
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
