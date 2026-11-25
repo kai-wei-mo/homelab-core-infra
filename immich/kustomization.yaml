@@ -6,6 +6,7 @@ namespace: immich
 resources:
   - backup-configmap.yaml
   - backup-cronjobs.yaml
+  - backup-serviceaccount.yaml
   - install.yaml
   - library-pv.yaml
   - library-pvc.yaml

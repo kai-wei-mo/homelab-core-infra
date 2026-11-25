@@ -23,8 +23,17 @@ spec:
             app.kubernetes.io/component: backup
         spec:
           restartPolicy: Never
+          serviceAccountName: immich-private-backup
           automountServiceAccountToken: false
           enableServiceLinks: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            fsGroup: 1000
+            fsGroupChangePolicy: OnRootMismatch
+            seccompProfile:
+              type: RuntimeDefault
           nodeSelector:
             chaewon.disk: seagate
           containers:
@@ -36,12 +45,18 @@ spec:
                 runAsNonRoot: true
                 runAsUser: 1000
                 runAsGroup: 1000
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop:
+                    - ALL
               command: ["/bin/sh", "/scripts/run.sh", "backup"]
               env:
                 - name: BACKUP_NAME
                   value: immich-private
                 - name: BACKUP_PATHS
                   value: /var/lib/immich2 /mnt/seagate/immich2
+                - name: HOME
+                  value: /tmp
                 - name: RESTIC_REPOSITORY
                   value: s3:s3.us-east-1.amazonaws.com/kwm-immich-private-backup
               envFrom:
@@ -70,13 +85,13 @@ spec:
                   readOnly: true
           volumes:
             - name: library
-              hostPath:
-                path: /var/lib/immich2
-                type: Directory
+              persistentVolumeClaim:
+                claimName: immich-private-library
+                readOnly: true
             - name: external
-              hostPath:
-                path: /mnt/seagate/immich2
-                type: Directory
+              persistentVolumeClaim:
+                claimName: immich-private-external-library
+                readOnly: true
             - name: cache
               emptyDir:
                 sizeLimit: 2Gi
@@ -113,8 +128,17 @@ spec:
             app.kubernetes.io/component: backup-check
         spec:
           restartPolicy: Never
+          serviceAccountName: immich-private-backup
           automountServiceAccountToken: false
           enableServiceLinks: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            fsGroup: 1000
+            fsGroupChangePolicy: OnRootMismatch
+            seccompProfile:
+              type: RuntimeDefault
           containers:
             - name: restic
               image: docker.io/restic/restic:0.19.1@sha256:136600b6ff6843d61d355f7f71f460a166429f35de6fd11b568fece3c9a4d510
@@ -124,10 +148,16 @@ spec:
                 runAsNonRoot: true
                 runAsUser: 1000
                 runAsGroup: 1000
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop:
+                    - ALL
               command: ["/bin/sh", "/scripts/run.sh", "check"]
               env:
                 - name: BACKUP_NAME
                   value: immich-private
+                - name: HOME
+                  value: /tmp
                 - name: RESTIC_REPOSITORY
                   value: s3:s3.us-east-1.amazonaws.com/kwm-immich-private-backup
               envFrom:
@@ -186,8 +216,17 @@ spec:
             app.kubernetes.io/component: backup-watch
         spec:
           restartPolicy: Never
+          serviceAccountName: immich-private-backup
           automountServiceAccountToken: false
           enableServiceLinks: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            fsGroup: 1000
+            fsGroupChangePolicy: OnRootMismatch
+            seccompProfile:
+              type: RuntimeDefault
           containers:
             - name: restic
               image: docker.io/restic/restic:0.19.1@sha256:136600b6ff6843d61d355f7f71f460a166429f35de6fd11b568fece3c9a4d510
@@ -197,10 +236,16 @@ spec:
                 runAsNonRoot: true
                 runAsUser: 1000
                 runAsGroup: 1000
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop:
+                    - ALL
               command: ["/bin/sh", "/scripts/run.sh", "watch"]
               env:
                 - name: BACKUP_NAME
                   value: immich-private
+                - name: HOME
+                  value: /tmp
                 - name: RESTIC_REPOSITORY
                   value: s3:s3.us-east-1.amazonaws.com/kwm-immich-private-backup
               envFrom:

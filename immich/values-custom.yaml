@@ -1,3 +1,14 @@
+# Shared across server, machine-learning, and valkey via the Immich chart.
+defaultPodOptions:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+    fsGroupChangePolicy: OnRootMismatch
+    seccompProfile:
+      type: RuntimeDefault
+
 controllers:
   main:
     containers:
@@ -5,6 +16,12 @@ controllers:
         securityContext:
           allowPrivilegeEscalation: false
           runAsNonRoot: true
+          runAsUser: 1000
+          runAsGroup: 1000
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+              - ALL
         env:
           DB_HOSTNAME: immich-database-rw.immich.svc.cluster.local
           DB_PORT: "5432"
@@ -19,6 +36,8 @@ controllers:
               secretKeyRef:
                 name: immich-database-owner-secret
                 key: password
+          # Keep caches/scratch off the read-only rootfs.
+          HOME: /tmp
 
 immich:
   persistence:
@@ -43,6 +62,12 @@ valkey:
       type: persistentVolumeClaim
       accessMode: ReadWriteOnce
       size: 1Gi
+    tmp:
+      type: emptyDir
+      medium: Memory
+      sizeLimit: 64Mi
+      globalMounts:
+        - path: /tmp
 
 server:
   controllers:
@@ -56,6 +81,13 @@ server:
             limits:
               cpu: "2"
               memory: 1600Mi
+  persistence:
+    tmp:
+      type: emptyDir
+      medium: Memory
+      sizeLimit: 256Mi
+      globalMounts:
+        - path: /tmp
   ingress:
     main:
       enabled: true
@@ -93,3 +125,10 @@ machine-learning:
             limits:
               cpu: 50m
               memory: 400Mi
+  persistence:
+    tmp:
+      type: emptyDir
+      medium: Memory
+      sizeLimit: 128Mi
+      globalMounts:
+        - path: /tmp

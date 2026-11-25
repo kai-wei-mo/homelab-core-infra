@@ -167,6 +167,14 @@ spec:
       enableServiceLinks: false
       serviceAccountName: immich-private-machine-learning
       automountServiceAccountToken: false
+      securityContext: 
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
       hostIPC: false
       hostNetwork: false
       hostPID: false
@@ -191,6 +199,8 @@ spec:
                 name: immich-private-database-owner-secret
           - name: HF_XET_CACHE
             value: /cache/huggingface-xet
+          - name: HOME
+            value: /tmp
           - name: IMMICH_MACHINE_LEARNING_URL
             value: http://immich-private-machine-learning:3003
           - name: MPLCONFIGDIR
@@ -231,7 +241,13 @@ spec:
               memory: 300Mi
           securityContext:
             allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsGroup: 1000
             runAsNonRoot: true
+            runAsUser: 1000
           startupProbe:
             failureThreshold: 60
             httpGet:
@@ -243,9 +259,15 @@ spec:
           volumeMounts:
           - mountPath: /cache
             name: cache
+          - mountPath: /tmp
+            name: tmp
       volumes: 
         - emptyDir: {}
           name: cache
+        - emptyDir:
+            medium: Memory
+            sizeLimit: 128Mi
+          name: tmp
 ---
 # Source: immich/templates/server.yaml
 apiVersion: apps/v1
@@ -280,6 +302,14 @@ spec:
       enableServiceLinks: false
       serviceAccountName: immich-private-server
       automountServiceAccountToken: false
+      securityContext: 
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
       hostIPC: false
       hostNetwork: false
       hostPID: false
@@ -302,6 +332,8 @@ spec:
               secretKeyRef:
                 key: username
                 name: immich-private-database-owner-secret
+          - name: HOME
+            value: /tmp
           - name: IMMICH_MACHINE_LEARNING_URL
             value: http://immich-private-machine-learning:3003
           - name: REDIS_HOSTNAME
@@ -338,7 +370,13 @@ spec:
               memory: 1300Mi
           securityContext:
             allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsGroup: 1000
             runAsNonRoot: true
+            runAsUser: 1000
           startupProbe:
             failureThreshold: 30
             httpGet:
@@ -350,10 +388,16 @@ spec:
           volumeMounts:
           - mountPath: /data
             name: data
+          - mountPath: /tmp
+            name: tmp
       volumes: 
         - name: data
           persistentVolumeClaim:
             claimName: immich-private-library
+        - emptyDir:
+            medium: Memory
+            sizeLimit: 256Mi
+          name: tmp
 ---
 # Source: immich/templates/valkey.yaml
 apiVersion: apps/v1
@@ -388,6 +432,14 @@ spec:
       enableServiceLinks: false
       serviceAccountName: immich-private-valkey
       automountServiceAccountToken: false
+      securityContext: 
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
       hostIPC: false
       hostNetwork: false
       hostPID: false
@@ -410,6 +462,8 @@ spec:
               secretKeyRef:
                 key: username
                 name: immich-private-database-owner-secret
+          - name: HOME
+            value: /tmp
           - name: IMMICH_MACHINE_LEARNING_URL
             value: http://immich-private-machine-learning:3003
           - name: REDIS_HOSTNAME
@@ -450,7 +504,13 @@ spec:
               memory: 50Mi
           securityContext:
             allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsGroup: 1000
             runAsNonRoot: true
+            runAsUser: 1000
           startupProbe:
             exec:
               command:
@@ -464,10 +524,16 @@ spec:
           volumeMounts:
           - mountPath: /data
             name: data
+          - mountPath: /tmp
+            name: tmp
       volumes: 
         - name: data
           persistentVolumeClaim:
             claimName: immich-private-valkey
+        - emptyDir:
+            medium: Memory
+            sizeLimit: 64Mi
+          name: tmp
 ---
 # Source: immich/templates/server.yaml
 apiVersion: networking.k8s.io/v1

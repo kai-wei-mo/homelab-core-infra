@@ -17,11 +17,6 @@ data:
 
     mode="${1:?usage: run.sh backup|check|watch}"
 
-    if ! apk add --no-cache curl coreutils >/tmp/apk.log 2>&1; then
-      cat /tmp/apk.log >&2
-      exit 1
-    fi
-
     : "${BACKUP_NAME:?BACKUP_NAME is required}"
     : "${RESTIC_REPOSITORY:?RESTIC_REPOSITORY is required}"
 
@@ -32,7 +27,8 @@ data:
 
     export AWS_DEFAULT_REGION=us-east-1
     export RESTIC_CACHE_DIR=/cache
-    mkdir -p "$RESTIC_CACHE_DIR"
+    export HOME=/tmp
+    mkdir -p "$RESTIC_CACHE_DIR" /tmp
 
     fail() {
       trap - EXIT
@@ -46,10 +42,10 @@ data:
         "$BACKUP_NAME" "$mode" "$reason" "$detail")
       body=$(printf '%s' "$body" | head -c 1800)
       payload=$(jq -n --arg content "$body" '{content:$content}')
-      curl -fsS --max-time 20 -X POST \
-        -H "Content-Type: application/json" \
-        -d "$payload" \
-        "$DISCORD_WEBHOOK_URL" \
+      wget -qO- --header="Content-Type: application/json" \
+        --post-data="$payload" \
+        --timeout=20 \
+        "$DISCORD_WEBHOOK_URL" >/dev/null \
         || echo "discord notify failed" >&2
       exit 1
     }
@@ -92,6 +88,14 @@ data:
       echo "initialized restic repository"
     }
 
+    # Parse restic snapshot RFC3339 timestamps with busybox date.
+    snapshot_epoch() {
+      ts="$1"
+      ts=${ts%Z}
+      ts=${ts%%.*}
+      date -u -D "%Y-%m-%dT%H:%M:%S" -d "$ts" +%s
+    }
+
     case "$mode" in
       backup)
         : "${BACKUP_PATHS:?BACKUP_PATHS is required}"
@@ -122,7 +126,7 @@ data:
         if [ -z "$ts" ]; then
           fail "no snapshots in the repository"
         fi
-        snap=$(date -d "$ts" +%s)
+        snap=$(snapshot_epoch "$ts")
         now=$(date -u +%s)
         age=$((now - snap))
         if [ "$age" -gt 129600 ]; then
