@@ -4,6 +4,7 @@ kind: Kustomization
 namespace: immich-private
 
 resources:
+  - alerts.yaml
   - backup-configmap.yaml
   - backup-cronjobs.yaml
   - backup-serviceaccount.yaml
