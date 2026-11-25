@@ -1,0 +1,111 @@
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: AlertmanagerConfig
+metadata:
+  name: discord-severity
+  namespace: monitoring
+  labels:
+    release: prometheus
+spec:
+  route:
+    receiver: discord-info
+    groupBy: ['alertname', 'namespace', 'severity']
+    groupWait: 30s
+    groupInterval: 1s
+    repeatInterval: 24h
+    routes:
+      - matchers:
+          - name: severity
+            value: critical
+            matchType: "="
+        receiver: discord-critical
+        continue: false
+      - matchers:
+          - name: severity
+            value: high
+            matchType: "="
+        receiver: discord-high
+        continue: false
+      - matchers:
+          - name: severity
+            value: medium
+            matchType: "="
+        receiver: discord-medium
+        continue: false
+      - matchers:
+          - name: severity
+            value: low
+            matchType: "="
+        receiver: discord-low
+        continue: false
+      - matchers:
+          - name: severity
+            value: info
+            matchType: "="
+        receiver: discord-info
+        continue: false
+  receivers:
+    - name: discord-critical
+      discordConfigs:
+        - apiURL:
+            name: alertmanager-discord-webhooks
+            key: critical
+          sendResolved: true
+          title: '{{ template "discord.default.title" . }}'
+          message: |-
+            {{ range .Alerts -}}
+            **{{ .Labels.alertname }}** ({{ .Status }})
+            {{ .Annotations.summary }}
+            {{ .Annotations.description }}
+            {{ end -}}
+    - name: discord-high
+      discordConfigs:
+        - apiURL:
+            name: alertmanager-discord-webhooks
+            key: high
+          sendResolved: true
+          title: '{{ template "discord.default.title" . }}'
+          message: |-
+            {{ range .Alerts -}}
+            **{{ .Labels.alertname }}** ({{ .Status }})
+            {{ .Annotations.summary }}
+            {{ .Annotations.description }}
+            {{ end -}}
+    - name: discord-medium
+      discordConfigs:
+        - apiURL:
+            name: alertmanager-discord-webhooks
+            key: medium
+          sendResolved: true
+          title: '{{ template "discord.default.title" . }}'
+          message: |-
+            {{ range .Alerts -}}
+            **{{ .Labels.alertname }}** ({{ .Status }})
+            {{ .Annotations.summary }}
+            {{ .Annotations.description }}
+            {{ end -}}
+    - name: discord-low
+      discordConfigs:
+        - apiURL:
+            name: alertmanager-discord-webhooks
+            key: low
+          sendResolved: true
+          title: '{{ template "discord.default.title" . }}'
+          message: |-
+            {{ range .Alerts -}}
+            **{{ .Labels.alertname }}** ({{ .Status }})
+            {{ .Annotations.summary }}
+            {{ .Annotations.description }}
+            {{ end -}}
+    - name: discord-info
+      discordConfigs:
+        - apiURL:
+            name: alertmanager-discord-webhooks
+            key: info
+          sendResolved: true
+          title: '{{ template "discord.default.title" . }}'
+          message: |-
+            {{ range .Alerts -}}
+            **{{ .Labels.alertname }}** ({{ .Status }})
+            {{ .Annotations.summary }}
+            {{ .Annotations.description }}
+            {{ end -}}

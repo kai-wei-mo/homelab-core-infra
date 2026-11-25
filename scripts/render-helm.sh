@@ -20,7 +20,6 @@ fi
 HELM_APPS=(
   agentgateway
   agentgateway-crds
-  alertmanager
   audiobookshelf
   calibre-web
   github-actions-runner-systems

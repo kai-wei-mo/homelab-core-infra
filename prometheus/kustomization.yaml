@@ -4,5 +4,7 @@ kind: Kustomization
 namespace: monitoring
 
 resources:
+  - alertmanager/alertmanagerconfig-discord.yaml
+  - alertmanager/sealed-discord-webhooks.yaml
   - install.yaml
   - scrapeconfig-smartctl-exporter.yaml

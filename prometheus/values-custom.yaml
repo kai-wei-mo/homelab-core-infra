@@ -30,7 +30,35 @@ grafana:
   enabled: false
 
 alertmanager:
-  enabled: false
+  enabled: true
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    hosts:
+      - alertmanager.home.chaewon.io
+    paths:
+      - /
+    pathType: Prefix
+    tls:
+      - secretName: home-chaewon-io-wildcard
+        hosts:
+          - alertmanager.home.chaewon.io
+  alertmanagerSpec:
+    image:
+      tag: v0.30.0
+      sha: "abb750ac7b63116761c16dd481ae92496fbe04721686c0920f0fa4d0728cd4a6"
+    alertmanagerConfigSelector: {}
+    alertmanagerConfigNamespaceSelector: {}
+    alertmanagerConfigMatcherStrategy:
+      type: None
+    resources:
+      requests:
+        cpu: 25m
+        memory: 64Mi
+      limits:
+        cpu: 100m
+        memory: 128Mi
+
 
 # Standalone node-exporter Argo app owns the DaemonSet. Keeping the
 # kube-prometheus-stack copy enabled fights over hostNetwork:9100 and leaves
