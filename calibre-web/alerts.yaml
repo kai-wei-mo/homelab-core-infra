@@ -1,0 +1,52 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: calibre-web-backup
+  namespace: calibre-web
+  labels:
+    release: prometheus
+    app.kubernetes.io/name: calibre-web
+    app.kubernetes.io/component: backup
+spec:
+  groups:
+    - name: calibre-web-backup
+      rules:
+        - alert: CalibreWebBackupStale
+          expr: |
+            absent(kube_cronjob_info{namespace="calibre-web", cronjob="calibre-web-backup"})
+            or
+            (
+              time() - kube_cronjob_status_last_successful_time{namespace="calibre-web", cronjob="calibre-web-backup"}
+            ) > 36 * 3600
+            or
+            (
+              kube_cronjob_info{namespace="calibre-web", cronjob="calibre-web-backup"}
+                unless on (namespace, cronjob)
+              kube_cronjob_status_last_successful_time{namespace="calibre-web", cronjob="calibre-web-backup"}
+            )
+          for: 30m
+          labels:
+            severity: critical
+          annotations:
+            summary: Calibre-web backup has not succeeded recently
+            description: No successful calibre-web-backup Job in over 36h. Or CronJob is missing, stuck, suspended.
+
+        - alert: CalibreWebBackupCheckStale
+          expr: |
+            absent(kube_cronjob_info{namespace="calibre-web", cronjob="calibre-web-backup-check"})
+            or
+            (
+              time() - kube_cronjob_status_last_successful_time{namespace="calibre-web", cronjob="calibre-web-backup-check"}
+            ) > 8 * 24 * 3600
+            or
+            (
+              kube_cronjob_info{namespace="calibre-web", cronjob="calibre-web-backup-check"}
+                unless on (namespace, cronjob)
+              kube_cronjob_status_last_successful_time{namespace="calibre-web", cronjob="calibre-web-backup-check"}
+            )
+          for: 1h
+          labels:
+            severity: high
+          annotations:
+            summary: Calibre-web restic integrity check has not succeeded recently
+            description: No successful calibre-web-backup-check Job in over 8 days. Or CronJob is missing, stuck, suspended.

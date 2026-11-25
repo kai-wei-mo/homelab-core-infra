@@ -4,6 +4,7 @@ kind: Kustomization
 namespace: calibre-web
 
 resources:
+  - alerts.yaml
   - install.yaml
   - kindle-configmap.yaml
   - sealed-smtp.yaml
