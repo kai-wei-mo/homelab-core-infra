@@ -22,6 +22,9 @@ configMapGenerator:
   - name: grafana-dashboard-kyverno
     files:
       - kyverno.json
+  - name: grafana-dashboard-smartctl-exporter
+    files:
+      - smartctl-exporter.json
 
 generatorOptions:
   disableNameSuffixHash: true

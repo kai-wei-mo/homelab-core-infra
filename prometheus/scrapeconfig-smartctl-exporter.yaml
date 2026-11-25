@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: smartctl-exporter
+  namespace: monitoring
+  labels:
+    release: prometheus
+spec:
+  jobName: smartctl-exporter
+  scrapeInterval: 2m
+  scrapeTimeout: 60s
+  metricsPath: /metrics
+  scheme: HTTP
+  staticConfigs:
+    - labels:
+        hostname: xps13-9350
+      targets:
+        - 100.112.46.91:9633

@@ -5,3 +5,4 @@ namespace: monitoring
 
 resources:
   - install.yaml
+  - scrapeconfig-smartctl-exporter.yaml
