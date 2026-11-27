@@ -1,0 +1,12 @@
+source: repo
+repository: https://kedacore.github.io/charts
+repoName: kedacore
+chart: keda
+version: "2.21.1"
+releaseName: keda
+namespace: keda
+includeCrds: true
+valuesFiles:
+  - values-custom.yaml
+apiVersions:
+  - monitoring.coreos.com/v1

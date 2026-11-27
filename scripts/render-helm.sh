@@ -35,6 +35,7 @@ HELM_APPS=(
   immich-private
   jellyfin
   jenkins
+  keda
   kyverno
   loki
   mcp-kubernetes
