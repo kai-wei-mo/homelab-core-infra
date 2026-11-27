@@ -16,37 +16,49 @@ spec:
             absent(kube_cronjob_info{namespace="calibre-web", cronjob="calibre-web-backup"})
             or
             (
-              time() - kube_cronjob_status_last_successful_time{namespace="calibre-web", cronjob="calibre-web-backup"}
+              time() - max by (namespace, cronjob) (
+                kube_cronjob_status_last_successful_time{namespace="calibre-web", cronjob="calibre-web-backup"}
+              )
             ) > 36 * 3600
             or
             (
-              kube_cronjob_info{namespace="calibre-web", cronjob="calibre-web-backup"}
+              max by (namespace, cronjob) (
+                kube_cronjob_info{namespace="calibre-web", cronjob="calibre-web-backup"}
+              )
                 unless on (namespace, cronjob)
-              kube_cronjob_status_last_successful_time{namespace="calibre-web", cronjob="calibre-web-backup"}
+              max by (namespace, cronjob) (
+                kube_cronjob_status_last_successful_time{namespace="calibre-web", cronjob="calibre-web-backup"}
+              )
             )
           for: 30m
           labels:
             severity: critical
           annotations:
-            summary: Calibre-web backup has not succeeded recently
-            description: No successful calibre-web-backup Job in over 36h. Or CronJob is missing, stuck, suspended.
+            summary: "`calibre-web` backup has not succeeded recently"
+            description: "No successful `{{ $labels.cronjob }}` job in over `36h` (namespace `{{ $labels.namespace }}`). Or cronjob is missing, stuck, suspended."
 
         - alert: CalibreWebBackupCheckStale
           expr: |
             absent(kube_cronjob_info{namespace="calibre-web", cronjob="calibre-web-backup-check"})
             or
             (
-              time() - kube_cronjob_status_last_successful_time{namespace="calibre-web", cronjob="calibre-web-backup-check"}
+              time() - max by (namespace, cronjob) (
+                kube_cronjob_status_last_successful_time{namespace="calibre-web", cronjob="calibre-web-backup-check"}
+              )
             ) > 8 * 24 * 3600
             or
             (
-              kube_cronjob_info{namespace="calibre-web", cronjob="calibre-web-backup-check"}
+              max by (namespace, cronjob) (
+                kube_cronjob_info{namespace="calibre-web", cronjob="calibre-web-backup-check"}
+              )
                 unless on (namespace, cronjob)
-              kube_cronjob_status_last_successful_time{namespace="calibre-web", cronjob="calibre-web-backup-check"}
+              max by (namespace, cronjob) (
+                kube_cronjob_status_last_successful_time{namespace="calibre-web", cronjob="calibre-web-backup-check"}
+              )
             )
           for: 1h
           labels:
             severity: high
           annotations:
-            summary: Calibre-web restic integrity check has not succeeded recently
-            description: No successful calibre-web-backup-check Job in over 8 days. Or CronJob is missing, stuck, suspended.
+            summary: "`calibre-web` `restic` integrity check has not succeeded recently"
+            description: "No successful `{{ $labels.cronjob }}` job in over `8 days` (namespace `{{ $labels.namespace }}`). Or cronjob is missing, stuck, suspended."

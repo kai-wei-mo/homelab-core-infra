@@ -16,37 +16,49 @@ spec:
             absent(kube_cronjob_info{namespace="immich-private", cronjob="immich-private-backup"})
             or
             (
-              time() - kube_cronjob_status_last_successful_time{namespace="immich-private", cronjob="immich-private-backup"}
+              time() - max by (namespace, cronjob) (
+                kube_cronjob_status_last_successful_time{namespace="immich-private", cronjob="immich-private-backup"}
+              )
             ) > 36 * 3600
             or
             (
-              kube_cronjob_info{namespace="immich-private", cronjob="immich-private-backup"}
+              max by (namespace, cronjob) (
+                kube_cronjob_info{namespace="immich-private", cronjob="immich-private-backup"}
+              )
                 unless on (namespace, cronjob)
-              kube_cronjob_status_last_successful_time{namespace="immich-private", cronjob="immich-private-backup"}
+              max by (namespace, cronjob) (
+                kube_cronjob_status_last_successful_time{namespace="immich-private", cronjob="immich-private-backup"}
+              )
             )
           for: 30m
           labels:
             severity: critical
           annotations:
-            summary: Immich-private backup has not succeeded recently
-            description: No successful immich-private-backup Job in over 36h. Or CronJob is missing, stuck, suspended.
+            summary: "`immich-private` backup has not succeeded recently"
+            description: "No successful `{{ $labels.cronjob }}` job in over `36h` (namespace `{{ $labels.namespace }}`). Or cronjob is missing, stuck, suspended."
 
         - alert: ImmichPrivateBackupCheckStale
           expr: |
             absent(kube_cronjob_info{namespace="immich-private", cronjob="immich-private-backup-check"})
             or
             (
-              time() - kube_cronjob_status_last_successful_time{namespace="immich-private", cronjob="immich-private-backup-check"}
+              time() - max by (namespace, cronjob) (
+                kube_cronjob_status_last_successful_time{namespace="immich-private", cronjob="immich-private-backup-check"}
+              )
             ) > 8 * 24 * 3600
             or
             (
-              kube_cronjob_info{namespace="immich-private", cronjob="immich-private-backup-check"}
+              max by (namespace, cronjob) (
+                kube_cronjob_info{namespace="immich-private", cronjob="immich-private-backup-check"}
+              )
                 unless on (namespace, cronjob)
-              kube_cronjob_status_last_successful_time{namespace="immich-private", cronjob="immich-private-backup-check"}
+              max by (namespace, cronjob) (
+                kube_cronjob_status_last_successful_time{namespace="immich-private", cronjob="immich-private-backup-check"}
+              )
             )
           for: 1h
           labels:
             severity: high
           annotations:
-            summary: Immich-private restic integrity check has not succeeded recently
-            description: No successful immich-private-backup-check Job in over 8 days. Or CronJob is missing, stuck, suspended.
+            summary: "`immich-private` `restic` integrity check has not succeeded recently"
+            description: "No successful `{{ $labels.cronjob }}` job in over `8 days` (namespace `{{ $labels.namespace }}`). Or cronjob is missing, stuck, suspended."
