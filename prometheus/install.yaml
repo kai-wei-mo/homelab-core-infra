@@ -74921,7 +74921,7 @@ spec:
   replicas: 1
   listenLocal: false
   serviceAccountName: prometheus-kube-prometheus-alertmanager
-  automountServiceAccountToken: true
+  automountServiceAccountToken: false
   externalUrl: "http://alertmanager.home.chaewon.io/"
   paused: false
   logFormat: "logfmt"
@@ -75002,7 +75002,7 @@ spec:
       memory: 2100Mi
     requests:
       cpu: 150m
-      memory: 1300Mi
+      memory: 1000Mi
   retention: "7d"
   tsdb:
     outOfOrderTimeWindow: 0s

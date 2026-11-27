@@ -2,13 +2,14 @@ prometheus:
   prometheusSpec:
     retention: 7d
     serviceMonitorSelectorNilUsesHelmValues: false
+    automountServiceAccountToken: true
     image:
       tag: v3.8.1
       sha: "2b6f734e372c1b4717008f7d0a0152316aedd4d13ae17ef1e3268dbfaf68041b"
     resources:
       requests:
         cpu: 150m
-        memory: 1300Mi
+        memory: 1000Mi
       limits:
         cpu: 500m
         memory: 2100Mi
@@ -44,6 +45,7 @@ alertmanager:
         hosts:
           - alertmanager.home.chaewon.io
   alertmanagerSpec:
+    automountServiceAccountToken: false
     image:
       tag: v0.30.0
       sha: "abb750ac7b63116761c16dd481ae92496fbe04721686c0920f0fa4d0728cd4a6"
