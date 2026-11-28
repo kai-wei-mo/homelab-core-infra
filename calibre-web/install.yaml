@@ -167,7 +167,7 @@ spec:
               - key: KINDLE_EMAILS
                 path: KINDLE_EMAILS
       nodeSelector:
-        chaewon.disk: seagate
+        chaewon.io/disk: seagate
 ---
 # Source: calibre-web/templates/common.yaml
 apiVersion: networking.k8s.io/v1

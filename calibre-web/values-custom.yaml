@@ -2,7 +2,7 @@ controller:
   replicas: 1
 
 nodeSelector:
-  chaewon.disk: seagate
+  chaewon.io/disk: seagate
 
 image:
   repository: ghcr.io/linuxserver/calibre-web

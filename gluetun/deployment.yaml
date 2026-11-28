@@ -5,7 +5,7 @@ metadata:
   labels:
     app: gluetun
 spec:
-  replicas: 1
+  replicas: 0
   strategy:
     type: Recreate
   selector:
@@ -22,7 +22,7 @@ spec:
           requiredDuringSchedulingIgnoredDuringExecution:
             nodeSelectorTerms:
               - matchExpressions:
-                  - key: chaewon.hardware
+                  - key: chaewon.io/machine
                     operator: NotIn
                     values:
                       - xps13-9350  # node already fulltunnels using the same VPN
