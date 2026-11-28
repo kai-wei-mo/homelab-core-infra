@@ -1,5 +1,6 @@
-# Shared across server, machine-learning, and valkey via the Immich chart.
 defaultPodOptions:
+  nodeSelector:
+    chaewon.io/disk: seagate
   securityContext:
     runAsNonRoot: true
     runAsUser: 1000

@@ -179,6 +179,8 @@ spec:
       hostNetwork: false
       hostPID: false
       dnsPolicy: ClusterFirst
+      nodeSelector: 
+        chaewon.io/disk: seagate
       containers: 
         - env:
           - name: DB_DATABASE_NAME
@@ -314,6 +316,8 @@ spec:
       hostNetwork: false
       hostPID: false
       dnsPolicy: ClusterFirst
+      nodeSelector: 
+        chaewon.io/disk: seagate
       containers: 
         - env:
           - name: DB_DATABASE_NAME
@@ -444,6 +448,8 @@ spec:
       hostNetwork: false
       hostPID: false
       dnsPolicy: ClusterFirst
+      nodeSelector: 
+        chaewon.io/disk: seagate
       containers: 
         - env:
           - name: DB_DATABASE_NAME

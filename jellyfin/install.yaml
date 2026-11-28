@@ -121,6 +121,8 @@ spec:
           hostPath:
             path: /mnt/seagate/jellyfin
             type: Directory
+      nodeSelector:
+        chaewon.io/disk: seagate
 ---
 # Source: jellyfin/templates/ingress.yaml
 apiVersion: networking.k8s.io/v1

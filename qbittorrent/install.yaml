@@ -134,6 +134,9 @@ spec:
           hostPath:
             path: /mnt/seagate/jellyfin/tv
             type: Directory
+      nodeSelector:
+        chaewon.io/disk: seagate
+        chaewon.io/egress: proton-vpn
 ---
 # Source: qbittorrent/templates/common.yaml
 apiVersion: networking.k8s.io/v1

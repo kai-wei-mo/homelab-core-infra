@@ -1,4 +1,3 @@
-# Shared across server, machine-learning, and valkey via the Immich chart.
 defaultPodOptions:
   securityContext:
     runAsNonRoot: true

@@ -1,6 +1,9 @@
 controller:
   replicas: 0
 
+nodeSelector:
+  chaewon.io/disk: seagate
+
 automountServiceAccountToken: false
 
 securityContext:
