@@ -2,7 +2,7 @@ source: repo
 repository: https://fluent.github.io/helm-charts
 repoName: fluent
 chart: fluent-bit
-version: "0.58.3"
+version: "0.59.0"
 releaseName: fluent-bit-eventrouter
 namespace: logging
 valuesFiles:
