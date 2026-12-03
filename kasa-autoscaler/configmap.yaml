@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kasa-autoscaler
+data:
+  PLUG_ALIAS: "KW's Office"
+  NODE_NAME: thinkcentre-m93p
+  NODE_SELECTOR_KEY: chaewon.io/machine
+  NODE_SELECTOR_VALUE: thinkcentre-m93p
+  CONTROLLER_IDLE_COOLDOWN: 10m
+  EXTERNAL_IDLE_COOLDOWN: 2h
+  BOOT_TIMEOUT: 10m
+  SHUTDOWN_TIMEOUT: 3m
+  RECONCILE_INTERVAL: 15s
+  METRICS_PORT: "8080"

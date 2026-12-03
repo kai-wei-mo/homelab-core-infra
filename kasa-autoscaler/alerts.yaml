@@ -1,0 +1,42 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: kasa-autoscaler
+  labels:
+    release: prometheus
+spec:
+  groups:
+    - name: kasa-autoscaler
+      rules:
+        - alert: KasaNodePoweringOn
+          expr: kasa_power_changing{action="on",node="thinkcentre-m93p"} == 1
+          labels:
+            severity: info
+            node: thinkcentre-m93p
+          annotations:
+            summary: ThinkCentre is powering on
+            description: kasa-autoscaler is powering on thinkcentre-m93p.
+        - alert: KasaNodePoweringOff
+          expr: kasa_power_changing{action="off",node="thinkcentre-m93p"} == 1
+          labels:
+            severity: info
+            node: thinkcentre-m93p
+          annotations:
+            summary: ThinkCentre is powering off
+            description: kasa-autoscaler is powering off thinkcentre-m93p.
+        - alert: KasaNodePowerOnFailed
+          expr: kasa_power_failed{action="on",node="thinkcentre-m93p"} == 1
+          labels:
+            severity: low
+            node: thinkcentre-m93p
+          annotations:
+            summary: ThinkCentre power on failed
+            description: The plug did not turn on, or thinkcentre-m93p was not Ready 10 minutes after the plug was powered on.
+        - alert: KasaNodePowerOffFailed
+          expr: kasa_power_failed{action="off",node="thinkcentre-m93p"} == 1
+          labels:
+            severity: low
+            node: thinkcentre-m93p
+          annotations:
+            summary: ThinkCentre power off failed
+            description: The plug did not turn off, or thinkcentre-m93p stayed Ready after the shutdown attempt.

@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kasa-autoscaler
+  labels:
+    app.kubernetes.io/name: kasa-autoscaler
+    app.kubernetes.io/component: controller
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kasa-autoscaler
+      app.kubernetes.io/component: controller
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: kasa-autoscaler
+        app.kubernetes.io/component: controller
+    spec:
+      serviceAccountName: kasa-autoscaler
+      automountServiceAccountToken: true
+      nodeSelector:
+        chaewon.io/capacity-type: on-demand
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: kasa-autoscaler
+          image: harbor.home.chaewon.io/kaiweimo/kasa-autoscaler:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: metrics
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: kasa-autoscaler
+          env:
+            - name: HOME
+              value: /tmp
+            - name: PYTHONDONTWRITEBYTECODE
+              value: "1"
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: KASA_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: kasa-autoscaler
+                  key: username
+            - name: KASA_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: kasa-autoscaler
+                  key: password
+          readinessProbe:
+            httpGet:
+              path: /metrics
+              port: metrics
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
+            capabilities:
+              drop:
+                - ALL
+      volumes:
+        - name: tmp
+          emptyDir: {}

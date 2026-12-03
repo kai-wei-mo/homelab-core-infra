@@ -1,0 +1,14 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: kasa-autoscaler
+  labels:
+    release: prometheus
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kasa-autoscaler
+      app.kubernetes.io/component: controller
+  endpoints:
+    - port: metrics
+      interval: 30s
