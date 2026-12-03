@@ -1,0 +1,108 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: fx-watchdog
+  labels:
+    app.kubernetes.io/name: fx-watchdog
+spec:
+  # Weekdays at 13:00 America/Toronto. Weekend skips used to be in-process.
+  schedule: "0 13 * * 1-5"
+  timeZone: America/Toronto
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 7200  # includes time spent pending while the spot node powers on.
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: fx-watchdog
+            chaewon.io/capacity-type: spot
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          enableServiceLinks: false
+          nodeSelector:
+            chaewon.io/capacity-type: spot
+          tolerations:
+            - key: chaewon.io/capacity-type
+              operator: Equal
+              value: spot
+              effect: NoSchedule
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
+            fsGroup: 65534
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: fx-watchdog
+              image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+              imagePullPolicy: IfNotPresent
+              command:
+                - python
+                - -B
+                - /scripts/main.py
+              env:
+                - name: HOME
+                  value: /tmp
+                - name: WISE_API
+                  value: https://api.wise-sandbox.com/v1/rates
+                - name: MARKET_TZ
+                  value: America/Toronto
+                - name: RATE_THRESHOLD
+                  value: "1.42"
+                - name: HISTORY_DAYS
+                  value: "30"
+                - name: HISTORY_GROUP
+                  value: day
+                - name: WISE_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: wise-token
+                      key: token
+                - name: DISCORD_WEBHOOK_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: discord
+                      key: webhook-url
+                - name: DISCORD_PING_USER_ID
+                  valueFrom:
+                    secretKeyRef:
+                      name: discord
+                      key: ping-user-id
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                runAsNonRoot: true
+                runAsUser: 65534
+                runAsGroup: 65534
+                capabilities:
+                  drop:
+                    - ALL
+                seccompProfile:
+                  type: RuntimeDefault
+              resources:
+                requests:
+                  cpu: 25m
+                  memory: 64Mi
+                limits:
+                  cpu: 200m
+                  memory: 128Mi
+              volumeMounts:
+                - name: tmp
+                  mountPath: /tmp
+                - name: scripts
+                  mountPath: /scripts
+                  readOnly: true
+          volumes:
+            - name: tmp
+              emptyDir:
+                sizeLimit: 16Mi
+            - name: scripts
+              configMap:
+                name: fx-watchdog-scripts
+                defaultMode: 0555
