@@ -5,6 +5,7 @@ namespace: finance-statements
 
 resources:
   - deployment.yaml
-  - service.yaml
   - ingress.yaml
+  - scaling.yaml
   - sealed-finance-statements-data.yaml
+  - service.yaml

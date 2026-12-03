@@ -14,9 +14,9 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: finance-statements
+                name: keda-http-interceptor
                 port:
-                  number: 8000
+                  number: 8080
   tls:
     - secretName: home-chaewon-io-wildcard
       hosts:

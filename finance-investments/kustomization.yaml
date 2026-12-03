@@ -5,6 +5,7 @@ namespace: finance-investments
 
 resources:
   - deployment.yaml
-  - service.yaml
   - ingress.yaml
+  - scaling.yaml
   - sealed-finance-investments-data.yaml
+  - service.yaml

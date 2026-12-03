@@ -1,0 +1,48 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: keda-http-interceptor
+spec:
+  type: ExternalName
+  externalName: keda-add-ons-http-interceptor-proxy.keda.svc.cluster.local
+  ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+---
+apiVersion: http.keda.sh/v1beta1
+kind: InterceptorRoute
+metadata:
+  name: finance-statements
+spec:
+  target:
+    service: finance-statements
+    port: 8000
+  rules:
+    - hosts:
+        - statements.home.chaewon.io
+  scalingMetric:
+    requestRate:
+      targetValue: 1
+      window: 1m
+      granularity: 1s
+  timeouts:
+    request: 10m
+    readiness: 8m
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: finance-statements
+spec:
+  scaleTargetRef:
+    name: finance-statements
+  minReplicaCount: 0
+  maxReplicaCount: 1
+  cooldownPeriod: 300
+  pollingInterval: 1
+  triggers:
+    - type: external-push
+      metadata:
+        scalerAddress: keda-add-ons-http-external-scaler.keda:9090
+        interceptorRoute: finance-statements
