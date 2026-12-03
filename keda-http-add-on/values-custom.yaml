@@ -1,0 +1,44 @@
+images:
+  tag: "0.16.1"
+
+operator:
+  pullPolicy: IfNotPresent
+  nodeSelector:
+    chaewon.io/capacity-type: on-demand
+  resources:
+    requests:
+      cpu: 25m
+      memory: 32Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+scaler:
+  replicas: 1
+  pullPolicy: IfNotPresent
+  nodeSelector:
+    chaewon.io/capacity-type: on-demand
+  resources:
+    requests:
+      cpu: 25m
+      memory: 32Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+interceptor:
+  pullPolicy: IfNotPresent
+  replicas:
+    min: 1
+    max: 2
+  nodeSelector:
+    chaewon.io/capacity-type: on-demand
+  requestTimeout: 10m
+  readinessTimeout: 8m
+  resources:
+    requests:
+      cpu: 25m
+      memory: 32Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi

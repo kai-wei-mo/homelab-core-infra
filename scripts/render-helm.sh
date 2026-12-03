@@ -36,6 +36,7 @@ HELM_APPS=(
   jellyfin
   jenkins
   keda
+  keda-http-add-on
   kyverno
   loki
   mcp-kubernetes
