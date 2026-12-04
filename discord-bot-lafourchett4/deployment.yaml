@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: discord-bot-lafourchett4
+  labels:
+    app.kubernetes.io/name: discord-bot-lafourchett4
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: discord-bot-lafourchett4
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: discord-bot-lafourchett4
+    spec:
+      serviceAccountName: discord-bot-lafourchett4
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: discord-bot-lafourchett4
+          image: harbor.home.chaewon.io/kaiweimo/discord-bot-lafourchett4:0.1.0@sha256:99fac9fcc823c1f2610da349869b20c18b2e61f98e1602a5cd9bf860fd466025
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
+            capabilities:
+              drop:
+                - ALL
+          envFrom:
+            - configMapRef:
+                name: discord-bot-lafourchett4
+          env:
+            - name: HOME
+              value: /tmp
+            - name: TMPDIR
+              value: /tmp
+            - name: PYTHONDONTWRITEBYTECODE
+              value: "1"
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: DISCORD_BOT_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: discord-bot-lafourchett4
+                  key: discord-bot-token
+            - name: OWNER_ID
+              valueFrom:
+                secretKeyRef:
+                  name: discord-bot-lafourchett4
+                  key: owner-id
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: discord-bot-lafourchett4
+                  key: openai-api-key
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+      volumes:
+        - name: tmp
+          emptyDir: {}
