@@ -24,7 +24,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: discord-bot-lafourchett4
-          image: harbor.home.chaewon.io/kaiweimo/discord-bot-lafourchett4:0.1.0@sha256:99fac9fcc823c1f2610da349869b20c18b2e61f98e1602a5cd9bf860fd466025
+          image: harbor.home.chaewon.io/kaiweimo/discord-bot-lafourchett4:0.1.1@sha256:2c7a2cdc761ceb2a60292320cf23888e8f1f55df68a2ddce7ede3586891a4e79
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
