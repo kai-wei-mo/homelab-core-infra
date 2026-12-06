@@ -26,6 +26,7 @@ spec:
           enableServiceLinks: false
           nodeSelector:
             chaewon.io/capacity-type: spot
+            chaewon.io/machine: thinkcentre-m93p
           tolerations:
             - key: chaewon.io/capacity-type
               operator: Equal
