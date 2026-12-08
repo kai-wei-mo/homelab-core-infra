@@ -1,0 +1,101 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vault-rome
+  labels:
+    app: vault-rome
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: vault-rome
+  template:
+    metadata:
+      labels:
+        app: vault-rome
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector:
+        chaewon.io/disk: seagate
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: vault-rome
+          image: harbor.home.chaewon.io/kaiweimo/vault-rome:0.1.0@sha256:4e81ecd7a9e9b135c8c569ca654fe68e21d24505cc0c2a5c0342237bc28a78b6
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: vault-rome
+          env:
+            - name: HOME
+              value: /tmp
+            - name: TMPDIR
+              value: /tmp
+            - name: XDG_CACHE_HOME
+              value: /tmp
+            - name: XDG_DATA_HOME
+              value: /tmp
+            - name: XDG_CONFIG_HOME
+              value: /tmp
+            - name: PYTHONDONTWRITEBYTECODE
+              value: "1"
+            - name: PYTHONUNBUFFERED
+              value: "1"
+          startupProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 5
+            failureThreshold: 12
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          volumeMounts:
+            - name: immich2
+              mountPath: /mnt/seagate/immich2
+            - name: cache
+              mountPath: /cache
+            - name: tmp
+              mountPath: /tmp
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            capabilities:
+              drop:
+                - ALL
+      volumes:
+        - name: immich2
+          persistentVolumeClaim:
+            claimName: vault-rome-immich2
+        - name: cache
+          emptyDir:
+            sizeLimit: 3Gi  # be above CACHE_MAX_MB
+        - name: tmp
+          emptyDir:
+            sizeLimit: 512Mi

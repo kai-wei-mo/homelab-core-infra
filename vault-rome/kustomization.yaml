@@ -1,0 +1,23 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: vault-rome
+
+resources:
+  - deployment.yaml
+  - ingress.yaml
+  - service.yaml
+  - storage.yaml
+
+configMapGenerator:
+  - name: vault-rome
+    literals:
+      - HOST=0.0.0.0
+      - PORT=8080
+      - OUTPUT_ROOT=/mnt/seagate/immich2
+      - STATE_DIR=/mnt/seagate/immich2/.vault-rome
+      - CACHE_DIR=/cache
+      - CACHE_TTL_HOURS=48
+      - CACHE_MAX_MB=2048
+      - LOG_FORMAT=json
+      - LOG_LEVEL=INFO
