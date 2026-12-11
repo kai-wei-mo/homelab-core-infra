@@ -15,7 +15,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: echo
-          image: docker.io/hashicorp/http-echo:0.2.3@sha256:ba27d460cd1f22a1a4331bdf74f4fccbc025552357e8a3249c40ae216275de96
+          image: docker.io/hashicorp/http-echo:0.2.3@sha256:a6838e9a6ff6ab3624720a7bd36152dda540ce3987714398003e14780e61478a
           args:
             - "-text=OK - service healthy"
           securityContext:
