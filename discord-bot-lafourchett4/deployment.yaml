@@ -24,7 +24,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: discord-bot-lafourchett4
-          image: harbor.home.chaewon.io/kaiweimo/discord-bot-lafourchett4:0.1.1@sha256:2c7a2cdc761ceb2a60292320cf23888e8f1f55df68a2ddce7ede3586891a4e79
+          image: harbor.home.chaewon.io/kaiweimo/discord-bot-lafourchett4:0.2.0@sha256:fdfb8904c0e4ad4db0eeaccb5625eda11d11b8ce33af09a4f6a78d9ba707d573
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
@@ -62,6 +62,12 @@ spec:
                 secretKeyRef:
                   name: discord-bot-lafourchett4
                   key: openai-api-key
+            - name: ANTHROPIC_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: discord-bot-lafourchett4
+                  key: anthropic-api-key
+                  optional: true
           volumeMounts:
             - name: tmp
               mountPath: /tmp

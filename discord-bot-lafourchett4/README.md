@@ -9,6 +9,7 @@ kubectl create secret generic discord-bot-lafourchett4 -n discord-bot-lafourchet
   --from-literal=discord-bot-token='...' \
   --from-literal=owner-id='...' \
   --from-literal=openai-api-key='...' \
+  --from-literal=anthropic-api-key='...' \
   --dry-run=client -o json \
 | kubeseal --format yaml > sealed-secrets.yaml
 ```
