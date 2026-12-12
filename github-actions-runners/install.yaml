@@ -142,7 +142,7 @@ metadata:
     actions.github.com/scale-set-name: homelab
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 26091fbf625817e1aec95ce667e19c90fcd803975966713204b08705cf7781f
+    actions.github.com/values-hash: 27130f7290c901ee8fcbd6a6d2bf14c555e05b673b4eddc9181dcdb131cd725
     actions.github.com/cleanup-manager-role-binding: homelab-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: homelab-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: homelab-gha-rs-no-permission
@@ -186,11 +186,22 @@ spec:
       qps: 50
 
   template:
+    metadata:
+      labels:
+        chaewon.io/capacity-type: spot
     spec:
       automountServiceAccountToken: 
         false
+      nodeSelector: 
+        chaewon.io/capacity-type: spot
+        chaewon.io/machine: thinkcentre-m93p
       restartPolicy: 
         Never
+      tolerations: 
+        - effect: NoSchedule
+          key: chaewon.io/capacity-type
+          operator: Equal
+          value: spot
       serviceAccountName: homelab-gha-rs-no-permission
       initContainers:
       - args:

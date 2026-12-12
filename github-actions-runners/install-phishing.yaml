@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: phishing
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: b6078b4018ec904879a87aa0113c78117ed2767c0e8e1a9cd158e4f3c2799c3
+    actions.github.com/values-hash: 879ffda57c8de0606cf7aa65b3f5a3cf0d15a4d8d78f8aa3a44ce278cad56e4
     actions.github.com/cleanup-manager-role-binding: phishing-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: phishing-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: phishing-gha-rs-no-permission
@@ -182,9 +182,20 @@ spec:
       burst: 100
       qps: 50
   template:
+    metadata:
+      labels:
+        chaewon.io/capacity-type: spot
     spec:
       automountServiceAccountToken: false
+      nodeSelector:
+        chaewon.io/capacity-type: spot
+        chaewon.io/machine: thinkcentre-m93p
       restartPolicy: Never
+      tolerations:
+        - effect: NoSchedule
+          key: chaewon.io/capacity-type
+          operator: Equal
+          value: spot
       serviceAccountName: phishing-gha-rs-no-permission
       initContainers:
         - args:

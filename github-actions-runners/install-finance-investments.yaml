@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: finance-investments
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 78eb5a88304e0b4099da3ed0f218048e811d3aad878893b9cd8e93f6879d69c
+    actions.github.com/values-hash: 8d47df12744ca8fc4bce18cc0331729bedb1fd912443d070522b486176dd9b1
     actions.github.com/cleanup-manager-role-binding: finance-investments-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: finance-investments-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: finance-investments-gha-rs-no-permission
@@ -182,9 +182,20 @@ spec:
       burst: 100
       qps: 50
   template:
+    metadata:
+      labels:
+        chaewon.io/capacity-type: spot
     spec:
       automountServiceAccountToken: false
+      nodeSelector:
+        chaewon.io/capacity-type: spot
+        chaewon.io/machine: thinkcentre-m93p
       restartPolicy: Never
+      tolerations:
+        - effect: NoSchedule
+          key: chaewon.io/capacity-type
+          operator: Equal
+          value: spot
       serviceAccountName: finance-investments-gha-rs-no-permission
       initContainers:
         - args:

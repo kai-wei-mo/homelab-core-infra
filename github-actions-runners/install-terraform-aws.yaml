@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: terraform-aws
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 0537847eb44ff33a9fd37c628ffeb223ebc6a85cf1d9320a8fb3b9af0731404
+    actions.github.com/values-hash: 8b42170ebfde61d052bb61297febd379646999990e12ac4d86ed977f15b2dc8
     actions.github.com/cleanup-manager-role-binding: terraform-aws-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: terraform-aws-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: terraform-aws-gha-rs-no-permission
@@ -182,9 +182,20 @@ spec:
       burst: 100
       qps: 50
   template:
+    metadata:
+      labels:
+        chaewon.io/capacity-type: spot
     spec:
       automountServiceAccountToken: false
+      nodeSelector:
+        chaewon.io/capacity-type: spot
+        chaewon.io/machine: thinkcentre-m93p
       restartPolicy: Never
+      tolerations:
+        - effect: NoSchedule
+          key: chaewon.io/capacity-type
+          operator: Equal
+          value: spot
       serviceAccountName: terraform-aws-gha-rs-no-permission
       initContainers:
         - args:

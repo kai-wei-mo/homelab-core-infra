@@ -38,10 +38,23 @@ listenerTemplate:
             memory: 128Mi
             ephemeral-storage: 512Mi
 
+# Runner pods go to the spot node; kasa-autoscaler powers it on when they're pending.
+# The listener stays on-demand so it can see queued jobs while the spot node is off.
 template:
+  metadata:
+    labels:
+      chaewon.io/capacity-type: spot
   spec:
     restartPolicy: Never
     automountServiceAccountToken: false
+    nodeSelector:
+      chaewon.io/capacity-type: spot
+      chaewon.io/machine: thinkcentre-m93p
+    tolerations:
+      - key: chaewon.io/capacity-type
+        operator: Equal
+        value: spot
+        effect: NoSchedule
     initContainers:
       - name: buildkit
         image: moby/buildkit:v0.35.1-rootless@sha256:7d02292556e66feea6d2d89b7ec143503b57e4f59a4efc6b7ece8547e4d3e5be

@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: fx-watchdog
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: de7087242724f8fc9aec4014edfbf0b8c2279bf01fc82495d37eb5b36e7cb2d
+    actions.github.com/values-hash: 56a45159f9c6697337e197ce15b5913b34e7758454bfae632a073aa79b9b220
     actions.github.com/cleanup-manager-role-binding: fx-watchdog-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: fx-watchdog-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: fx-watchdog-gha-rs-no-permission
@@ -182,9 +182,20 @@ spec:
       burst: 100
       qps: 50
   template:
+    metadata:
+      labels:
+        chaewon.io/capacity-type: spot
     spec:
       automountServiceAccountToken: false
+      nodeSelector:
+        chaewon.io/capacity-type: spot
+        chaewon.io/machine: thinkcentre-m93p
       restartPolicy: Never
+      tolerations:
+        - effect: NoSchedule
+          key: chaewon.io/capacity-type
+          operator: Equal
+          value: spot
       serviceAccountName: fx-watchdog-gha-rs-no-permission
       initContainers:
         - args:

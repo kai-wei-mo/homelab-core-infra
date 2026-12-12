@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: discord-bot-klairti
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 83cd2439732444896ab1f95ba044f5d6f5402027923b67c16e6b060358a0f8a
+    actions.github.com/values-hash: 1e9e146d4bce543c9c37c0ec9350401e1f54a28a91b6853accb87e02fc53201
     actions.github.com/cleanup-manager-role-binding: discord-bot-klairti-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: discord-bot-klairti-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: discord-bot-klairti-gha-rs-no-permission
@@ -182,9 +182,20 @@ spec:
       burst: 100
       qps: 50
   template:
+    metadata:
+      labels:
+        chaewon.io/capacity-type: spot
     spec:
       automountServiceAccountToken: false
+      nodeSelector:
+        chaewon.io/capacity-type: spot
+        chaewon.io/machine: thinkcentre-m93p
       restartPolicy: Never
+      tolerations:
+        - effect: NoSchedule
+          key: chaewon.io/capacity-type
+          operator: Equal
+          value: spot
       serviceAccountName: discord-bot-klairti-gha-rs-no-permission
       initContainers:
         - args:
