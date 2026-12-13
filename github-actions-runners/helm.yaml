@@ -11,13 +11,25 @@ valuesFiles:
 additionalReleases:
   - releaseName: discord-bot-klairti
     githubConfigUrl: https://github.com/kai-wei-mo/discord-bot-klairti
+  - releaseName: discord-bot-lafourchett4
+    githubConfigUrl: https://github.com/kai-wei-mo/discord-bot-lafourchett4
   - releaseName: finance-investments
     githubConfigUrl: https://github.com/kai-wei-mo/finance-investments
   - releaseName: finance-statements
     githubConfigUrl: https://github.com/kai-wei-mo/finance-statements
   - releaseName: fx-watchdog
     githubConfigUrl: https://github.com/kai-wei-mo/fx-watchdog
+  - releaseName: kasa-autoscaler
+    githubConfigUrl: https://github.com/kai-wei-mo/kasa-autoscaler
   - releaseName: phishing
     githubConfigUrl: https://github.com/kai-wei-mo/phishing
   - releaseName: terraform-aws
     githubConfigUrl: https://github.com/kai-wei-mo/terraform-aws
+  - releaseName: vault-beijing
+    githubConfigUrl: https://github.com/kai-wei-mo/vault-beijing
+  - releaseName: vault-milan
+    githubConfigUrl: https://github.com/kai-wei-mo/vault-milan
+  - releaseName: vault-rome
+    githubConfigUrl: https://github.com/kai-wei-mo/vault-rome
+  - releaseName: vault-vegas
+    githubConfigUrl: https://github.com/kai-wei-mo/vault-vegas

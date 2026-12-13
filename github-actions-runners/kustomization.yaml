@@ -6,11 +6,17 @@ namespace: github-actions-runners
 resources:
   - install.yaml
   - install-discord-bot-klairti.yaml
+  - install-discord-bot-lafourchett4.yaml
   - install-finance-investments.yaml
   - install-finance-statements.yaml
   - install-fx-watchdog.yaml
+  - install-kasa-autoscaler.yaml
   - install-phishing.yaml
   - install-terraform-aws.yaml
+  - install-vault-beijing.yaml
+  - install-vault-milan.yaml
+  - install-vault-rome.yaml
+  - install-vault-vegas.yaml
   - networkpolicy.yaml
   - podmonitor.yaml
   - sealed-github-app.yaml
