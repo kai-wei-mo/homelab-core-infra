@@ -4,6 +4,7 @@ kind: Kustomization
 namespace: github-actions-runners
 
 resources:
+  - harbor-core-service.yaml
   - install.yaml
   - install-discord-bot-klairti.yaml
   - install-discord-bot-lafourchett4.yaml

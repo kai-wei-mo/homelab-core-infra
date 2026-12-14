@@ -1,0 +1,9 @@
+# gha runners talk to harbor-core:80
+apiVersion: v1
+kind: Service
+metadata:
+  name: harbor-core
+  namespace: github-actions-runners
+spec:
+  type: ExternalName
+  externalName: harbor-core.harbor.svc.cluster.local
