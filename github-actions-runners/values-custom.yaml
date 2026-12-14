@@ -31,7 +31,7 @@ listenerTemplate:
         resources:
           requests:
             cpu: 50m
-            memory: 64Mi
+            memory: 16Mi  # uses ~10Mi; the XPS has little memory left to request
             ephemeral-storage: 128Mi
           limits:
             cpu: 200m

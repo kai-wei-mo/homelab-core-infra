@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: terraform-aws
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 8b42170ebfde61d052bb61297febd379646999990e12ac4d86ed977f15b2dc8
+    actions.github.com/values-hash: c0884f523db16c46b90c0ac0da4b0276ae3f81b895cb2ce402506876fd45af6
     actions.github.com/cleanup-manager-role-binding: terraform-aws-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: terraform-aws-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: terraform-aws-gha-rs-no-permission
@@ -162,7 +162,7 @@ spec:
             requests:
               cpu: 50m
               ephemeral-storage: 128Mi
-              memory: 64Mi
+              memory: 16Mi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

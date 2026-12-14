@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: discord-bot-klairti
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 1e9e146d4bce543c9c37c0ec9350401e1f54a28a91b6853accb87e02fc53201
+    actions.github.com/values-hash: 6ebcf3a53b0507c23e227b3a2dd7e1b866ff2b9e2334fa2333aad5e06838c02
     actions.github.com/cleanup-manager-role-binding: discord-bot-klairti-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: discord-bot-klairti-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: discord-bot-klairti-gha-rs-no-permission
@@ -162,7 +162,7 @@ spec:
             requests:
               cpu: 50m
               ephemeral-storage: 128Mi
-              memory: 64Mi
+              memory: 16Mi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: fx-watchdog
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 56a45159f9c6697337e197ce15b5913b34e7758454bfae632a073aa79b9b220
+    actions.github.com/values-hash: e38c5cf8aa96722b95e3b1557d7208ff12e36e65bee205d3c7d05435d9af106
     actions.github.com/cleanup-manager-role-binding: fx-watchdog-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: fx-watchdog-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: fx-watchdog-gha-rs-no-permission
@@ -162,7 +162,7 @@ spec:
             requests:
               cpu: 50m
               ephemeral-storage: 128Mi
-              memory: 64Mi
+              memory: 16Mi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

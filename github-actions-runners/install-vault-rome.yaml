@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: vault-rome
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 86341e7cfee94976536a3d48af1b9d3c5ace065ca15d151f59122081cf6fa0f
+    actions.github.com/values-hash: 581c23fe25a9bb9e5d2a9e11b16bd6a455dfb2f075fbbbe01e76fbe41fc66b5
     actions.github.com/cleanup-manager-role-binding: vault-rome-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: vault-rome-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: vault-rome-gha-rs-no-permission
@@ -162,7 +162,7 @@ spec:
             requests:
               cpu: 50m
               ephemeral-storage: 128Mi
-              memory: 64Mi
+              memory: 16Mi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

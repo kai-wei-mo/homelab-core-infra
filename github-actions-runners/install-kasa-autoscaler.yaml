@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: kasa-autoscaler
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: e46725e943daa0903fb1f3f0dca0a9d703587b5c81c6db9cfd89947e9614a23
+    actions.github.com/values-hash: 15e2af563e712444822838d45fcb2f4bdffeaeb990fd2c29e66f21fb763eb59
     actions.github.com/cleanup-manager-role-binding: kasa-autoscaler-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: kasa-autoscaler-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: kasa-autoscaler-gha-rs-no-permission
@@ -162,7 +162,7 @@ spec:
             requests:
               cpu: 50m
               ephemeral-storage: 128Mi
-              memory: 64Mi
+              memory: 16Mi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

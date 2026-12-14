@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: vault-milan
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 27a307bb2a47952d16d0025348ce0d164f911b384a681b45ad902ca5d3d3ace
+    actions.github.com/values-hash: 62c18fbf203319a64e461a59a5c234b3de7e7db61a76e63d93c4af17c54f976
     actions.github.com/cleanup-manager-role-binding: vault-milan-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: vault-milan-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: vault-milan-gha-rs-no-permission
@@ -162,7 +162,7 @@ spec:
             requests:
               cpu: 50m
               ephemeral-storage: 128Mi
-              memory: 64Mi
+              memory: 16Mi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

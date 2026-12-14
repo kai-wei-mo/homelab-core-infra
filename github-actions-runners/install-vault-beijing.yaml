@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: vault-beijing
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 1b909c6381acf2478d748cb00f4964c7ab1d141ab442f8e1206bcba6d4fa491
+    actions.github.com/values-hash: dd22c54fccb3df7b6b80510253e78852b83da1cc109ec93360f93d519df7166
     actions.github.com/cleanup-manager-role-binding: vault-beijing-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: vault-beijing-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: vault-beijing-gha-rs-no-permission
@@ -162,7 +162,7 @@ spec:
             requests:
               cpu: 50m
               ephemeral-storage: 128Mi
-              memory: 64Mi
+              memory: 16Mi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

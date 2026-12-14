@@ -142,7 +142,7 @@ metadata:
     actions.github.com/scale-set-name: homelab
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 27130f7290c901ee8fcbd6a6d2bf14c555e05b673b4eddc9181dcdb131cd725
+    actions.github.com/values-hash: d827ffb79ed4d641d13e1149b3c049ca8f92846941757fa5a26f1ae7220f670
     actions.github.com/cleanup-manager-role-binding: homelab-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: homelab-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: homelab-gha-rs-no-permission
@@ -165,7 +165,7 @@ spec:
           requests:
             cpu: 50m
             ephemeral-storage: 128Mi
-            memory: 64Mi
+            memory: 16Mi
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:

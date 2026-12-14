@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: finance-investments
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 8d47df12744ca8fc4bce18cc0331729bedb1fd912443d070522b486176dd9b1
+    actions.github.com/values-hash: c720c3783d68d626bdb2ba05e99ee2d3c067efc90fb7d69984c47d3f230bc64
     actions.github.com/cleanup-manager-role-binding: finance-investments-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: finance-investments-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: finance-investments-gha-rs-no-permission
@@ -162,7 +162,7 @@ spec:
             requests:
               cpu: 50m
               ephemeral-storage: 128Mi
-              memory: 64Mi
+              memory: 16Mi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

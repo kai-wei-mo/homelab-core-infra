@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: discord-bot-lafourchett4
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 1e8852f87d2219f1ebb50e44739e29ecb4113eb78afabfaf9d65838e740ca62
+    actions.github.com/values-hash: c3df89cfb1cf562e252f85eac637474184c197338baa1cef6ddcea6642eb7a4
     actions.github.com/cleanup-manager-role-binding: discord-bot-lafourchett4-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: discord-bot-lafourchett4-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: discord-bot-lafourchett4-gha-rs-no-permission
@@ -162,7 +162,7 @@ spec:
             requests:
               cpu: 50m
               ephemeral-storage: 128Mi
-              memory: 64Mi
+              memory: 16Mi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

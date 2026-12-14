@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: phishing
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 879ffda57c8de0606cf7aa65b3f5a3cf0d15a4d8d78f8aa3a44ce278cad56e4
+    actions.github.com/values-hash: 4588c99e84f80fafa087c0f4fa2a6f8aca6236f3cad2e461bddbec53bde79ac
     actions.github.com/cleanup-manager-role-binding: phishing-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: phishing-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: phishing-gha-rs-no-permission
@@ -162,7 +162,7 @@ spec:
             requests:
               cpu: 50m
               ephemeral-storage: 128Mi
-              memory: 64Mi
+              memory: 16Mi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
