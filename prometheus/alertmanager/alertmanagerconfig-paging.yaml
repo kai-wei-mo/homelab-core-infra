@@ -1,0 +1,46 @@
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: AlertmanagerConfig
+metadata:
+  name: paging
+  namespace: monitoring
+  labels:
+    release: prometheus
+spec:
+  route:
+    receiver: "null"
+    groupBy: ['alertname', 'namespace']
+    routes:
+      - matchers:
+          - name: alertname
+            value: Watchdog
+            matchType: "="
+        receiver: healthchecks
+        groupWait: 0s
+        groupInterval: 1m
+        repeatInterval: 1m
+        continue: false
+      - matchers:
+          - name: severity
+            value: critical
+            matchType: "="
+        receiver: pagerduty
+        groupWait: 10s
+        groupInterval: 5m
+        repeatInterval: 15m
+        continue: false
+  receivers:
+    - name: "null"
+    - name: healthchecks
+      webhookConfigs:
+        - urlSecret:
+            name: alertmanager-paging
+            key: healthchecks-ping-url
+          sendResolved: false
+    - name: pagerduty
+      pagerdutyConfigs:
+        - routingKey:
+            name: alertmanager-paging
+            key: pagerduty-routing-key
+          sendResolved: true
+          severity: critical
+          description: '{{ .CommonLabels.alertname }}{{ with .CommonLabels.namespace }} ({{ . }}){{ end }}: {{ .CommonAnnotations.summary }}'

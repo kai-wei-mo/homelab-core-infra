@@ -10,15 +10,9 @@ spec:
     receiver: discord-info
     groupBy: ['alertname', 'namespace', 'severity']
     groupWait: 30s
-    groupInterval: 1s
-    repeatInterval: 24h
+    groupInterval: 5m
+    repeatInterval: 8760h
     routes:
-      - matchers:
-          - name: alertname
-            value: InfoInhibitor
-            matchType: "="
-        receiver: "null"
-        continue: false
       - matchers:
           - name: alertname
             value: Watchdog
@@ -30,31 +24,69 @@ spec:
             value: critical
             matchType: "="
         receiver: discord-critical
+        repeatInterval: 15m
         continue: false
       - matchers:
           - name: severity
             value: high
             matchType: "="
         receiver: discord-high
+        repeatInterval: 4h
         continue: false
       - matchers:
           - name: severity
             value: medium
             matchType: "="
         receiver: discord-medium
+        repeatInterval: 24h
         continue: false
       - matchers:
           - name: severity
             value: low
             matchType: "="
         receiver: discord-low
+        repeatInterval: 168h
         continue: false
       - matchers:
           - name: severity
             value: info
             matchType: "="
         receiver: discord-info
+        repeatInterval: 8760h
         continue: false
+  inhibitRules:
+    - sourceMatch:
+        - name: severity
+          value: critical
+      targetMatch:
+        - name: severity
+          value: high|medium|low|info
+          matchType: "=~"
+      equal: ['alertname', 'namespace']
+    - sourceMatch:
+        - name: severity
+          value: high
+      targetMatch:
+        - name: severity
+          value: medium|low|info
+          matchType: "=~"
+      equal: ['alertname', 'namespace']
+    - sourceMatch:
+        - name: severity
+          value: medium
+      targetMatch:
+        - name: severity
+          value: low|info
+          matchType: "=~"
+      equal: ['alertname', 'namespace']
+    - sourceMatch:
+        - name: alertname
+          value: NodeNotReady
+      targetMatch:
+        - name: alertname
+          value: NodeNotReady
+          matchType: "!="
+      equal: ['node']
   receivers:
     - name: "null"
     - name: discord-critical

@@ -5,6 +5,7 @@ namespace: monitoring
 
 resources:
   - alertmanager/alertmanagerconfig-discord.yaml
+  - alertmanager/alertmanagerconfig-paging.yaml
   - alertmanager/sealed-discord-webhooks.yaml
   - alerts.yaml
   - install.yaml
