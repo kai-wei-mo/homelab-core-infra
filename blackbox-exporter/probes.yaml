@@ -1,0 +1,64 @@
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: endpoints-medium
+  labels:
+    release: prometheus
+spec:
+  jobName: endpoints
+  interval: 60s
+  module: http_up
+  prober:
+    url: blackbox-exporter.monitoring.svc:9115
+  targets:
+    staticConfig:
+      labels:
+        priority: medium
+      static:
+        - https://argocd.home.chaewon.io/
+        - https://audiobookshelf.home.chaewon.io/
+        - https://books.home.chaewon.io/
+        - https://health.home.chaewon.io/
+        - https://health.chaewon.io/
+        - https://harbor.home.chaewon.io/
+        - https://ha.home.chaewon.io/
+        - https://immich.home.chaewon.io/
+        - https://immich.chaewon.io/
+        - https://immich-private.home.chaewon.io/
+        - https://jellyfin.home.chaewon.io/
+        - https://jellyfin.chaewon.io/
+        - https://jenkins.home.chaewon.io/
+        - https://plex.home.chaewon.io/
+        - https://plex.chaewon.io/
+        - https://price-watcher.home.chaewon.io/
+        - https://grafana.home.chaewon.io/
+        - https://alertmanager.home.chaewon.io/
+        - https://prometheus.home.chaewon.io/
+        - https://policy-reporter.home.chaewon.io/
+        - https://qbittorrent.home.chaewon.io/
+        - https://milan.home.chaewon.io/
+        - https://rome.home.chaewon.io/
+---
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: endpoints-low
+  labels:
+    release: prometheus
+spec:
+  jobName: endpoints
+  interval: 60s
+  module: http_up
+  prober:
+    url: blackbox-exporter.monitoring.svc:9115
+  targets:
+    staticConfig:
+      labels:
+        priority: low
+      static:
+        - https://investments-demo.home.chaewon.io/
+        - https://investments-demo.chaewon.io/
+        - https://statements-demo.home.chaewon.io/
+        - https://statements-demo.chaewon.io/
+        - https://phishing.home.chaewon.io/
+        - https://phishing.chaewon.io/

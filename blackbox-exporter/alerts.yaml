@@ -1,0 +1,25 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: endpoints
+  labels:
+    release: prometheus
+spec:
+  groups:
+    - name: endpoints
+      rules:
+        - alert: EndpointDown
+          expr: |
+            label_replace(probe_success{job="endpoints"} == 0, "host", "$1", "instance", "https?://([^/:]+).*")
+            unless on (host) (
+              max by (host, namespace) (kube_ingress_path)
+              * on (namespace) group_left ()
+              (sum by (namespace) ({__name__=~"kube_deployment_spec_replicas|kube_statefulset_replicas"}) == 0)
+            )
+          for: 5m
+          labels:
+            severity: "{{ $labels.priority }}"
+          annotations:
+            summary: "`{{ $labels.instance }}` is down"
+            description: "The HTTPS probe has failed for 5m: bad status, TLS error or timeout. Public `*.chaewon.io` hosts are probed through Cloudflare. Hosts whose namespace is scaled to zero replicas are skipped."
+

@@ -21,6 +21,7 @@ HELM_APPS=(
   agentgateway
   agentgateway-crds
   audiobookshelf
+  blackbox-exporter
   calibre-web
   github-actions-runner-systems
   github-actions-runners
