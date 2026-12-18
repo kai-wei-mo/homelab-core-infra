@@ -1,0 +1,27 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: cert-manager
+  labels:
+    release: prometheus
+spec:
+  groups:
+    - name: cert-manager
+      rules:
+        - alert: CertificateExpiringSoon
+          expr: certmanager_certificate_expiration_timestamp_seconds - time() < 14 * 24 * 3600
+          for: 1h
+          labels:
+            severity: medium
+          annotations:
+            summary: "Certificate `{{ $labels.namespace }}/{{ $labels.name }}` expires in {{ $value | humanizeDuration }}"
+            description: "cert-manager renews 30 days before expiry, so renewal has been failing. Check `kubectl describe certificate` and the cert-manager logs."
+
+        - alert: CertificateExpiringSoon
+          expr: certmanager_certificate_expiration_timestamp_seconds - time() < 3 * 24 * 3600
+          for: 1h
+          labels:
+            severity: high
+          annotations:
+            summary: "Certificate `{{ $labels.namespace }}/{{ $labels.name }}` expires in {{ $value | humanizeDuration }}"
+            description: "Renewal has been failing for weeks. HTTPS for every host on this certificate breaks when it expires."

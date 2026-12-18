@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: minio
+  labels:
+    release: prometheus
+spec:
+  groups:
+    - name: minio
+      rules:
+        - alert: MinioDriveOffline
+          expr: minio_cluster_drive_offline_total > 0 or minio_cluster_health_status == 0
+          for: 5m
+          labels:
+            severity: high
+          annotations:
+            summary: MinIO has an offline drive or is unhealthy
+            description: "Loki chunks and app buckets on MinIO cannot be read or written reliably."

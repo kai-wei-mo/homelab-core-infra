@@ -1,0 +1,21 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: fluent-bit
+  namespace: logging
+  labels:
+    release: prometheus
+spec:
+  groups:
+    - name: fluent-bit
+      rules:
+        - alert: LogShippingFailing
+          expr: |
+            rate(fluentbit_output_retries_failed_total[10m]) > 0
+            or rate(fluentbit_output_dropped_records_total[10m]) > 0
+          for: 15m
+          labels:
+            severity: low
+          annotations:
+            summary: "Fluent Bit `{{ $labels.pod }}` is dropping logs"
+            description: "Output `{{ $labels.name }}` is exhausting retries or dropping records. Logs are missing from Loki."

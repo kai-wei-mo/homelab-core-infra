@@ -50,3 +50,8 @@ webhook:
 # apply/prune loop, and Argo's own health checks cover the same ground.
 startupapicheck:
   enabled: false
+
+prometheus:
+  enabled: true
+  servicemonitor:
+    enabled: true

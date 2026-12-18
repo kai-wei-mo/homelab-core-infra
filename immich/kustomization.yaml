@@ -14,6 +14,7 @@ resources:
   - postgres-cluster.yaml
   - sealed-backup-secret.yaml
   - sealed-db-owner-secret.yaml
+  - postgres-podmonitor.yaml
 
 # Immich chart defaults lag app releases
 # and suggests we upgrade versions ourselves.

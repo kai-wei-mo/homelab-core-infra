@@ -9,3 +9,4 @@ resources:
   - sealed-cloudflare-api-token.yaml
   - cluster-issuer.yaml
   - certificate.yaml
+  - alerts.yaml

@@ -497,3 +497,35 @@ spec:
       volumes:
         - name: empty-dir
           emptyDir: {}
+---
+# Source: minio/templates/servicemonitor.yaml
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: minio
+  namespace: "minio"
+  labels:
+    app.kubernetes.io/instance: minio
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: minio
+    app.kubernetes.io/version: 2025.7.23
+    helm.sh/chart: minio-17.0.21
+    app.kubernetes.io/component: metrics
+    app.kubernetes.io/part-of: minio
+spec:
+  endpoints:
+    - port: tcp-api
+      path: /minio/v2/metrics/cluster
+      interval: 30s
+    - port: tcp-api
+      path: /minio/v2/metrics/node
+      interval: 30s
+  namespaceSelector:
+    matchNames:
+      - "minio"
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: minio
+      app.kubernetes.io/name: minio
+      app.kubernetes.io/component: minio
+      app.kubernetes.io/part-of: minio

@@ -5,3 +5,4 @@ namespace: minio
 
 resources:
   - install.yaml
+  - alerts.yaml

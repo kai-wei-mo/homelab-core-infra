@@ -62,3 +62,15 @@ spec:
           annotations:
             summary: "`immich-private` `restic` integrity check has not succeeded recently"
             description: "No successful `{{ $labels.cronjob }}` job in over `8 days` (namespace `{{ $labels.namespace }}`). Or cronjob is missing, stuck, suspended."
+
+#        - alert: ImmichPrivateDatabaseBackupStale
+#          expr: |
+#            absent(barman_cloud_cloudnative_pg_io_last_available_backup_timestamp{namespace="immich-private"})
+#            or
+#            (time() - max by (namespace) (barman_cloud_cloudnative_pg_io_last_available_backup_timestamp{namespace="immich-private"})) > 36 * 3600
+#          for: 30m
+#          labels:
+#            severity: high
+#          annotations:
+#            summary: "`immich-private` CloudNativePG cluster `immich-private-database` has no recent backup"
+#            description: "No CloudNativePG base backup in over `36h`, or the cluster has no backup configured. Immich's own nightly dump in the library is still covered by restic."

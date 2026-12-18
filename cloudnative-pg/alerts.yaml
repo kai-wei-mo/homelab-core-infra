@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: cloudnative-pg
+  labels:
+    release: prometheus
+spec:
+  groups:
+    - name: cloudnative-pg
+      rules:
+        - alert: CnpgWalArchivingFailing
+          expr: cnpg_pg_stat_archiver_last_failed_time > cnpg_pg_stat_archiver_last_archived_time
+          for: 15m
+          labels:
+            severity: high
+          annotations:
+            summary: "WAL archiving is failing for `{{ $labels.namespace }}/{{ $labels.pod }}`"
+            description: "The last WAL archive attempt failed after the last success. Point-in-time recovery has a growing gap and WAL is piling up on disk."

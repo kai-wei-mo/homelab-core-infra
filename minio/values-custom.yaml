@@ -52,3 +52,9 @@ service:
   type: ClusterIP
   ports:
     api: 9000
+
+metrics:
+  enabled: true
+  prometheusAuthType: public
+  serviceMonitor:
+    enabled: true
