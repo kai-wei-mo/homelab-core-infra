@@ -1,0 +1,179 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: platform-meta-node
+  namespace: monitoring
+  labels:
+    release: prometheus
+spec:
+  groups:
+    - name: meta
+      rules:
+        - alert: Watchdog
+          expr: vector(1)
+          labels:
+            severity: none
+          annotations:
+            summary: Alerting pipeline heartbeat
+            description: Always firing. Alertmanager forwards it to healthchecks.io every minute; when the pings stop, healthchecks.io pages.
+
+        - alert: TargetDown
+          expr: |
+            up == 0
+            unless on (node) (kube_node_status_condition{condition="Ready", status="true"} == 0)
+            unless on (namespace, pod) (
+              max by (namespace, pod, node) (kube_pod_info)
+              * on (node) group_left ()
+              (kube_node_status_condition{condition="Ready", status="true"} == 0)
+            )
+          for: 10m
+          labels:
+            severity: medium
+          annotations:
+            summary: "Prometheus cannot scrape `{{ $labels.job }}`"
+            description: "Target `{{ $labels.instance }}` of job `{{ $labels.job }}` (namespace `{{ $labels.namespace }}`) has been down for 10m. Targets on NotReady nodes are ignored."
+
+        - alert: PrometheusRuleEvaluationFailures
+          expr: increase(prometheus_rule_evaluation_failures_total[10m]) > 0
+          for: 15m
+          labels:
+            severity: high
+          annotations:
+            summary: Prometheus is failing to evaluate rules
+            description: "Rule group `{{ $labels.rule_group }}` failed to evaluate. Alerts in it are blind until fixed."
+
+        - alert: PrometheusConfigReloadFailed
+          expr: max_over_time(prometheus_config_last_reload_successful[5m]) == 0
+          for: 10m
+          labels:
+            severity: medium
+          annotations:
+            summary: Prometheus config reload failed
+            description: "`{{ $labels.pod }}` is running a stale config because the last reload failed."
+
+        - alert: AlertmanagerConfigReloadFailed
+          expr: max_over_time(alertmanager_config_last_reload_successful[5m]) == 0
+          for: 10m
+          labels:
+            severity: high
+          annotations:
+            summary: Alertmanager config reload failed
+            description: "`{{ $labels.pod }}` is routing with a stale config because the last reload failed."
+
+        - alert: AlertmanagerConfigRejected
+          expr: prometheus_operator_managed_resources{state="rejected"} > 0
+          for: 10m
+          labels:
+            severity: high
+          annotations:
+            summary: "prometheus-operator rejected {{ $value }} `{{ $labels.resource }}`"
+            description: "A rejected `{{ $labels.resource }}` is silently ignored. Check the operator logs for the reason, often a missing Secret."
+
+        - alert: AlertmanagerNotificationsFailing
+          expr: rate(alertmanager_notifications_failed_total[10m]) > 0
+          for: 15m
+          labels:
+            severity: high
+          annotations:
+            summary: "Alertmanager cannot deliver to `{{ $labels.integration }}`"
+            description: "Notifications through `{{ $labels.integration }}` have failed for 15m. Alerts routed there are not reaching you."
+
+    - name: node
+      rules:
+        - alert: NodeNotReady
+          expr: kube_node_status_condition{condition="Ready", status="true", node=~"kwm-xps-13-9310|mac-mini-i5"} == 0
+          for: 5m
+          labels:
+            severity: high
+          annotations:
+            summary: "Node `{{ $labels.node }}` is NotReady"
+            description: "`{{ $labels.node }}` is expected to be always on and has been NotReady for 5m. Alerts for workloads on it are inhibited."
+
+        - alert: DiskWillFillIn24h
+          expr: |
+            max by (namespace, pod, instance, device, fstype) (
+              (
+                node_filesystem_avail_bytes{job="node-exporter", fstype!~"tmpfs|overlay|squashfs|nsfs|ramfs|fuse.*", mountpoint!~"/var/lib/kubelet/.+|/run(/.*)?"}
+                / node_filesystem_size_bytes{job="node-exporter", fstype!~"tmpfs|overlay|squashfs|nsfs|ramfs|fuse.*", mountpoint!~"/var/lib/kubelet/.+|/run(/.*)?"}
+                < 0.25
+              )
+              and predict_linear(node_filesystem_avail_bytes{job="node-exporter", fstype!~"tmpfs|overlay|squashfs|nsfs|ramfs|fuse.*", mountpoint!~"/var/lib/kubelet/.+|/run(/.*)?"}[6h], 24 * 3600) < 0
+              and node_filesystem_readonly{job="node-exporter"} == 0
+            )
+            * on (namespace, pod) group_left (node) max by (namespace, pod, node) (kube_pod_info)
+          for: 1h
+          labels:
+            severity: high
+          annotations:
+            summary: "`{{ $labels.device }}` on `{{ $labels.node }}` will fill within 24h"
+            description: "{{ $value | humanizePercentage }} free on `{{ $labels.device }}` ({{ $labels.fstype }}) and the 6h trend reaches zero within 24h."
+
+        - alert: DiskSpaceLow
+          expr: |
+            max by (namespace, pod, instance, device, fstype) (
+              node_filesystem_avail_bytes{job="node-exporter", fstype!~"tmpfs|overlay|squashfs|nsfs|ramfs|fuse.*", mountpoint!~"/var/lib/kubelet/.+|/run(/.*)?"}
+              / node_filesystem_size_bytes{job="node-exporter", fstype!~"tmpfs|overlay|squashfs|nsfs|ramfs|fuse.*", mountpoint!~"/var/lib/kubelet/.+|/run(/.*)?"}
+              < 0.10
+            )
+            * on (namespace, pod) group_left (node) max by (namespace, pod, node) (kube_pod_info)
+          for: 15m
+          labels:
+            severity: medium
+          annotations:
+            summary: "`{{ $labels.device }}` on `{{ $labels.node }}` is below 10% free"
+            description: "{{ $value | humanizePercentage }} free on `{{ $labels.device }}` ({{ $labels.fstype }})."
+
+        - alert: FilesystemReadOnly
+          expr: |
+            max by (namespace, pod, instance, device, mountpoint, fstype) (
+              node_filesystem_readonly{job="node-exporter", fstype!~"tmpfs|overlay|squashfs|nsfs|ramfs|fuse.*", mountpoint!~"/var/lib/kubelet/.+|/run(/.*)?"} == 1
+            )
+            * on (namespace, pod) group_left (node) max by (namespace, pod, node) (kube_pod_info)
+          for: 5m
+          labels:
+            severity: high
+          annotations:
+            summary: "`{{ $labels.mountpoint }}` on `{{ $labels.node }}` is read-only"
+            description: "`{{ $labels.device }}` is mounted read-only, usually after the kernel hit I/O errors. Writes to it are failing."
+
+        - alert: SmartFailing
+          expr: smartctl_device_smart_status == 0
+          for: 5m
+          labels:
+            severity: high
+          annotations:
+            summary: "SMART reports `{{ $labels.device }}` as failing"
+            description: "The drive's own health assessment failed on `{{ $labels.instance }}`. Replace it and make sure backups are fresh."
+
+        - alert: SmartSectorsDegrading
+          expr: |
+            delta(smartctl_device_attribute{attribute_value_type="raw", attribute_name=~"Reallocated_Sector_Ct|Current_Pending_Sector|Offline_Uncorrectable|Reported_Uncorrect"}[24h]) > 0
+          labels:
+            severity: medium
+          annotations:
+            summary: "`{{ $labels.device }}` `{{ $labels.attribute_name }}` is growing"
+            description: "`{{ $labels.attribute_name }}` grew by {{ $value }} in 24h on `{{ $labels.instance }}`. The drive is wearing out."
+
+        - alert: NodeOOMKills
+          expr: |
+            (increase(node_vmstat_oom_kill{job="node-exporter"}[15m]) > 0)
+            * on (namespace, pod) group_left (node) max by (namespace, pod, node) (kube_pod_info)
+          labels:
+            severity: low
+          annotations:
+            summary: "The kernel OOM-killed {{ $value | humanize }} processes on `{{ $labels.node }}`"
+            description: "Check `ContainerOOMKilled` for which pod, or the node's journal for host processes."
+
+        - alert: ClockSkew
+          expr: |
+            (
+              abs(node_timex_offset_seconds{job="node-exporter"}) > 0.05
+              or node_timex_sync_status{job="node-exporter"} == 0
+            )
+            * on (namespace, pod) group_left (node) max by (namespace, pod, node) (kube_pod_info)
+          for: 15m
+          labels:
+            severity: medium
+          annotations:
+            summary: "Clock on `{{ $labels.node }}` is not in sync"
+            description: "NTP is unsynchronised or the offset exceeds 50ms. TLS, tokens and backups can fail on a skewed clock."

@@ -6,5 +6,6 @@ namespace: monitoring
 resources:
   - alertmanager/alertmanagerconfig-discord.yaml
   - alertmanager/sealed-discord-webhooks.yaml
+  - alerts.yaml
   - install.yaml
   - scrapeconfig-smartctl-exporter.yaml
