@@ -8,6 +8,16 @@ image:
 testFramework:
   enabled: false
 
+persistence:
+  enabled: true
+  size: 1Gi
+
+deploymentStrategy:
+  type: Recreate
+
+initChownData:
+  enabled: false
+
 resources:
   requests:
     cpu: 25m
@@ -32,6 +42,23 @@ sidecar:
     label: grafana_dashboard
     labelValue: "1"
     searchNamespace: monitoring
+
+dashboardProviders:
+  dashboardproviders.yaml:
+    apiVersion: 1
+    providers:
+      - name: mcp-writable
+        orgId: 1
+        folder: MCP Writable
+        folderUid: mcp-writable
+        type: file
+        disableDeletion: true
+        options:
+          path: /var/lib/mcp-writable
+
+extraEmptyDirMounts:
+  - name: mcp-writable
+    mountPath: /var/lib/mcp-writable
 
 service:
   type: ClusterIP
