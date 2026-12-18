@@ -8,5 +8,6 @@ resources:
   - alertmanager/alertmanagerconfig-paging.yaml
   - alertmanager/sealed-discord-webhooks.yaml
   - alerts.yaml
+  - alerts-kubernetes.yaml
   - install.yaml
   - scrapeconfig-smartctl-exporter.yaml
