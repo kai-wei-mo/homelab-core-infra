@@ -9,7 +9,7 @@ spec:
     - name: kasa-autoscaler
       rules:
         - alert: KasaNodePoweringOn
-          expr: kasa_power_changing{action="on",node="thinkcentre-m93p"} == 1
+          expr: kasa_power_changing{action="on"} == 1
           labels:
             severity: info
             node: thinkcentre-m93p
@@ -17,7 +17,7 @@ spec:
             summary: ThinkCentre is powering on
             description: kasa-autoscaler is powering on thinkcentre-m93p.
         - alert: KasaNodePoweringOff
-          expr: kasa_power_changing{action="off",node="thinkcentre-m93p"} == 1
+          expr: kasa_power_changing{action="off"} == 1
           labels:
             severity: info
             node: thinkcentre-m93p
@@ -25,17 +25,17 @@ spec:
             summary: ThinkCentre is powering off
             description: kasa-autoscaler is powering off thinkcentre-m93p.
         - alert: KasaNodePowerOnFailed
-          expr: kasa_power_failed{action="on",node="thinkcentre-m93p"} == 1
+          expr: kasa_power_failed{action="on"} == 1
           labels:
-            severity: low
+            severity: medium
             node: thinkcentre-m93p
           annotations:
             summary: ThinkCentre power on failed
             description: The plug did not turn on, or thinkcentre-m93p was not Ready 10 minutes after the plug was powered on.
         - alert: KasaNodePowerOffFailed
-          expr: kasa_power_failed{action="off",node="thinkcentre-m93p"} == 1
+          expr: kasa_power_failed{action="off"} == 1
           labels:
-            severity: low
+            severity: medium
             node: thinkcentre-m93p
           annotations:
             summary: ThinkCentre power off failed

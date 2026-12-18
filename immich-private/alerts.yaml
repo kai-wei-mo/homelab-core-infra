@@ -32,7 +32,7 @@ spec:
             )
           for: 30m
           labels:
-            severity: critical
+            severity: high
           annotations:
             summary: "`immich-private` backup has not succeeded recently"
             description: "No successful `{{ $labels.cronjob }}` job in over `36h` (namespace `{{ $labels.namespace }}`). Or cronjob is missing, stuck, suspended."
@@ -58,7 +58,7 @@ spec:
             )
           for: 1h
           labels:
-            severity: high
+            severity: medium
           annotations:
             summary: "`immich-private` `restic` integrity check has not succeeded recently"
             description: "No successful `{{ $labels.cronjob }}` job in over `8 days` (namespace `{{ $labels.namespace }}`). Or cronjob is missing, stuck, suspended."

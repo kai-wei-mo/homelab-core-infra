@@ -13,7 +13,7 @@ spec:
           expr: absent(up{namespace="github-actions-runner-systems",pod=~"controller-gha-rs-controller-.*"}) or max(up{namespace="github-actions-runner-systems",pod=~"controller-gha-rs-controller-.*"}) == 0
           for: 5m
           labels:
-            severity: warning
+            severity: low
           annotations:
             summary: ARC controller is not being scraped
             description: Prometheus has not scraped a healthy controller pod in github-actions-runner-systems for 5 minutes.
@@ -21,7 +21,7 @@ spec:
           expr: absent(up{namespace="github-actions-runners",pod=~".*-listener"}) or max(up{namespace="github-actions-runners",pod=~".*-listener"}) == 0
           for: 5m
           labels:
-            severity: warning
+            severity: low
           annotations:
             summary: ARC scale-set listener is not being scraped
             description: Prometheus has not scraped a healthy listener pod in github-actions-runners for 5 minutes.
@@ -29,7 +29,7 @@ spec:
           expr: gha_controller_failed_ephemeral_runners > 0
           for: 10m
           labels:
-            severity: warning
+            severity: low
           annotations:
             summary: Ephemeral runners are failing
             description: "{{ $value }} ephemeral runners are in a failed state for scale set {{ $labels.name }}."
@@ -37,7 +37,7 @@ spec:
           expr: gha_desired_runners >= gha_max_runners and gha_max_runners > 0
           for: 15m
           labels:
-            severity: warning
+            severity: low
           annotations:
             summary: Runner scale set is at max capacity
             description: Scale set {{ $labels.actions_github_com_scale_set_name }} has desired runners at the configured maximum for 15 minutes.
