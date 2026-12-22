@@ -6,10 +6,10 @@ metadata:
   name: fluent-bit
   namespace: logging
   labels:
-    helm.sh/chart: fluent-bit-0.57.9
+    helm.sh/chart: fluent-bit-0.59.1
     app.kubernetes.io/name: fluent-bit
     app.kubernetes.io/instance: fluent-bit
-    app.kubernetes.io/version: "5.0.9"
+    app.kubernetes.io/version: "5.2.2"
     app.kubernetes.io/managed-by: Helm
 ---
 # Source: fluent-bit/templates/configmap-dashboards.yaml
@@ -19,10 +19,10 @@ metadata:
   name: fluent-bit-dashboard-fluent-bit
   namespace: monitoring
   labels:
-    helm.sh/chart: fluent-bit-0.57.9
+    helm.sh/chart: fluent-bit-0.59.1
     app.kubernetes.io/name: fluent-bit
     app.kubernetes.io/instance: fluent-bit
-    app.kubernetes.io/version: "5.0.9"
+    app.kubernetes.io/version: "5.2.2"
     app.kubernetes.io/managed-by: Helm
     grafana_dashboard: "1"
 data:
@@ -1600,10 +1600,10 @@ metadata:
   name: fluent-bit
   namespace: logging
   labels:
-    helm.sh/chart: fluent-bit-0.57.9
+    helm.sh/chart: fluent-bit-0.59.1
     app.kubernetes.io/name: fluent-bit
     app.kubernetes.io/instance: fluent-bit
-    app.kubernetes.io/version: "5.0.9"
+    app.kubernetes.io/version: "5.2.2"
     app.kubernetes.io/managed-by: Helm
 data:
   custom_parsers.conf: |
@@ -1726,10 +1726,10 @@ kind: ClusterRole
 metadata:
   name: fluent-bit
   labels:
-    helm.sh/chart: fluent-bit-0.57.9
+    helm.sh/chart: fluent-bit-0.59.1
     app.kubernetes.io/name: fluent-bit
     app.kubernetes.io/instance: fluent-bit
-    app.kubernetes.io/version: "5.0.9"
+    app.kubernetes.io/version: "5.2.2"
     app.kubernetes.io/managed-by: Helm
 rules:
   - apiGroups:
@@ -1748,10 +1748,10 @@ kind: ClusterRoleBinding
 metadata:
   name: fluent-bit
   labels:
-    helm.sh/chart: fluent-bit-0.57.9
+    helm.sh/chart: fluent-bit-0.59.1
     app.kubernetes.io/name: fluent-bit
     app.kubernetes.io/instance: fluent-bit
-    app.kubernetes.io/version: "5.0.9"
+    app.kubernetes.io/version: "5.2.2"
     app.kubernetes.io/managed-by: Helm
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -1769,10 +1769,10 @@ metadata:
   name: fluent-bit
   namespace: logging
   labels:
-    helm.sh/chart: fluent-bit-0.57.9
+    helm.sh/chart: fluent-bit-0.59.1
     app.kubernetes.io/name: fluent-bit
     app.kubernetes.io/instance: fluent-bit
-    app.kubernetes.io/version: "5.0.9"
+    app.kubernetes.io/version: "5.2.2"
     app.kubernetes.io/managed-by: Helm
 spec:
   type: ClusterIP
@@ -1792,10 +1792,10 @@ metadata:
   name: fluent-bit
   namespace: logging
   labels:
-    helm.sh/chart: fluent-bit-0.57.9
+    helm.sh/chart: fluent-bit-0.59.1
     app.kubernetes.io/name: fluent-bit
     app.kubernetes.io/instance: fluent-bit
-    app.kubernetes.io/version: "5.0.9"
+    app.kubernetes.io/version: "5.2.2"
     app.kubernetes.io/managed-by: Helm
 spec:
   selector:
@@ -1808,7 +1808,7 @@ spec:
         app.kubernetes.io/name: fluent-bit
         app.kubernetes.io/instance: fluent-bit
       annotations:
-        checksum/config: 261b286b00b0b82fbd5e5c7f0ab8bc8cd7326acad7ecb1c1ff8c9e3c0e2cb2e4
+        checksum/config: 2af02c14ef15189dbc55d65dfe761e44c6c474b08cb0e37edc5d57d88645ba1e
     spec:
       
       serviceAccountName: fluent-bit
@@ -1935,10 +1935,10 @@ metadata:
   name: fluent-bit
   namespace: logging
   labels:
-    helm.sh/chart: fluent-bit-0.57.9
+    helm.sh/chart: fluent-bit-0.59.1
     app.kubernetes.io/name: fluent-bit
     app.kubernetes.io/instance: fluent-bit
-    app.kubernetes.io/version: "5.0.9"
+    app.kubernetes.io/version: "5.2.2"
     app.kubernetes.io/managed-by: Helm
 spec:
   jobLabel: app.kubernetes.io/instance
