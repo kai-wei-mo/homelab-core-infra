@@ -8,8 +8,8 @@ metadata:
     app.kubernetes.io/instance: immich-private
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: machine-learning
-    app.kubernetes.io/version: v3.2.0
-    helm.sh/chart: immich-0.13.4
+    app.kubernetes.io/version: v4.0.0
+    helm.sh/chart: immich-0.14.0
   namespace: immich-private
 ---
 # Source: immich/templates/server.yaml
@@ -21,8 +21,8 @@ metadata:
     app.kubernetes.io/instance: immich-private
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: server
-    app.kubernetes.io/version: v3.2.0
-    helm.sh/chart: immich-0.13.4
+    app.kubernetes.io/version: v4.0.0
+    helm.sh/chart: immich-0.14.0
   namespace: immich-private
 ---
 # Source: immich/templates/valkey.yaml
@@ -34,8 +34,8 @@ metadata:
     app.kubernetes.io/instance: immich-private
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: valkey
-    app.kubernetes.io/version: v3.2.0
-    helm.sh/chart: immich-0.13.4
+    app.kubernetes.io/version: v4.0.0
+    helm.sh/chart: immich-0.14.0
   namespace: immich-private
 ---
 # Source: immich/templates/valkey.yaml
@@ -47,8 +47,8 @@ metadata:
     app.kubernetes.io/instance: immich-private
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: valkey
-    app.kubernetes.io/version: v3.2.0
-    helm.sh/chart: immich-0.13.4
+    app.kubernetes.io/version: v4.0.0
+    helm.sh/chart: immich-0.14.0
   namespace: immich-private
 spec:
   accessModes:
@@ -67,8 +67,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: machine-learning
     app.kubernetes.io/service: immich-private-machine-learning
-    app.kubernetes.io/version: v3.2.0
-    helm.sh/chart: immich-0.13.4
+    app.kubernetes.io/version: v4.0.0
+    helm.sh/chart: immich-0.14.0
   namespace: immich-private
 spec:
   type: ClusterIP
@@ -92,8 +92,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: server
     app.kubernetes.io/service: immich-private-server
-    app.kubernetes.io/version: v3.2.0
-    helm.sh/chart: immich-0.13.4
+    app.kubernetes.io/version: v4.0.0
+    helm.sh/chart: immich-0.14.0
   namespace: immich-private
 spec:
   type: ClusterIP
@@ -119,8 +119,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: valkey
     app.kubernetes.io/service: immich-private-valkey
-    app.kubernetes.io/version: v3.2.0
-    helm.sh/chart: immich-0.13.4
+    app.kubernetes.io/version: v4.0.0
+    helm.sh/chart: immich-0.14.0
   namespace: immich-private
 spec:
   type: ClusterIP
@@ -144,8 +144,8 @@ metadata:
     app.kubernetes.io/instance: immich-private
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: machine-learning
-    app.kubernetes.io/version: v3.2.0
-    helm.sh/chart: immich-0.13.4
+    app.kubernetes.io/version: v4.0.0
+    helm.sh/chart: immich-0.14.0
   namespace: immich-private
 spec:
   revisionHistoryLimit: 3
@@ -155,8 +155,8 @@ spec:
   selector:
     matchLabels:
       app.kubernetes.io/controller: main
-      app.kubernetes.io/name: machine-learning
       app.kubernetes.io/instance: immich-private
+      app.kubernetes.io/name: machine-learning
   template:
     metadata:
       labels: 
@@ -203,7 +203,7 @@ spec:
             value: /cache/huggingface-xet
           - name: HOME
             value: /tmp
-          - name: IMMICH_MACHINE_LEARNING_URL
+          - name: IMMICH_CONFIG_MACHINE_LEARNING_URLS
             value: http://immich-private-machine-learning:3003
           - name: MPLCONFIGDIR
             value: /cache/matplotlib-config
@@ -211,7 +211,7 @@ spec:
             value: immich-private-valkey
           - name: TRANSFORMERS_CACHE
             value: /cache
-          image: ghcr.io/immich-app/immich-machine-learning:v3.2.0
+          image: ghcr.io/immich-app/immich-machine-learning:v4.0.0
           imagePullPolicy: IfNotPresent
           livenessProbe:
             failureThreshold: 3
@@ -281,8 +281,8 @@ metadata:
     app.kubernetes.io/instance: immich-private
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: server
-    app.kubernetes.io/version: v3.2.0
-    helm.sh/chart: immich-0.13.4
+    app.kubernetes.io/version: v4.0.0
+    helm.sh/chart: immich-0.14.0
   namespace: immich-private
 spec:
   revisionHistoryLimit: 3
@@ -292,8 +292,8 @@ spec:
   selector:
     matchLabels:
       app.kubernetes.io/controller: main
-      app.kubernetes.io/name: server
       app.kubernetes.io/instance: immich-private
+      app.kubernetes.io/name: server
   template:
     metadata:
       labels: 
@@ -338,11 +338,11 @@ spec:
                 name: immich-private-database-owner-secret
           - name: HOME
             value: /tmp
-          - name: IMMICH_MACHINE_LEARNING_URL
+          - name: IMMICH_CONFIG_MACHINE_LEARNING_URLS
             value: http://immich-private-machine-learning:3003
           - name: REDIS_HOSTNAME
             value: immich-private-valkey
-          image: ghcr.io/immich-app/immich-server:v3.2.0
+          image: ghcr.io/immich-app/immich-server:v4.0.0
           imagePullPolicy: IfNotPresent
           livenessProbe:
             failureThreshold: 3
@@ -390,11 +390,15 @@ spec:
             periodSeconds: 10
             timeoutSeconds: 1
           volumeMounts:
+          - mountPath: /cache
+            name: cache
           - mountPath: /data
             name: data
           - mountPath: /tmp
             name: tmp
       volumes: 
+        - emptyDir: {}
+          name: cache
         - name: data
           persistentVolumeClaim:
             claimName: immich-private-library
@@ -413,8 +417,8 @@ metadata:
     app.kubernetes.io/instance: immich-private
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: valkey
-    app.kubernetes.io/version: v3.2.0
-    helm.sh/chart: immich-0.13.4
+    app.kubernetes.io/version: v4.0.0
+    helm.sh/chart: immich-0.14.0
   namespace: immich-private
 spec:
   revisionHistoryLimit: 3
@@ -424,8 +428,8 @@ spec:
   selector:
     matchLabels:
       app.kubernetes.io/controller: main
-      app.kubernetes.io/name: valkey
       app.kubernetes.io/instance: immich-private
+      app.kubernetes.io/name: valkey
   template:
     metadata:
       labels: 
@@ -470,11 +474,11 @@ spec:
                 name: immich-private-database-owner-secret
           - name: HOME
             value: /tmp
-          - name: IMMICH_MACHINE_LEARNING_URL
+          - name: IMMICH_CONFIG_MACHINE_LEARNING_URLS
             value: http://immich-private-machine-learning:3003
           - name: REDIS_HOSTNAME
             value: immich-private-valkey
-          image: docker.io/valkey/valkey:9.1.2-alpine@sha256:48332870af354a799964c0012ae1194a0bf2bf894eb508f945810596dc2d8d11
+          image: docker.io/valkey/valkey:9.2.2-alpine@sha256:ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a
           imagePullPolicy: IfNotPresent
           livenessProbe:
             exec:
@@ -550,8 +554,8 @@ metadata:
     app.kubernetes.io/instance: immich-private
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: server
-    app.kubernetes.io/version: v3.2.0
-    helm.sh/chart: immich-0.13.4
+    app.kubernetes.io/version: v4.0.0
+    helm.sh/chart: immich-0.14.0
   annotations:
     nginx.ingress.kubernetes.io/proxy-body-size: "0"
     traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
