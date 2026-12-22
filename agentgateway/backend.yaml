@@ -6,6 +6,8 @@ metadata:
 spec:
   mcp:
     sessionRouting: Stateless
+    # The aws target is on the internet; an outage there must not take down the in-cluster targets.
+    failureMode: FailOpen
     targets:
       - name: grafana
         static:
@@ -59,3 +61,17 @@ spec:
           port: 8086
           path: /mcp
           protocol: StreamableHTTP
+      - name: aws
+        static:
+          host: aws-mcp.us-east-1.api.aws
+          port: 443
+          path: /mcp
+          protocol: StreamableHTTP
+          policies:
+            tls: {}
+            auth:
+              aws:
+                region: us-east-1
+                serviceName: aws-mcp
+                secretRef:
+                  name: aws-mcp-caller

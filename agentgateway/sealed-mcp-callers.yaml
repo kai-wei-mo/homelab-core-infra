@@ -42,3 +42,18 @@ spec:
       name: plane-mcp-caller
       namespace: agentgateway-system
     type: Opaque
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: aws-mcp-caller
+  namespace: agentgateway-system
+spec:
+  encryptedData:
+    accessKey: AgAuzfWzgTk/XQKQ4xFxSjP769QKA87OohRzxLO+ohXOVpbzBSjjR1812sy+n64UUkQnfVx8mA17B+uxcXn5vXdhE9AwCg8nSgIk+lx1hVMG/do+mcLDDbKb8kR7QHIfb7d0OPfVRKSUhV1YHO/rTHpWq3tEvGYVBCUmdaxq4uC+CgqqlGIiknCbLZakcUk4Gscy0yTkmGTLcTO+je2K8exGNfFhvSfgfXdRQEjmT1RLD8koP8IuOphIwPLgta7fTTjg0QYwyJ3oOwgRkMpAivwLoXbOp7Zg1wuh2+Xj1rtGcifJ+Z0ecG2n+5hueGyXLF7fjANEuu0ITEPVkqXtarSeW8OCYOq6dSZtxDT13jTS8g4V+aIRn/IIYp0bO18+CAx+48k/wjWSsKsSi2spcTD3Ur+EjBficQU1LRkETtHrW9U7mvc+mLB/ouwYwd+53kXC3KdUfts53HR6ScykyGTpoigTrZWkgffpDitT5KcqZJqHJP+7RGfWknYS7939qKqqQB2ep5NcctGKdHIPVW/6DzkbW2FTBzaDvo89b7vEamKzQ2bLOKF5QpzjEFrP+qvl12ZHGeTVOejZGdPBGdmpEpd5AxV35oIhCG7XNy8jhPgJU89sq1fCgwT8ie8DbHhTv3O18b7469h95sdipZsTU/dESCwWIPpHfK0BcIfoRmgfv49UnGJuo8wVngyRZk07bzO+/NWewVT75+m2KF8rrb1q+A==
+    secretKey: AgBrBpgqYPmmsld/ll6k+cor6U43gIHIrV907SG1c9mLWyP9p1lprz0tI5U0TpdZegLzs+md10Td8hK56NTgyYaMvNna2/eVBE/RmsPqtElt1GDxecxx0AkhsvNXSBCD09ToGEEdseDGSgTgMrfeJy07NsKbY8lkxZr11tvw7KT/e/2EPZjQ9svQbEwKhvoHPCBcZ8lSOOH6M9pSZAduB9Awy6n9yVurWRQdNaOzJHuiEgm2LLAx4v12bNx1/JTmFPsQ9D3fzt884jcs3wYz6wHR4Vs9qjaO8BcOG+fIwYlPGUSINCTC/B3Ffw6zeMZBFvJa48zcoMoYm5eoZVx/C482z+x0DohFAsIV/iA0aLrgh5r5t4tWTZlnZlXCIJ830I8cGBpExtZUhTT6CM4oTA/XDdMIp446fCvM6+iMmHOHeItZ/W9j7fLouAoM8Ep6zDqjTtDQ567qpimf58JoRsndhNc3UoHYYqXgJMiohp6Ux3AGH+G+OQEaK/Q+R63Tq8RP/4Q4NaWGxgA6RgQ+1rCoYOEUYJ2vIIxgZ5ErTGFeSp9K7YTuCV7J5eTF9o5SQWocW1JtzSQ20+mb4f66EmceP3GU1xDbGezgW8QmxItT9WuPqwoVqbeBwqRg4cq9ziQ9UdbR9idHRIQUkGnR69nPkv2jfMKW9vyWeJbf9CGOQ1NcmfP1hC9Idp3LdzD4IeQnY5ibfmHRCQ9d5TeY0rcqau0nM7QsTyHRV5mgk6nW6Pw+I97MDzDr
+  template:
+    metadata:
+      name: aws-mcp-caller
+      namespace: agentgateway-system
+    type: Opaque

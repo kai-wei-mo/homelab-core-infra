@@ -37,3 +37,4 @@ spec:
               "get_resource_events"]
             - 'mcp.tool.target == "plane"'
             - 'mcp.tool.target == "homeassistant"'
+            - 'mcp.tool.target == "aws"'
