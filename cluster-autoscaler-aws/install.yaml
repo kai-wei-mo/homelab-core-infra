@@ -358,3 +358,24 @@ spec:
         runAsUser: 65534
         seccompProfile:
           type: RuntimeDefault
+---
+# Source: cluster-autoscaler/templates/servicemonitor.yaml
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: cluster-autoscaler-aws
+  namespace: cluster-autoscaler-aws
+  labels:
+    release: "prometheus"
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: "cluster-autoscaler-aws"
+      app.kubernetes.io/name: "aws-cluster-autoscaler"
+  endpoints:
+  - port: http
+    interval: 30s
+    path: /metrics
+  namespaceSelector:
+    matchNames:
+      - cluster-autoscaler-aws

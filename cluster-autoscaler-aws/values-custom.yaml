@@ -28,6 +28,13 @@ extraEnvSecrets:
     name: cluster-autoscaler-aws
     key: secret-access-key
 
+serviceMonitor:
+  enabled: true
+  interval: 30s
+  namespace: cluster-autoscaler-aws
+  selector:
+    release: prometheus
+
 priorityClassName: homelab-high
 
 nodeSelector:
