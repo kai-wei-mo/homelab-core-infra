@@ -19,6 +19,14 @@ patches:
           secretKeyRef:
             name: cloudflare-tunnel-remote-chaewon-io
             key: token
+      # QUIC starts with 1232-byte packets (1260 with headers)
+      # This exceed my 1230 pod MTU (flannel over tailscale0)
+      # Might be able to revert back after HL-92?
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value:
+          name: TUNNEL_TRANSPORT_PROTOCOL
+          value: http2
       # chart declares Values.resources / securityContext but never templates them (lol?)
       - op: add
         path: /spec/template/spec/containers/0/resources
