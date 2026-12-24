@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: roblox-build-a-bakery-minmax
+  labels:
+    app: roblox-build-a-bakery-minmax
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: roblox-build-a-bakery-minmax
+  template:
+    metadata:
+      labels:
+        app: roblox-build-a-bakery-minmax
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector:
+        chaewon.io/machine: thinkcentre-m93p
+      tolerations:
+        - key: chaewon.io/capacity-type
+          operator: Equal
+          value: spot
+          effect: NoSchedule
+      containers:
+        - name: roblox-build-a-bakery-minmax
+          image: harbor.home.chaewon.io/kaiweimo/roblox-build-a-bakery-minmax:0.2.2@sha256:69a35b79e7de2a389f868846e5fa0d1786fee9a64c831b4ab7980cdeff3b65a5
+          ports:
+            - name: http
+              containerPort: 8080
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 10m
+              memory: 8Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 101
+            runAsGroup: 101
+            capabilities:
+              drop:
+                - ALL
+      volumes:
+        - name: tmp
+          emptyDir: {}
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault

@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: roblox-build-a-bakery-minmax
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: bakery.chaewon.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: roblox-build-a-bakery-minmax
+                port:
+                  number: 80
+    - host: bakery.home.chaewon.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: roblox-build-a-bakery-minmax
+                port:
+                  number: 80
+  tls:
+    - secretName: home-chaewon-io-wildcard
+      hosts:
+        - bakery.home.chaewon.io
