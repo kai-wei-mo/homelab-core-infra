@@ -3,6 +3,6 @@ kind: Kustomization
 
 namespace: plex
 
-resources:
-  - install.yaml
-  - sealed-plex-claim.yaml
+resources: []
+  # - install.yaml
+  # - sealed-plex-claim.yaml
