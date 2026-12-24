@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cluster-autoscaler-aws
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/kai-wei-mo/homelab-core-infra.git
+    targetRevision: main
+    path: cluster-autoscaler-aws
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cluster-autoscaler-aws
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

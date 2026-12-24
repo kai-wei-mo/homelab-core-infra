@@ -1,0 +1,83 @@
+# k3s never deletes the Node object of a terminated EC2 instance. Left behind, dead nodes
+# pile up as NotReady until cluster-autoscaler calls the cluster unhealthy and stops scaling.
+# Not a Kyverno DeletingPolicy: the kyverno resourceFilters skip Nodes, silently.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: node-cleanup
+  namespace: cluster-autoscaler-aws
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cluster-autoscaler-aws-node-cleanup
+rules:
+  - apiGroups: [""]
+    resources: ["nodes"]
+    verbs: ["get", "list", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cluster-autoscaler-aws-node-cleanup
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-autoscaler-aws-node-cleanup
+subjects:
+  - kind: ServiceAccount
+    name: node-cleanup
+    namespace: cluster-autoscaler-aws
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: node-cleanup
+  namespace: cluster-autoscaler-aws
+spec:
+  schedule: "*/15 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 120
+      template:
+        spec:
+          serviceAccountName: node-cleanup
+          restartPolicy: Never
+          nodeSelector:
+            chaewon.io/capacity-type: on-demand
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: node-cleanup
+              image: docker.io/alpine/k8s:1.33.5@sha256:aad13a02739dd0aee5ff376f75ef9bfcc4111ccf9c0f86eef9e096a995262505
+              command:
+                - bash
+                - -euo
+                - pipefail
+                - -c
+                - |
+                  kubectl get nodes -l chaewon.io/capacity-type=ec2 -o json \
+                    | jq -r '.items[] | select(any(.status.conditions[]?;
+                        .type == "Ready" and .status != "True" and
+                        now - (.lastTransitionTime | fromdateiso8601) > 600)) | .metadata.name' \
+                    | xargs -r kubectl delete node --wait=false
+              resources:
+                requests:
+                  cpu: 10m
+                  memory: 64Mi
+                limits:
+                  memory: 128Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop:
+                    - ALL

@@ -1,0 +1,9 @@
+source: repo
+repository: https://kubernetes.github.io/autoscaler
+repoName: autoscaler
+chart: cluster-autoscaler
+version: "9.51.0"
+releaseName: cluster-autoscaler-aws
+namespace: cluster-autoscaler-aws
+valuesFiles:
+  - values-custom.yaml

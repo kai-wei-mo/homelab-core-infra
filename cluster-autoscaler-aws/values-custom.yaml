@@ -1,0 +1,53 @@
+fullnameOverride: cluster-autoscaler-aws
+
+# Keep the minor version equal to the cluster's Kubernetes minor version.
+image:
+  tag: "v1.33.5@sha256:24e9f4c5be7a76b4f1722977aa86450886b2efd0bc9edf42aa371ec7ff0aaa3e"
+
+awsRegion: us-east-1
+
+# maxSize is also capped by max_nodes in terraform/k3s-burst-aws.
+autoscalingGroups:
+  - name: k3s-burst-aws
+    minSize: 0
+    maxSize: 2
+
+extraArgs:
+  # Avoids needing ec2:DescribeInstanceTypes.
+  aws-use-static-instance-list: true
+  # Default true, which would keep a node alive for any pod with an emptyDir.
+  skip-nodes-with-local-storage: false
+  # Default -10, which would never scale up for homelab-low pods.
+  expendable-pods-priority-cutoff: -1000
+
+extraEnvSecrets:
+  AWS_ACCESS_KEY_ID:
+    name: cluster-autoscaler-aws
+    key: access-key-id
+  AWS_SECRET_ACCESS_KEY:
+    name: cluster-autoscaler-aws
+    key: secret-access-key
+
+nodeSelector:
+  chaewon.io/capacity-type: on-demand
+
+resources:
+  requests:
+    cpu: 25m
+    memory: 128Mi
+  limits:
+    memory: 512Mi
+
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 65534
+  runAsGroup: 65534
+  seccompProfile:
+    type: RuntimeDefault
+
+containerSecurityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL

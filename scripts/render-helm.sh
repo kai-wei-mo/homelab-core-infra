@@ -27,6 +27,7 @@ HELM_APPS=(
   github-actions-runners
   cert-manager
   cloudflare-tunnel-remote
+  cluster-autoscaler-aws
   cloudnative-pg
   fluentbit
   fluentbit-eventrouter
