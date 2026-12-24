@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: vault-beijing
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: dd22c54fccb3df7b6b80510253e78852b83da1cc109ec93360f93d519df7166
+    actions.github.com/values-hash: 8d8ca052c21f72fc6822e9609c74dd92d72785e338ac47c8016afcbb3ee5ca4
     actions.github.com/cleanup-manager-role-binding: vault-beijing-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: vault-beijing-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: vault-beijing-gha-rs-no-permission
@@ -190,6 +190,7 @@ spec:
       nodeSelector:
         chaewon.io/capacity-type: spot
         chaewon.io/machine: thinkcentre-m93p
+      priorityClassName: homelab-low
       restartPolicy: Never
       tolerations:
         - effect: NoSchedule

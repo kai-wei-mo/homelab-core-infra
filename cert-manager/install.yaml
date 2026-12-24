@@ -13725,6 +13725,7 @@ spec:
     spec:
       serviceAccountName: cert-manager-cainjector
       enableServiceLinks: false
+      priorityClassName: "homelab-critical"
       securityContext:
         runAsNonRoot: true
         seccompProfile:
@@ -13795,6 +13796,7 @@ spec:
     spec:
       serviceAccountName: cert-manager
       enableServiceLinks: false
+      priorityClassName: "homelab-critical"
       securityContext:
         runAsNonRoot: true
         seccompProfile:
@@ -13884,6 +13886,7 @@ spec:
     spec:
       serviceAccountName: cert-manager-webhook
       enableServiceLinks: false
+      priorityClassName: "homelab-critical"
       securityContext:
         runAsNonRoot: true
         seccompProfile:

@@ -21,6 +21,7 @@ test:
     tag: "v1.20.0@sha256:6079a30d75fe7ba868a5a7e5dfa71ee92a3a8bae97adcea1c8cfb1009280ee6c"
 
 admissionController:
+  priorityClassName: homelab-critical
   replicas: 1
   rbac:
     createViewRoleBinding: false

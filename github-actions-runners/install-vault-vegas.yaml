@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: vault-vegas
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 4871e5f29c6c6d734da216284d63abee83dc9de64b1421bff23693762f7c7c1
+    actions.github.com/values-hash: 75f63045f333137adf8d3bdce4e748dbdad5c019e050bdddd9e3893a910c475
     actions.github.com/cleanup-manager-role-binding: vault-vegas-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: vault-vegas-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: vault-vegas-gha-rs-no-permission
@@ -190,6 +190,7 @@ spec:
       nodeSelector:
         chaewon.io/capacity-type: spot
         chaewon.io/machine: thinkcentre-m93p
+      priorityClassName: homelab-low
       restartPolicy: Never
       tolerations:
         - effect: NoSchedule

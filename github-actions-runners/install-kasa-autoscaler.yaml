@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: kasa-autoscaler
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 15e2af563e712444822838d45fcb2f4bdffeaeb990fd2c29e66f21fb763eb59
+    actions.github.com/values-hash: 42743772fa98603e96d5a29f0e9040b85a4e3a63049c7b5d1db629ad6c5a33f
     actions.github.com/cleanup-manager-role-binding: kasa-autoscaler-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: kasa-autoscaler-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: kasa-autoscaler-gha-rs-no-permission
@@ -190,6 +190,7 @@ spec:
       nodeSelector:
         chaewon.io/capacity-type: spot
         chaewon.io/machine: thinkcentre-m93p
+      priorityClassName: homelab-low
       restartPolicy: Never
       tolerations:
         - effect: NoSchedule

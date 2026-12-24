@@ -121,6 +121,7 @@ spec:
       serviceAccountName: blackbox-exporter
       restartPolicy: Always
       terminationGracePeriodSeconds: 30
+      priorityClassName: "homelab-high"
       securityContext:
         runAsNonRoot: true
         seccompProfile:

@@ -28,6 +28,8 @@ extraEnvSecrets:
     name: cluster-autoscaler-aws
     key: secret-access-key
 
+priorityClassName: homelab-high
+
 nodeSelector:
   chaewon.io/capacity-type: on-demand
 

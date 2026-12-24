@@ -46,6 +46,7 @@ template:
       chaewon.io/capacity-type: spot
   spec:
     restartPolicy: Never
+    priorityClassName: homelab-low
     automountServiceAccountToken: false
     nodeSelector:
       chaewon.io/capacity-type: spot

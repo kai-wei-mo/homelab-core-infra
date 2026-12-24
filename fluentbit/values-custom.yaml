@@ -27,6 +27,8 @@ env:
       fieldRef:
         fieldPath: spec.nodeName
 
+priorityClassName: homelab-high
+
 resources:
   requests:
     cpu: 100m

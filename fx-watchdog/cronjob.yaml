@@ -20,6 +20,7 @@ spec:
             app.kubernetes.io/name: fx-watchdog
             chaewon.io/capacity-type: spot
         spec:
+          priorityClassName: homelab-low
           restartPolicy: Never
           automountServiceAccountToken: false
           enableServiceLinks: false

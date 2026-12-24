@@ -807,6 +807,7 @@ spec:
           secretName: home-chaewon-io-wildcard
       - name: psc
         emptyDir: {}
+      priorityClassName: homelab-high
 ---
 # Source: harbor/templates/jobservice/jobservice-dpl.yaml
 apiVersion: apps/v1
@@ -1240,6 +1241,7 @@ spec:
       - name: registry-data
         persistentVolumeClaim:
           claimName: harbor-registry
+      priorityClassName: homelab-high
 ---
 # Source: harbor/templates/database/database-ss.yaml
 apiVersion: apps/v1
@@ -1376,6 +1378,7 @@ spec:
         emptyDir:
           medium: Memory
           sizeLimit: 512Mi
+      priorityClassName: homelab-high
   volumeClaimTemplates:
   - apiVersion: v1
     kind: PersistentVolumeClaim
@@ -1479,6 +1482,7 @@ spec:
         - name: data
           mountPath: /var/lib/redis
           subPath: 
+      priorityClassName: homelab-high
   volumeClaimTemplates:
   - apiVersion: v1
     kind: PersistentVolumeClaim

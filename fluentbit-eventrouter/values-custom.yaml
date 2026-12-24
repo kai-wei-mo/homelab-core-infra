@@ -45,6 +45,8 @@ config:
   filters: ""
   outputs: ""
 
+priorityClassName: homelab-high
+
 resources:
   requests:
     cpu: 25m

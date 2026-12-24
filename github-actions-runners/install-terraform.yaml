@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: terraform
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: dd63c18807da80f737a37ab8741592f80cf2aa099838dbd11797574e6f918cf
+    actions.github.com/values-hash: 428668880dba15f5b8902b7f5504f494c42d717e19d80d5d5653de45404c76f
     actions.github.com/cleanup-manager-role-binding: terraform-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: terraform-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: terraform-gha-rs-no-permission
@@ -190,6 +190,7 @@ spec:
       nodeSelector:
         chaewon.io/capacity-type: spot
         chaewon.io/machine: thinkcentre-m93p
+      priorityClassName: homelab-low
       restartPolicy: Never
       tolerations:
         - effect: NoSchedule

@@ -1812,6 +1812,7 @@ spec:
     spec:
       
       serviceAccountName: fluent-bit
+      priorityClassName: homelab-high
       hostNetwork: false
       dnsPolicy: ClusterFirst
       initContainers:

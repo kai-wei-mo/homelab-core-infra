@@ -1,5 +1,6 @@
 prometheus:
   prometheusSpec:
+    priorityClassName: homelab-high
     retention: 7d
     serviceMonitorSelectorNilUsesHelmValues: false
     automountServiceAccountToken: true
@@ -45,6 +46,7 @@ alertmanager:
         hosts:
           - alertmanager.home.chaewon.io
   alertmanagerSpec:
+    priorityClassName: homelab-high
     automountServiceAccountToken: false
     image:
       tag: v0.30.0
@@ -78,6 +80,7 @@ kubeProxy:
   enabled: false
 
 prometheusOperator:
+  priorityClassName: homelab-high
   image:
     tag: v0.87.1
     sha: "6dbbbbeca6d7b94aa30723bfaa55262e41b9f8c15304c484611c696503840aac"
@@ -128,6 +131,7 @@ defaultRules:
     windows: false
 
 kube-state-metrics:
+  priorityClassName: homelab-high
   image:
     tag: v2.17.0
     sha: "sha256:2bbc915567334b13632bf62c0a97084aff72a36e13c4dabd5f2f11c898c5bacd"

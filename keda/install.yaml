@@ -12194,6 +12194,7 @@ spec:
         app.kubernetes.io/instance: keda
     spec:
       enableServiceLinks: true
+      priorityClassName: "homelab-high"
       serviceAccountName: keda-operator
       automountServiceAccountToken: true
       securityContext:
@@ -12343,6 +12344,7 @@ spec:
         app.kubernetes.io/instance: keda
     spec:
       enableServiceLinks: true
+      priorityClassName: "homelab-high"
       serviceAccountName: keda-metrics-server
       automountServiceAccountToken: true
       securityContext:
@@ -12477,6 +12479,7 @@ spec:
         app.kubernetes.io/instance: keda
     spec:
       enableServiceLinks: true
+      priorityClassName: "homelab-high"
       serviceAccountName: keda-webhook
       automountServiceAccountToken: true
       securityContext:

@@ -12,6 +12,8 @@ hashiCorpVault:
     audience: ""
     projectedTokenMountPath: ""
 
+priorityClassName: homelab-high
+
 resources:
   operator:
     requests:

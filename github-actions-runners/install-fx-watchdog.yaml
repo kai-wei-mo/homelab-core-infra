@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: fx-watchdog
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: e38c5cf8aa96722b95e3b1557d7208ff12e36e65bee205d3c7d05435d9af106
+    actions.github.com/values-hash: 1c7b7e086086ac64067ba713570c31c4e9cb604fb48eaf950902ce335be473c
     actions.github.com/cleanup-manager-role-binding: fx-watchdog-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: fx-watchdog-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: fx-watchdog-gha-rs-no-permission
@@ -190,6 +190,7 @@ spec:
       nodeSelector:
         chaewon.io/capacity-type: spot
         chaewon.io/machine: thinkcentre-m93p
+      priorityClassName: homelab-low
       restartPolicy: Never
       tolerations:
         - effect: NoSchedule

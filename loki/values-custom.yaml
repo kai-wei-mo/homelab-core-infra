@@ -53,6 +53,7 @@ minio:
   enabled: false
 
 singleBinary:
+  priorityClassName: homelab-high
   replicas: 1
   persistence:
     enabled: true
@@ -66,6 +67,7 @@ singleBinary:
       memory: 800Mi
 
 gateway:
+  priorityClassName: homelab-high
   image:
     tag: 1.31-alpine
     digest: sha256:592b23aa79a6e6c08ba4b20f1fff700e1328895705966722608e115d62e52d39
@@ -89,6 +91,7 @@ gateway:
           memory: 100Mi
 
 lokiCanary:
+  priorityClassName: homelab-low
   image:
     tag: 3.7.3
     digest: sha256:8073c4a5cb70191f4ebf5481704b3a665a92c764de3f03e7f42578aa3b8c2e6a

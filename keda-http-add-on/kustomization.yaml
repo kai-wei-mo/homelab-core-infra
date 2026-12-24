@@ -5,3 +5,11 @@ namespace: keda
 
 resources:
   - install.yaml
+
+patches:
+  - target:
+      kind: Deployment
+    patch: |-
+      - op: add
+        path: /spec/template/spec/priorityClassName
+        value: homelab-high

@@ -17,6 +17,7 @@ spec:
         app.kubernetes.io/name: kasa-autoscaler
         app.kubernetes.io/component: controller
     spec:
+      priorityClassName: homelab-high
       serviceAccountName: kasa-autoscaler
       automountServiceAccountToken: true
       nodeSelector:

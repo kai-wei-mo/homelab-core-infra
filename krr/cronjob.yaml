@@ -21,6 +21,7 @@ spec:
             app.kubernetes.io/name: krr
             chaewon.io/capacity-type: spot
         spec:
+          priorityClassName: homelab-low
           serviceAccountName: krr
           restartPolicy: Never
           enableServiceLinks: false

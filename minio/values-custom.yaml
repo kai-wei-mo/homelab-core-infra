@@ -11,6 +11,8 @@ image:
   tag: 2025.7.23-debian-12-r3
   digest: sha256:953d489a81cc4de7975f90e07202189c4325da39b0b92470b6a13c7ea99e36cd
 
+priorityClassName: homelab-high
+
 resources:
   requests:
     cpu: 25m

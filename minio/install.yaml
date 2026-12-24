@@ -271,6 +271,7 @@ spec:
               weight: 1
         nodeAffinity:
           
+      priorityClassName: "homelab-high"
       automountServiceAccountToken: false
       securityContext:
         fsGroup: 1001

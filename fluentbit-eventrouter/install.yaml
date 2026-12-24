@@ -182,6 +182,7 @@ spec:
     spec:
       
       serviceAccountName: fluent-bit-eventrouter
+      priorityClassName: homelab-high
       hostNetwork: false
       dnsPolicy: ClusterFirst
       containers:

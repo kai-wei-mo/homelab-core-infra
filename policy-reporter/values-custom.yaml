@@ -6,6 +6,8 @@ image:
 metrics:
   enabled: true
 
+priorityClassName: homelab-low
+
 resources:
   requests:
     cpu: 50m
@@ -14,6 +16,7 @@ resources:
     memory: 256Mi
 
 ui:
+  priorityClassName: homelab-low
   enabled: true
   serviceAccount:
     automount: false
@@ -42,6 +45,7 @@ ui:
 
 plugin:
   kyverno:
+    priorityClassName: homelab-low
     enabled: true
     image:
       tag: "0.7.3@sha256:777d2318ff194c666ce1cb1f881c0556d6dc2c1cda6b3990d5c1a42bdb64ae2e"

@@ -5,6 +5,7 @@ crds:
 # The default is kube-system, but our kustomize namespace transformer rewrites
 # the chart's kube-system RBAC into cert-manager, which breaks leader election.
 global:
+  priorityClassName: homelab-critical
   leaderElection:
     namespace: cert-manager
 

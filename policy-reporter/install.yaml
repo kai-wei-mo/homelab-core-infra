@@ -2968,6 +2968,7 @@ spec:
       annotations:
         checksum/secret: "0cd919cd0298682c65be8df5fb150d189eadf519a441f606047d644c687a7e9e"
     spec:
+      priorityClassName: homelab-low
       serviceAccountName: policy-reporter
       automountServiceAccountToken: true
       securityContext:
@@ -3068,6 +3069,7 @@ spec:
         app.kubernetes.io/managed-by: Helm
         helm.sh/chart: policy-reporter-3.11.2
     spec:
+      priorityClassName: homelab-low
       serviceAccountName: policy-reporter-kyverno-plugin
       automountServiceAccountToken: true
       securityContext:
@@ -3157,6 +3159,7 @@ spec:
         app.kubernetes.io/managed-by: Helm
         helm.sh/chart: policy-reporter-3.11.2
     spec:
+      priorityClassName: homelab-low
       serviceAccountName: policy-reporter-ui
       automountServiceAccountToken: false
       securityContext:

@@ -14,6 +14,8 @@ service:
   labels:
     jobLabel: node-exporter
 
+priorityClassName: homelab-high
+
 resources:
   requests:
     cpu: 25m

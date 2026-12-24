@@ -13,6 +13,7 @@ spec:
       labels:
         app: youtube-song-detect-worker
     spec:
+      priorityClassName: homelab-low
       automountServiceAccountToken: false
       affinity:
         podAntiAffinity:

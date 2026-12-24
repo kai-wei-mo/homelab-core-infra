@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: finance-statements
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 7d9925903c872215392787ab608a7bb6ac1b122e55f18407f8b10022b89bc8d
+    actions.github.com/values-hash: efae0457557aa9462f745ada05a6c208d46f4d2bb2367e9645f873ce7fc4025
     actions.github.com/cleanup-manager-role-binding: finance-statements-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: finance-statements-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: finance-statements-gha-rs-no-permission
@@ -190,6 +190,7 @@ spec:
       nodeSelector:
         chaewon.io/capacity-type: spot
         chaewon.io/machine: thinkcentre-m93p
+      priorityClassName: homelab-low
       restartPolicy: Never
       tolerations:
         - effect: NoSchedule

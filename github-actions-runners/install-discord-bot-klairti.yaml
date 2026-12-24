@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: discord-bot-klairti
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 6ebcf3a53b0507c23e227b3a2dd7e1b866ff2b9e2334fa2333aad5e06838c02
+    actions.github.com/values-hash: 6329887353a627b6e6d4233d839abbcdee09f9fd2501c44215c3cd721839784
     actions.github.com/cleanup-manager-role-binding: discord-bot-klairti-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: discord-bot-klairti-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: discord-bot-klairti-gha-rs-no-permission
@@ -190,6 +190,7 @@ spec:
       nodeSelector:
         chaewon.io/capacity-type: spot
         chaewon.io/machine: thinkcentre-m93p
+      priorityClassName: homelab-low
       restartPolicy: Never
       tolerations:
         - effect: NoSchedule

@@ -1,35 +1,43 @@
 apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass
 metadata:
+  annotations:
+    argocd.argoproj.io/sync-options: Force=true,Replace=true
   name: homelab-critical
 value: 1000000
 globalDefault: false
-preemptionPolicy: Never
-description: Platform that must stay up (sealed-secrets, cert-manager, CNPG operator, tunnel).
+preemptionPolicy: PreemptLowerPriority
+description: Platform that must stay up (cert-manager, sealed-secrets, cloudflare tunnel).
 ---
 apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass
 metadata:
+  annotations:
+    argocd.argoproj.io/sync-options: Force=true,Replace=true
   name: homelab-high
 value: 100000
 globalDefault: false
-preemptionPolicy: Never
-description: Observability and core data path (prometheus, loki, minio, fluentbit).
+preemptionPolicy: PreemptLowerPriority
+description: Observability, autoscaling and the core data path (prometheus, loki, minio, keda).
 ---
 apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass
 metadata:
+  annotations:
+    argocd.argoproj.io/sync-options: Force=true,Replace=true
   name: homelab-normal
 value: 0
-globalDefault: false
-preemptionPolicy: Never
-description: Default apps (media, home-assistant, plane, etc.). Explicit name for later use; unassigned pods still get priority 0.
+globalDefault: true
+preemptionPolicy: PreemptLowerPriority
+description: Default for every pod that does not name a class.
 ---
 apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass
 metadata:
+  annotations:
+    argocd.argoproj.io/sync-options: Force=true,Replace=true
   name: homelab-low
 value: -1000
 globalDefault: false
-preemptionPolicy: PreemptLowerPriority
-description: Batch and best-effort (CI runners, demos, scrapers, one-off jobs). Preemptible under pressure.
+preemptionPolicy: Never
+description: Best-effort (CI runners, scrapers, one-off jobs). First to be preempted, never preempts others.

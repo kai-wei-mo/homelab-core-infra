@@ -33,7 +33,7 @@ sidecar:
   resources:
     requests:
       cpu: 25m
-      memory: 400Mi
+      memory: 340Mi
     limits:
       cpu: 50m
       memory: 600Mi

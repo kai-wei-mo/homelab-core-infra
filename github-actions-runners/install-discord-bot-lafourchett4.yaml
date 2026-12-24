@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: discord-bot-lafourchett4
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: c3df89cfb1cf562e252f85eac637474184c197338baa1cef6ddcea6642eb7a4
+    actions.github.com/values-hash: d2e4ea83373a992985d5c916c2b7bf224ee77bb722a7e5f02cab6ef6bcdc73e
     actions.github.com/cleanup-manager-role-binding: discord-bot-lafourchett4-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: discord-bot-lafourchett4-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: discord-bot-lafourchett4-gha-rs-no-permission
@@ -190,6 +190,7 @@ spec:
       nodeSelector:
         chaewon.io/capacity-type: spot
         chaewon.io/machine: thinkcentre-m93p
+      priorityClassName: homelab-low
       restartPolicy: Never
       tolerations:
         - effect: NoSchedule

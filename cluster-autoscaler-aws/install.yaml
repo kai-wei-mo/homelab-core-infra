@@ -291,7 +291,7 @@ spec:
         app.kubernetes.io/instance: "cluster-autoscaler-aws"
         app.kubernetes.io/name: "aws-cluster-autoscaler"
     spec:
-      priorityClassName: "system-cluster-critical"
+      priorityClassName: "homelab-high"
       dnsPolicy: "ClusterFirst"
       containers:
         - name: aws-cluster-autoscaler

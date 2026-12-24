@@ -19943,6 +19943,7 @@ spec:
           name: scratch-data
         - mountPath: /run/secrets/cnpg.io/webhook
           name: webhook-certificates
+      priorityClassName: homelab-critical
       securityContext:
         runAsNonRoot: true
         seccompProfile:

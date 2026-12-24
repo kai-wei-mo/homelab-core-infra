@@ -140,7 +140,7 @@ metadata:
     actions.github.com/scale-set-name: vault-rome
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: 581c23fe25a9bb9e5d2a9e11b16bd6a455dfb2f075fbbbe01e76fbe41fc66b5
+    actions.github.com/values-hash: 4873f714b118bb8279551d499a31ab11e5246c7f8cbc6b811ef5c42872959dd
     actions.github.com/cleanup-manager-role-binding: vault-rome-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: vault-rome-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: vault-rome-gha-rs-no-permission
@@ -190,6 +190,7 @@ spec:
       nodeSelector:
         chaewon.io/capacity-type: spot
         chaewon.io/machine: thinkcentre-m93p
+      priorityClassName: homelab-low
       restartPolicy: Never
       tolerations:
         - effect: NoSchedule

@@ -20,6 +20,7 @@ spec:
         app.kubernetes.io/name: krr-pushgateway
         app.kubernetes.io/component: pushgateway
     spec:
+      priorityClassName: homelab-low
       automountServiceAccountToken: false
       enableServiceLinks: false
       securityContext:

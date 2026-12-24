@@ -873,6 +873,7 @@ spec:
     spec:
       serviceAccountName: loki-canary
       automountServiceAccountToken: false
+      priorityClassName: homelab-low
       securityContext:
         fsGroup: 10001
         fsGroupChangePolicy: OnRootMismatch
@@ -962,6 +963,7 @@ spec:
       automountServiceAccountToken: false
       enableServiceLinks: true
       
+      priorityClassName: homelab-high
       securityContext:
         fsGroup: 101
         runAsGroup: 101
@@ -1118,6 +1120,7 @@ spec:
       serviceAccountName: loki
       enableServiceLinks: true
       automountServiceAccountToken: false
+      priorityClassName: homelab-high
       securityContext:
         fsGroup: 10001
         fsGroupChangePolicy: OnRootMismatch

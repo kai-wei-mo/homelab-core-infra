@@ -74560,6 +74560,7 @@ spec:
         runAsUser: 65534
         seccompProfile:
           type: RuntimeDefault
+      priorityClassName: homelab-high
       dnsPolicy: ClusterFirst
       containers:
       - name: kube-state-metrics
@@ -74647,6 +74648,7 @@ spec:
         app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
         app.kubernetes.io/component: prometheus-operator
     spec:
+      priorityClassName: homelab-high
       containers:
         - name: kube-prometheus-stack
           image: "quay.io/prometheus-operator/prometheus-operator:v0.87.1@sha256:6dbbbbeca6d7b94aa30723bfaa55262e41b9f8c15304c484611c696503840aac"
@@ -74957,6 +74959,7 @@ spec:
             matchExpressions:
               - {key: app.kubernetes.io/name, operator: In, values: [alertmanager]}
               - {key: alertmanager, operator: In, values: [prometheus-kube-prometheus-alertmanager]}
+  priorityClassName: homelab-high
   portName: http-web
 ---
 # Source: kube-prometheus-stack/templates/prometheus/prometheus.yaml
@@ -75048,6 +75051,7 @@ spec:
             matchExpressions:            
             - {key: app.kubernetes.io/name, operator: In, values: [prometheus]}
             - {key: app.kubernetes.io/instance, operator: In, values: [prometheus-kube-prometheus-prometheus]}
+  priorityClassName: homelab-high
   portName: http-web
   hostNetwork: false
 ---

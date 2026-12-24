@@ -15,6 +15,7 @@ spec:
       labels:
         app: youtube-song-detect
     spec:
+      priorityClassName: homelab-low
       automountServiceAccountToken: false
       nodeSelector:
         chaewon.io/machine: thinkcentre-m93p

@@ -87,6 +87,7 @@ spec:
         runAsGroup: 65534
         runAsNonRoot: true
         runAsUser: 65534
+      priorityClassName: homelab-high
       serviceAccountName: prometheus-node-exporter
       containers:
         - name: node-exporter

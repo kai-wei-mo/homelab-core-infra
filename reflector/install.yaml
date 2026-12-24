@@ -82,6 +82,7 @@ spec:
       serviceAccountName: reflector
       securityContext:
         fsGroup: 2000
+      priorityClassName: homelab-high
       containers:
         - name: reflector
           securityContext:
