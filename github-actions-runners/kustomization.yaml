@@ -13,7 +13,7 @@ resources:
   - install-fx-watchdog.yaml
   - install-kasa-autoscaler.yaml
   - install-phishing.yaml
-  - install-terraform-aws.yaml
+  - install-terraform.yaml
   - install-vault-beijing.yaml
   - install-vault-milan.yaml
   - install-vault-rome.yaml

@@ -23,8 +23,8 @@ additionalReleases:
     githubConfigUrl: https://github.com/kai-wei-mo/kasa-autoscaler
   - releaseName: phishing
     githubConfigUrl: https://github.com/kai-wei-mo/phishing
-  - releaseName: terraform-aws
-    githubConfigUrl: https://github.com/kai-wei-mo/terraform-aws
+  - releaseName: terraform
+    githubConfigUrl: https://github.com/kai-wei-mo/terraform
   - releaseName: vault-beijing
     githubConfigUrl: https://github.com/kai-wei-mo/vault-beijing
   - releaseName: vault-milan

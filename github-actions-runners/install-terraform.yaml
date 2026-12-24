@@ -3,16 +3,16 @@
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  name: terraform-aws-gha-rs-no-permission
+  name: terraform-gha-rs-no-permission
   namespace: github-actions-runners
   labels:
     helm.sh/chart: gha-rs-0.15.1
-    app.kubernetes.io/name: terraform-aws
-    app.kubernetes.io/instance: terraform-aws
+    app.kubernetes.io/name: terraform
+    app.kubernetes.io/instance: terraform
     app.kubernetes.io/version: "0.15.1"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: gha-rs
-    actions.github.com/scale-set-name: terraform-aws
+    actions.github.com/scale-set-name: terraform
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
   finalizers:
@@ -22,16 +22,16 @@ metadata:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
-  name: terraform-aws-gha-rs-manager
+  name: terraform-gha-rs-manager
   namespace: github-actions-runners
   labels:
     helm.sh/chart: gha-rs-0.15.1
-    app.kubernetes.io/name: terraform-aws
-    app.kubernetes.io/instance: terraform-aws
+    app.kubernetes.io/name: terraform
+    app.kubernetes.io/instance: terraform
     app.kubernetes.io/version: "0.15.1"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: gha-rs
-    actions.github.com/scale-set-name: terraform-aws
+    actions.github.com/scale-set-name: terraform
     actions.github.com/scale-set-namespace: github-actions-runners
     app.kubernetes.io/component: manager-role
   annotations:
@@ -99,16 +99,16 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: terraform-aws-gha-rs-manager
+  name: terraform-gha-rs-manager
   namespace: github-actions-runners
   labels:
     helm.sh/chart: gha-rs-0.15.1
-    app.kubernetes.io/name: terraform-aws
-    app.kubernetes.io/instance: terraform-aws
+    app.kubernetes.io/name: terraform
+    app.kubernetes.io/instance: terraform
     app.kubernetes.io/version: "0.15.1"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: gha-rs
-    actions.github.com/scale-set-name: terraform-aws
+    actions.github.com/scale-set-name: terraform
     actions.github.com/scale-set-namespace: github-actions-runners
     app.kubernetes.io/component: manager-role-binding
   annotations:
@@ -117,7 +117,7 @@ metadata:
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
-  name: terraform-aws-gha-rs-manager
+  name: terraform-gha-rs-manager
 subjects:
   - kind: ServiceAccount
     name: controller-gha-rs-controller
@@ -127,25 +127,25 @@ subjects:
 apiVersion: actions.github.com/v1alpha1
 kind: AutoscalingRunnerSet
 metadata:
-  name: terraform-aws
+  name: terraform
   namespace: github-actions-runners
   labels:
     app.kubernetes.io/component: "autoscaling-runner-set"
     helm.sh/chart: gha-rs-0.15.1
-    app.kubernetes.io/name: terraform-aws
-    app.kubernetes.io/instance: terraform-aws
+    app.kubernetes.io/name: terraform
+    app.kubernetes.io/instance: terraform
     app.kubernetes.io/version: "0.15.1"
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: gha-rs
-    actions.github.com/scale-set-name: terraform-aws
+    actions.github.com/scale-set-name: terraform
     actions.github.com/scale-set-namespace: github-actions-runners
   annotations:
-    actions.github.com/values-hash: c0884f523db16c46b90c0ac0da4b0276ae3f81b895cb2ce402506876fd45af6
-    actions.github.com/cleanup-manager-role-binding: terraform-aws-gha-rs-manager
-    actions.github.com/cleanup-manager-role-name: terraform-aws-gha-rs-manager
-    actions.github.com/cleanup-no-permission-service-account-name: terraform-aws-gha-rs-no-permission
+    actions.github.com/values-hash: dd63c18807da80f737a37ab8741592f80cf2aa099838dbd11797574e6f918cf
+    actions.github.com/cleanup-manager-role-binding: terraform-gha-rs-manager
+    actions.github.com/cleanup-manager-role-name: terraform-gha-rs-manager
+    actions.github.com/cleanup-no-permission-service-account-name: terraform-gha-rs-no-permission
 spec:
-  githubConfigUrl: https://github.com/kai-wei-mo/terraform-aws
+  githubConfigUrl: https://github.com/kai-wei-mo/terraform
   githubConfigSecret: github-app
   runnerScaleSetName: homelab
   maxRunners: 3
@@ -196,7 +196,7 @@ spec:
           key: chaewon.io/capacity-type
           operator: Equal
           value: spot
-      serviceAccountName: terraform-aws-gha-rs-no-permission
+      serviceAccountName: terraform-gha-rs-no-permission
       initContainers:
         - args:
             - --addr
