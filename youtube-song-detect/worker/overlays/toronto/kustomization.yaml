@@ -1,0 +1,39 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+nameSuffix: -toronto
+
+labels:
+  - includeSelectors: true
+    pairs:
+      site: toronto
+
+resources:
+  - ../../base
+
+patches:
+  - target:
+      kind: ScaledObject
+    patch: |-
+      - op: replace
+        path: /spec/scaleTargetRef/name
+        value: worker-toronto
+  - target:
+      kind: Deployment
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value:
+          name: SITE
+          value: Toronto
+      - op: add
+        path: /spec/template/spec/nodeSelector
+        value:
+          chaewon.io/machine: thinkcentre-m93p
+      - op: add
+        path: /spec/template/spec/tolerations
+        value:
+          - key: chaewon.io/capacity-type
+            operator: Equal
+            value: spot
+            effect: NoSchedule

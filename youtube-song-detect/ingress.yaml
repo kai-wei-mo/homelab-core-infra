@@ -1,0 +1,29 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: youtube-song-detect
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: songs.home.chaewon.io
+      http: &http
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: keda-http-interceptor
+                port:
+                  number: 8080
+    - host: song-detect.home.chaewon.io
+      http: *http
+    - host: youtube-song-detect.home.chaewon.io
+      http: *http
+  tls:
+    - secretName: home-chaewon-io-wildcard
+      hosts:
+        - songs.home.chaewon.io
+        - song-detect.home.chaewon.io
+        - youtube-song-detect.home.chaewon.io

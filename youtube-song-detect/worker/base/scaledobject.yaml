@@ -1,0 +1,17 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: worker
+spec:
+  scaleTargetRef:
+    name: worker
+  minReplicaCount: 0
+  maxReplicaCount: 1
+  cooldownPeriod: 60
+  pollingInterval: 10
+  triggers:
+    - type: metrics-api
+      metadata:
+        url: http://youtube-song-detect.youtube-song-detect:8000/work/scale
+        valueLocation: home
+        targetValue: "1"

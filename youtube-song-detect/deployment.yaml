@@ -1,0 +1,90 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: youtube-song-detect
+  labels:
+    app: youtube-song-detect
+spec:
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: youtube-song-detect
+  template:
+    metadata:
+      labels:
+        app: youtube-song-detect
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector:
+        chaewon.io/machine: thinkcentre-m93p
+      tolerations:
+        - key: chaewon.io/capacity-type
+          operator: Equal
+          value: spot
+          effect: NoSchedule
+      securityContext:
+        fsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: youtube-song-detect
+          image: harbor.home.chaewon.io/kaiweimo/youtube-song-detect:0.2.0
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: youtube-song-detect
+          env:
+            - name: SPOTIFY_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: youtube-song-detect-spotify
+                  key: client-id
+                  optional: true
+            - name: SPOTIFY_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: youtube-song-detect-spotify
+                  key: client-secret
+                  optional: true
+          ports:
+            - name: http
+              containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: youtube-song-detect
+        - name: tmp
+          emptyDir: {}

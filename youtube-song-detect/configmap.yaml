@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: youtube-song-detect
+data:
+  PUBLIC_BASE_URL: https://song-detect.home.chaewon.io
+  ALIAS_HOSTS: songs.home.chaewon.io youtube-song-detect.home.chaewon.io
+  AWS_MAX_NODES: "2"
