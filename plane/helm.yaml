@@ -2,7 +2,7 @@ source: repo
 repository: https://helm.plane.so/
 repoName: plane
 chart: plane-ce
-version: "1.9.1"
+version: "1.9.4"
 releaseName: plane
 namespace: plane
 valuesFiles:

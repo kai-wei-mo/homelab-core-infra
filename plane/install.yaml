@@ -7,11 +7,11 @@ metadata:
   namespace: plane
   name: plane-srv-account
   labels:
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 ---
 # Source: plane-ce/templates/config-secrets/app-env.yaml
 apiVersion: v1
@@ -20,11 +20,11 @@ metadata:
   namespace: plane
   name: plane-app-vars
   labels:
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 data:
   SENTRY_DSN: ""
   SENTRY_ENVIRONMENT: ""
@@ -44,11 +44,11 @@ metadata:
   namespace: plane
   name: plane-live-vars
   labels:
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 data:
   API_BASE_URL: "http://plane-api.plane.svc.cluster.local:8000/"
   LIVE_BASE_PATH: "/live"
@@ -61,11 +61,11 @@ metadata:
   name: plane-admin
   labels:
     app.name: plane-plane-admin
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   ports:
   - name: admin-3000
@@ -83,11 +83,11 @@ metadata:
   name: plane-api
   labels:
     app.name: plane-plane-api
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   ports:
   - name: api-8000
@@ -105,11 +105,11 @@ metadata:
   name: plane-live
   labels:
     app.name: plane-plane-live
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   ports:
   - name: live-3000
@@ -127,11 +127,11 @@ metadata:
   name: plane-minio
   labels:
     app.name: plane-plane-minio
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   ports:
   - name: minio-api-9000
@@ -153,11 +153,11 @@ metadata:
   name: plane-pgdb
   labels:
     app.name: plane-plane-pgdb
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   clusterIP: None
   ports:
@@ -176,11 +176,11 @@ metadata:
   name: plane-rabbitmq
   labels:
     app.name: plane-plane-rabbitmq
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   clusterIP: None
   ports:
@@ -203,11 +203,11 @@ metadata:
   name: plane-redis
   labels:
     app.name: plane-plane-redis
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   clusterIP: None
   ports:
@@ -226,11 +226,11 @@ metadata:
   name: plane-space
   labels:
     app.name: plane-plane-space
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   ports:
   - name: space-3000
@@ -248,11 +248,11 @@ metadata:
   name: plane-web
   labels:
     app.name: plane-plane-web
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   ports:
   - name: web-3000
@@ -269,11 +269,11 @@ metadata:
   namespace: plane
   name: plane-admin-wl
   labels:
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   replicas: 1
   selector:
@@ -284,11 +284,11 @@ spec:
       namespace: plane
       labels:
         app.name: plane-plane-admin
-        helm.sh/chart: plane-ce-1.9.1
+        helm.sh/chart: plane-ce-1.9.4
         app.kubernetes.io/name: plane-ce
         app.kubernetes.io/instance: plane
         app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/version: "1.5.0"
+        app.kubernetes.io/version: "1.5.1"
     spec:
       containers:
       - name: plane-admin
@@ -313,11 +313,11 @@ metadata:
   namespace: plane
   name: plane-api-wl
   labels:
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   replicas: 1
   selector:
@@ -328,13 +328,13 @@ spec:
       namespace: plane
       labels:
         app.name: plane-plane-api
-        helm.sh/chart: plane-ce-1.9.1
+        helm.sh/chart: plane-ce-1.9.4
         app.kubernetes.io/name: plane-ce
         app.kubernetes.io/instance: plane
         app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/version: "1.5.0"
+        app.kubernetes.io/version: "1.5.1"
       annotations:
-        checksum/config: "d7a59cfc43273c4e94fe9b5dbff692e50821e75feadda2d7c4bb8fadc245d11d"
+        checksum/config: "3ceb8535d7f9da4b3943088c736ce40c1bfc1e0f8b35bbb852e50207d758e99c"
     spec:
       containers:
       - name: plane-api
@@ -380,11 +380,11 @@ metadata:
   namespace: plane
   name: plane-beat-worker-wl
   labels:
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   replicas: 1
   selector:
@@ -395,13 +395,13 @@ spec:
       namespace: plane
       labels:
         app.name: plane-plane-beat-worker
-        helm.sh/chart: plane-ce-1.9.1
+        helm.sh/chart: plane-ce-1.9.4
         app.kubernetes.io/name: plane-ce
         app.kubernetes.io/instance: plane
         app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/version: "1.5.0"
+        app.kubernetes.io/version: "1.5.1"
       annotations:
-        checksum/config: "d7a59cfc43273c4e94fe9b5dbff692e50821e75feadda2d7c4bb8fadc245d11d"
+        checksum/config: "3ceb8535d7f9da4b3943088c736ce40c1bfc1e0f8b35bbb852e50207d758e99c"
     spec:
       containers:
       - name: plane-beat-worker
@@ -438,11 +438,11 @@ metadata:
   namespace: plane
   name: plane-live-wl
   labels:
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   replicas: 1
   selector:
@@ -453,13 +453,13 @@ spec:
       namespace: plane
       labels:
         app.name: plane-plane-live
-        helm.sh/chart: plane-ce-1.9.1
+        helm.sh/chart: plane-ce-1.9.4
         app.kubernetes.io/name: plane-ce
         app.kubernetes.io/instance: plane
         app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/version: "1.5.0"
+        app.kubernetes.io/version: "1.5.1"
       annotations:
-        checksum/config: "4b6e46c2af854158af87423ecc4d6c644fe92c8b731c9bf5f65043be5d200c28"
+        checksum/config: "4c6eb1bc83e30721a6726685fa6e70871b212876e9b784ca6b134f4eb6b1e955"
     spec:
       containers:
       - name: plane-live
@@ -491,11 +491,11 @@ metadata:
   namespace: plane
   name: plane-space-wl
   labels:
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   replicas: 1
   selector:
@@ -506,11 +506,11 @@ spec:
       namespace: plane
       labels:
         app.name: plane-plane-space
-        helm.sh/chart: plane-ce-1.9.1
+        helm.sh/chart: plane-ce-1.9.4
         app.kubernetes.io/name: plane-ce
         app.kubernetes.io/instance: plane
         app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/version: "1.5.0"
+        app.kubernetes.io/version: "1.5.1"
     spec:
       containers:
       - name: plane-space
@@ -535,11 +535,11 @@ metadata:
   namespace: plane
   name: plane-web-wl
   labels:
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   replicas: 1
   selector:
@@ -550,11 +550,11 @@ spec:
       namespace: plane
       labels:
         app.name: plane-plane-web
-        helm.sh/chart: plane-ce-1.9.1
+        helm.sh/chart: plane-ce-1.9.4
         app.kubernetes.io/name: plane-ce
         app.kubernetes.io/instance: plane
         app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/version: "1.5.0"
+        app.kubernetes.io/version: "1.5.1"
     spec:
       containers:
       - name: plane-web
@@ -579,11 +579,11 @@ metadata:
   namespace: plane
   name: plane-worker-wl
   labels:
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   replicas: 1
   selector:
@@ -594,13 +594,13 @@ spec:
       namespace: plane
       labels:
         app.name: plane-plane-worker
-        helm.sh/chart: plane-ce-1.9.1
+        helm.sh/chart: plane-ce-1.9.4
         app.kubernetes.io/name: plane-ce
         app.kubernetes.io/instance: plane
         app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/version: "1.5.0"
+        app.kubernetes.io/version: "1.5.1"
       annotations:
-        checksum/config: "d7a59cfc43273c4e94fe9b5dbff692e50821e75feadda2d7c4bb8fadc245d11d"
+        checksum/config: "3ceb8535d7f9da4b3943088c736ce40c1bfc1e0f8b35bbb852e50207d758e99c"
     spec:
       containers:
       - name: plane-worker
@@ -637,11 +637,11 @@ metadata:
   namespace: plane
   name: plane-minio-wl
   labels:
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   selector:
     matchLabels:
@@ -651,11 +651,11 @@ spec:
     metadata:
       labels:
         app.name: plane-plane-minio
-        helm.sh/chart: plane-ce-1.9.1
+        helm.sh/chart: plane-ce-1.9.4
         app.kubernetes.io/name: plane-ce
         app.kubernetes.io/instance: plane
         app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/version: "1.5.0"
+        app.kubernetes.io/version: "1.5.1"
     spec:
       containers:
       - image: docker.io/pgsty/silo:RELEASE.2026-09-16T00-00-00Z@sha256:635197cb9f36d01bee221d34d1c7d7960f6a95c48b0b6c01d99cd13bdae51a46
@@ -702,11 +702,11 @@ metadata:
   namespace: plane
   name: plane-pgdb-wl
   labels:
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   selector:
     matchLabels:
@@ -716,11 +716,11 @@ spec:
     metadata:
       labels:
         app.name: plane-plane-pgdb
-        helm.sh/chart: plane-ce-1.9.1
+        helm.sh/chart: plane-ce-1.9.4
         app.kubernetes.io/name: plane-ce
         app.kubernetes.io/instance: plane
         app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/version: "1.5.0"
+        app.kubernetes.io/version: "1.5.1"
     spec:
       containers:
       - image: docker.io/library/postgres:15.7-alpine@sha256:468d34fefd6338031787c7b8e94078975b3aaf4d66c7ead25c39cd3ba46a15c6
@@ -763,11 +763,11 @@ metadata:
   namespace: plane
   name: plane-rabbitmq-wl
   labels:
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   selector:
     matchLabels:
@@ -777,11 +777,11 @@ spec:
     metadata:
       labels:
         app.name: plane-plane-rabbitmq
-        helm.sh/chart: plane-ce-1.9.1
+        helm.sh/chart: plane-ce-1.9.4
         app.kubernetes.io/name: plane-ce
         app.kubernetes.io/instance: plane
         app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/version: "1.5.0"
+        app.kubernetes.io/version: "1.5.1"
     spec:
       containers:
       - image: docker.io/library/rabbitmq:3.13.6-management-alpine@sha256:611107e29cce05c2acd968325d5dcbde7e2fee404970f1ead75fdb22be2821b3
@@ -824,11 +824,11 @@ metadata:
   namespace: plane
   name: plane-redis-wl
   labels:
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   selector:
     matchLabels:
@@ -838,11 +838,11 @@ spec:
     metadata:
       labels:
         app.name: plane-plane-redis
-        helm.sh/chart: plane-ce-1.9.1
+        helm.sh/chart: plane-ce-1.9.4
         app.kubernetes.io/name: plane-ce
         app.kubernetes.io/instance: plane
         app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/version: "1.5.0"
+        app.kubernetes.io/version: "1.5.1"
     spec:
       containers:
       - image: docker.io/valkey/valkey:7.2.11-alpine@sha256:10328d00120dc14fbc87b2ed61b7677ddbb0d011e705361b4788329a0ec69a93
@@ -879,24 +879,24 @@ metadata:
   namespace: plane
   name: plane-api-migrate-1
   labels:
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   backoffLimit: 3
   template:
     metadata:
       labels:
         app.name: plane-plane-api-migrate
-        helm.sh/chart: plane-ce-1.9.1
+        helm.sh/chart: plane-ce-1.9.4
         app.kubernetes.io/name: plane-ce
         app.kubernetes.io/instance: plane
         app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/version: "1.5.0"
+        app.kubernetes.io/version: "1.5.1"
       annotations:
-        checksum/config: "d7a59cfc43273c4e94fe9b5dbff692e50821e75feadda2d7c4bb8fadc245d11d"
+        checksum/config: "3ceb8535d7f9da4b3943088c736ce40c1bfc1e0f8b35bbb852e50207d758e99c"
     spec:
       containers:
       - name: plane-api-migrate
@@ -925,11 +925,11 @@ metadata:
   namespace: plane
   name: plane-minio-bucket-1
   labels:
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
 spec:
   backoffLimit: 6
   completionMode: NonIndexed
@@ -948,10 +948,13 @@ spec:
           args:
             - '-c'
             - >-
-              /usr/bin/mc alias set plane-app-minio
-              http://plane-minio.plane.svc.cluster.local:9000 "$AWS_ACCESS_KEY_ID" "$AWS_SECRET_ACCESS_KEY"; 
-              /usr/bin/mc mb plane-app-minio/$AWS_S3_BUCKET_NAME; 
-              /usr/bin/mc anonymous set download plane-app-minio/$AWS_S3_BUCKET_NAME; exit 0;
+              i=0;
+              until /usr/bin/mc alias set plane-app-minio
+              http://plane-minio.plane.svc.cluster.local:9000 "$AWS_ACCESS_KEY_ID" "$AWS_SECRET_ACCESS_KEY";
+              do i=$((i+1)); [ "$i" -ge 30 ] && exit 1; sleep 2; done;
+              /usr/bin/mc mb --ignore-existing plane-app-minio/$AWS_S3_BUCKET_NAME &&
+              printf '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"AWS":["*"]},"Action":["s3:GetObject"],"Resource":["arn:aws:s3:::%s/*"]}]}' "$AWS_S3_BUCKET_NAME" > /tmp/anonymous-read.json &&
+              /usr/bin/mc anonymous set-json /tmp/anonymous-read.json plane-app-minio/$AWS_S3_BUCKET_NAME
           envFrom:
             - secretRef:
                 name: plane-doc-store-secrets
@@ -969,11 +972,11 @@ kind: IngressRoute
 metadata:
   name: plane-ingress
   labels:
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
   namespace: plane
 spec:
   entryPoints:
@@ -1055,11 +1058,11 @@ kind: Middleware
 metadata:
   name: plane-body-limit
   labels:
-    helm.sh/chart: plane-ce-1.9.1
+    helm.sh/chart: plane-ce-1.9.4
     app.kubernetes.io/name: plane-ce
     app.kubernetes.io/instance: plane
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: "1.5.0"
+    app.kubernetes.io/version: "1.5.1"
   namespace: plane
 spec:
   buffering:
