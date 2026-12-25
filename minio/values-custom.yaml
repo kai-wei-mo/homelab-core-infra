@@ -16,7 +16,7 @@ priorityClassName: homelab-high
 resources:
   requests:
     cpu: 25m
-    memory: 300Mi
+    memory: 200Mi
     ephemeral-storage: 50Mi
   limits:
     cpu: 375m

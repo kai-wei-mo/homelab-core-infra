@@ -4,9 +4,9 @@ kind: Kustomization
 namespace: mcp
 
 resources:
-  - serviceaccount.yaml
-  - pvc.yaml
   - deployment.yaml
-  - service.yaml
   - networkpolicy.yaml
+  - pvc.yaml
   - sealed-mcp-homeassistant.yaml
+  - service.yaml
+  - serviceaccount.yaml

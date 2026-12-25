@@ -350,7 +350,7 @@ spec:
             requests:
               cpu: 25m
               ephemeral-storage: 50Mi
-              memory: 300Mi
+              memory: 200Mi
           volumeMounts:
             - name: empty-dir
               mountPath: /tmp

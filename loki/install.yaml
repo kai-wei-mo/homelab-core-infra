@@ -1219,7 +1219,7 @@ spec:
               memory: 800Mi
             requests:
               cpu: 100m
-              memory: 550Mi
+              memory: 400Mi
   volumeClaimTemplates:
     - apiVersion: v1
       kind: PersistentVolumeClaim

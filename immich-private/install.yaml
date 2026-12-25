@@ -240,7 +240,7 @@ spec:
               memory: 2100Mi
             requests:
               cpu: 100m
-              memory: 300Mi
+              memory: 200Mi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -371,7 +371,7 @@ spec:
               memory: 3100Mi
             requests:
               cpu: 250m
-              memory: 1300Mi
+              memory: 1000Mi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
