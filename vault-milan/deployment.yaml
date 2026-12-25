@@ -5,7 +5,7 @@ metadata:
   labels:
     app: vault-milan
 spec:
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels:
       app: vault-milan
