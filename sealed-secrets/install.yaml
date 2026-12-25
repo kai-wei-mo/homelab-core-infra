@@ -4,7 +4,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.15.0
+    controller-gen.kubebuilder.io/version: v0.20.1
   name: sealedsecrets.bitnami.com
 spec:
   group: bitnami.com
@@ -71,7 +71,10 @@ spec:
                   data:
                     additionalProperties:
                       type: string
-                    description: Keys that should be templated using decrypted data.
+                    description: |-
+                      Keys that should be templated using decrypted data.
+                      Set a key with the same name as in `encryptedData`
+                      to `null` to omit the unsealed data from the final secret.
                     nullable: true
                     type: object
                   immutable:
@@ -178,10 +181,10 @@ metadata:
   namespace: kube-system
   labels:
     app.kubernetes.io/name: sealed-secrets
-    helm.sh/chart: sealed-secrets-2.18.3
+    helm.sh/chart: sealed-secrets-2.22.0
     app.kubernetes.io/instance: sealed-secrets
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: 0.36.0
+    app.kubernetes.io/version: 0.41.2
     app.kubernetes.io/part-of: sealed-secrets
 ---
 # Source: sealed-secrets/templates/cluster-role.yaml
@@ -191,10 +194,10 @@ metadata:
   name: secrets-unsealer
   labels:
     app.kubernetes.io/name: sealed-secrets
-    helm.sh/chart: sealed-secrets-2.18.3
+    helm.sh/chart: sealed-secrets-2.22.0
     app.kubernetes.io/instance: sealed-secrets
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: 0.36.0
+    app.kubernetes.io/version: 0.41.2
     app.kubernetes.io/part-of: sealed-secrets
   annotations:
 rules:
@@ -238,10 +241,10 @@ metadata:
   name: sealed-secrets-controller
   labels:
     app.kubernetes.io/name: sealed-secrets
-    helm.sh/chart: sealed-secrets-2.18.3
+    helm.sh/chart: sealed-secrets-2.22.0
     app.kubernetes.io/instance: sealed-secrets
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: 0.36.0
+    app.kubernetes.io/version: 0.41.2
     app.kubernetes.io/part-of: sealed-secrets
   annotations:
 roleRef:
@@ -262,10 +265,10 @@ metadata:
   namespace: kube-system
   labels:
     app.kubernetes.io/name: sealed-secrets
-    helm.sh/chart: sealed-secrets-2.18.3
+    helm.sh/chart: sealed-secrets-2.22.0
     app.kubernetes.io/instance: sealed-secrets
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: 0.36.0
+    app.kubernetes.io/version: 0.41.2
     app.kubernetes.io/part-of: sealed-secrets
   annotations:
 rules:
@@ -293,10 +296,10 @@ metadata:
   namespace: kube-system
   labels:
     app.kubernetes.io/name: sealed-secrets
-    helm.sh/chart: sealed-secrets-2.18.3
+    helm.sh/chart: sealed-secrets-2.22.0
     app.kubernetes.io/instance: sealed-secrets
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: 0.36.0
+    app.kubernetes.io/version: 0.41.2
     app.kubernetes.io/part-of: sealed-secrets
 rules:
   - apiGroups:
@@ -327,10 +330,10 @@ metadata:
   namespace: kube-system
   labels:
     app.kubernetes.io/name: sealed-secrets
-    helm.sh/chart: sealed-secrets-2.18.3
+    helm.sh/chart: sealed-secrets-2.22.0
     app.kubernetes.io/instance: sealed-secrets
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: 0.36.0
+    app.kubernetes.io/version: 0.41.2
     app.kubernetes.io/part-of: sealed-secrets
   annotations:
 roleRef:
@@ -351,10 +354,10 @@ metadata:
   namespace: kube-system
   labels:
     app.kubernetes.io/name: sealed-secrets
-    helm.sh/chart: sealed-secrets-2.18.3
+    helm.sh/chart: sealed-secrets-2.22.0
     app.kubernetes.io/instance: sealed-secrets
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: 0.36.0
+    app.kubernetes.io/version: 0.41.2
     app.kubernetes.io/part-of: sealed-secrets
   annotations:
 roleRef:
@@ -374,10 +377,10 @@ metadata:
   namespace: kube-system
   labels:
     app.kubernetes.io/name: sealed-secrets
-    helm.sh/chart: sealed-secrets-2.18.3
+    helm.sh/chart: sealed-secrets-2.22.0
     app.kubernetes.io/instance: sealed-secrets
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: 0.36.0
+    app.kubernetes.io/version: 0.41.2
     app.kubernetes.io/part-of: sealed-secrets
 spec:
   type: ClusterIP
@@ -385,6 +388,7 @@ spec:
     - name: http
       port: 8080
       targetPort: http
+      protocol: TCP
       nodePort: null
   selector:
     app.kubernetes.io/name: sealed-secrets
@@ -398,10 +402,10 @@ metadata:
   namespace: kube-system
   labels:
     app.kubernetes.io/name: sealed-secrets
-    helm.sh/chart: sealed-secrets-2.18.3
+    helm.sh/chart: sealed-secrets-2.22.0
     app.kubernetes.io/instance: sealed-secrets
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: 0.36.0
+    app.kubernetes.io/version: 0.41.2
     app.kubernetes.io/part-of: sealed-secrets
     app.kubernetes.io/component: metrics
 spec:
@@ -410,6 +414,7 @@ spec:
     - name: metrics
       port: 8081
       targetPort: metrics
+      protocol: TCP
       nodePort: null
   selector:
     app.kubernetes.io/name: sealed-secrets
@@ -423,10 +428,10 @@ metadata:
   namespace: kube-system
   labels:
     app.kubernetes.io/name: sealed-secrets
-    helm.sh/chart: sealed-secrets-2.18.3
+    helm.sh/chart: sealed-secrets-2.22.0
     app.kubernetes.io/instance: sealed-secrets
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/version: 0.36.0
+    app.kubernetes.io/version: 0.41.2
     app.kubernetes.io/part-of: sealed-secrets
   annotations:
 spec:
@@ -444,6 +449,8 @@ spec:
       priorityClassName: "homelab-critical"
       securityContext:
         fsGroup: 65534
+        seccompProfile:
+          type: RuntimeDefault
       serviceAccountName: sealed-secrets-controller
       containers:
         - name: controller
@@ -468,8 +475,10 @@ spec:
           ports:
             - name: http
               containerPort: 8080
+              protocol: TCP
             - name: metrics
               containerPort: 8081
+              protocol: TCP
           livenessProbe:
             failureThreshold: 3
             initialDelaySeconds: 0
