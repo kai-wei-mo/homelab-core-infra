@@ -4,15 +4,15 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: prometheus-node-exporter
-  namespace: project-zomboid
+  namespace: default
   labels:
-    helm.sh/chart: prometheus-node-exporter-4.51.1
+    helm.sh/chart: prometheus-node-exporter-6.0.1
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/component: metrics
     app.kubernetes.io/part-of: prometheus-node-exporter
     app.kubernetes.io/name: prometheus-node-exporter
     app.kubernetes.io/instance: prometheus-node-exporter
-    app.kubernetes.io/version: "1.10.2"
+    app.kubernetes.io/version: "1.13.1"
 automountServiceAccountToken: false
 ---
 # Source: prometheus-node-exporter/templates/service.yaml
@@ -20,15 +20,15 @@ apiVersion: v1
 kind: Service
 metadata:
   name: prometheus-node-exporter
-  namespace: project-zomboid
+  namespace: default
   labels:
-    helm.sh/chart: prometheus-node-exporter-4.51.1
+    helm.sh/chart: prometheus-node-exporter-6.0.1
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/component: metrics
     app.kubernetes.io/part-of: prometheus-node-exporter
     app.kubernetes.io/name: prometheus-node-exporter
     app.kubernetes.io/instance: prometheus-node-exporter
-    app.kubernetes.io/version: "1.10.2"
+    app.kubernetes.io/version: "1.13.1"
     jobLabel: node-exporter
   annotations:
     prometheus.io/scrape: "true"
@@ -48,15 +48,15 @@ apiVersion: apps/v1
 kind: DaemonSet
 metadata:
   name: prometheus-node-exporter
-  namespace: project-zomboid
+  namespace: default
   labels:
-    helm.sh/chart: prometheus-node-exporter-4.51.1
+    helm.sh/chart: prometheus-node-exporter-6.0.1
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/component: metrics
     app.kubernetes.io/part-of: prometheus-node-exporter
     app.kubernetes.io/name: prometheus-node-exporter
     app.kubernetes.io/instance: prometheus-node-exporter
-    app.kubernetes.io/version: "1.10.2"
+    app.kubernetes.io/version: "1.13.1"
 spec:
   selector:
     matchLabels:
@@ -72,13 +72,12 @@ spec:
       annotations:
         cluster-autoscaler.kubernetes.io/safe-to-evict: "true"
       labels:
-        helm.sh/chart: prometheus-node-exporter-4.51.1
-        app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/component: metrics
-        app.kubernetes.io/part-of: prometheus-node-exporter
-        app.kubernetes.io/name: prometheus-node-exporter
         app.kubernetes.io/instance: prometheus-node-exporter
-        app.kubernetes.io/version: "1.10.2"
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: prometheus-node-exporter
+        app.kubernetes.io/part-of: prometheus-node-exporter
+        app.kubernetes.io/version: 1.13.1
         jobLabel: node-exporter
     spec:
       automountServiceAccountToken: false
@@ -99,9 +98,16 @@ spec:
             - --path.rootfs=/host/root
             - --path.udev.data=/host/root/run/udev/data
             - --web.listen-address=[$(HOST_IP)]:9100
+            - --collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run/containerd/.+|var/lib/docker/.+|var/lib/kubelet/.+)($|/)
+            - --collector.filesystem.fs-types-exclude=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|fusectl|hugetlbfs|iso9660|mqueue|nsfs|overlay|proc|procfs|pstore|rpc_pipefs|securityfs|selinuxfs|squashfs|sysfs|tracefs|erofs)$
           securityContext:
             allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
             readOnlyRootFilesystem: true
+            seccompProfile:
+              type: RuntimeDefault
           env:
             - name: HOST_IP
               value: 0.0.0.0
@@ -119,7 +125,7 @@ spec:
             initialDelaySeconds: 0
             periodSeconds: 10
             successThreshold: 1
-            timeoutSeconds: 1
+            timeoutSeconds: 5
           readinessProbe:
             failureThreshold: 3
             httpGet:
@@ -130,7 +136,7 @@ spec:
             initialDelaySeconds: 0
             periodSeconds: 10
             successThreshold: 1
-            timeoutSeconds: 1
+            timeoutSeconds: 5
           resources:
             limits:
               cpu: 50m
@@ -141,7 +147,7 @@ spec:
           volumeMounts:
             - name: proc
               mountPath: /host/proc
-              readOnly:  true
+              readOnly: true
             - name: sys
               mountPath: /host/sys
               readOnly: true
@@ -186,15 +192,15 @@ apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
   name: prometheus-node-exporter
-  namespace: project-zomboid
+  namespace: default
   labels:
-    helm.sh/chart: prometheus-node-exporter-4.51.1
+    helm.sh/chart: prometheus-node-exporter-6.0.1
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/component: metrics
     app.kubernetes.io/part-of: prometheus-node-exporter
     app.kubernetes.io/name: prometheus-node-exporter
     app.kubernetes.io/instance: prometheus-node-exporter
-    app.kubernetes.io/version: "1.10.2"
+    app.kubernetes.io/version: "1.13.1"
 spec:
   jobLabel: jobLabel
   
