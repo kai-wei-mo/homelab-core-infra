@@ -9,7 +9,7 @@ Cluster-scoped `PriorityClass` resources for the homelab k3s cluster.
 | `homelab-critical` | 1000000 | Yes | cert-manager, cloudflare-tunnel-remote, cloudnative-pg, kyverno (admission controller), sealed-secrets |
 | `homelab-high` | 100000 | Yes | blackbox-exporter, cluster-autoscaler-aws, fluentbit, fluentbit-eventrouter, harbor (core, registry, database, redis), kasa-autoscaler, keda, keda-http-add-on, loki (except canary), minio (except console), node-exporter, prometheus, reflector |
 | `homelab-normal` | 0 | Yes | Everything that does not set `priorityClassName` |
-| `homelab-low` | -1000 | No | fx-watchdog, github-actions-runners (runner pods), krr, loki (canary), policy-reporter, price_watcher, qbittorrent, youtube-song-detect |
+| `homelab-low` | -1000 | No | fx-watchdog, github-actions-runners (runner pods), krr, loki (canary), policy-reporter, price-watcher, qbittorrent, youtube-song-detect |
 
 `homelab-normal` is the global default, so only the exceptions set `priorityClassName`.
 
