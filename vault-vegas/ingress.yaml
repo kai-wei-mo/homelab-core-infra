@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: vault-vegas
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: vegas.home.chaewon.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: vault-vegas
+                port:
+                  number: 80
+  tls:
+    - secretName: home-chaewon-io-wildcard
+      hosts:
+        - vegas.home.chaewon.io
