@@ -28,7 +28,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: mcp-homeassistant
-          image: ghcr.io/homeassistant-ai/ha-mcp:7.14.0@sha256:198fa1567c6661d3b4b20cff10dfaf0c6ddecd2c4dbf13828df2a1ce23eac2fd
+          image: ghcr.io/homeassistant-ai/ha-mcp:9.5.0@sha256:ac52bdc92f4b4c88f5aff85f5e1660860823d3486147f82b6726ea9b9d06cbe6
           imagePullPolicy: IfNotPresent
           args:
             - ha-mcp-web
