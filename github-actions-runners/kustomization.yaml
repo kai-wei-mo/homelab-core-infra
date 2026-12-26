@@ -13,11 +13,13 @@ resources:
   - install-fx-watchdog.yaml
   - install-kasa-autoscaler.yaml
   - install-phishing.yaml
+  - install-roblox-build-a-bakery-minmax.yaml
   - install-terraform.yaml
   - install-vault-beijing.yaml
   - install-vault-milan.yaml
   - install-vault-rome.yaml
   - install-vault-vegas.yaml
+  - install-youtube-song-detect.yaml
   - networkpolicy.yaml
   - podmonitor.yaml
   - sealed-github-app.yaml

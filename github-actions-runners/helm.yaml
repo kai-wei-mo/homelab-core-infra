@@ -23,6 +23,8 @@ additionalReleases:
     githubConfigUrl: https://github.com/kai-wei-mo/kasa-autoscaler
   - releaseName: phishing
     githubConfigUrl: https://github.com/kai-wei-mo/phishing
+  - releaseName: roblox-build-a-bakery-minmax
+    githubConfigUrl: https://github.com/kai-wei-mo/roblox-build-a-bakery-minmax
   - releaseName: terraform
     githubConfigUrl: https://github.com/kai-wei-mo/terraform
   - releaseName: vault-beijing
@@ -33,3 +35,5 @@ additionalReleases:
     githubConfigUrl: https://github.com/kai-wei-mo/vault-rome
   - releaseName: vault-vegas
     githubConfigUrl: https://github.com/kai-wei-mo/vault-vegas
+  - releaseName: youtube-song-detect
+    githubConfigUrl: https://github.com/kai-wei-mo/youtube-song-detect
