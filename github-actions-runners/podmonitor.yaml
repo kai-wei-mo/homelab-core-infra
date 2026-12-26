@@ -13,9 +13,11 @@ spec:
       path: /metrics
       interval: 1m
       relabelings:
-        - sourceLabels:
+        - action: replace
+          sourceLabels:
             - __meta_kubernetes_pod_label_actions_github_com_scale_set_name
           targetLabel: actions_github_com_scale_set_name
-        - sourceLabels:
+        - action: replace
+          sourceLabels:
             - __meta_kubernetes_pod_label_actions_github_com_scale_set_namespace
           targetLabel: actions_github_com_scale_set_namespace

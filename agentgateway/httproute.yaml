@@ -5,7 +5,9 @@ metadata:
   namespace: agentgateway-system
 spec:
   parentRefs:
-    - name: agentgateway-proxy
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: agentgateway-proxy
   hostnames:
     - mcp.home.chaewon.io
   rules:
@@ -17,6 +19,7 @@ spec:
         - group: agentgateway.dev
           kind: AgentgatewayBackend
           name: homelab-mcp
+          weight: 1
       timeouts:
         request: 0s
 ---
@@ -27,7 +30,9 @@ metadata:
   namespace: agentgateway-system
 spec:
   parentRefs:
-    - name: agentgateway-proxy
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: agentgateway-proxy
   hostnames:
     - ai.home.chaewon.io
   rules:
