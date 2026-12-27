@@ -9,7 +9,7 @@ Plane Community Edition — self-hosted issue tracking (Jira-like).
 
 `WEB_URL` / `CORS_ALLOWED_ORIGINS` are `https://plane.home.chaewon.io` (Plane's documented `.env` values). Traefik is the reverse proxy: browsers use 443; pods still listen on 3000/8000 inside the cluster.
 
-Until first-time setup is done, Traefik 302s `/` → `/god-mode/` and `/god-mode` → `/god-mode/` (so nginx cannot 301 you to `:3000`). After setup, remove `plane-root-to-god-mode` from [slash-redirect.yaml](slash-redirect.yaml) and the catch-all patch in [kustomization.yaml](kustomization.yaml), or the web app home will keep bouncing to admin.
+For first-time setup, open `/god-mode/` directly. Traefik 302s `/god-mode` → `/god-mode/`, so the web app's setup link does not end up on `:3000`.
 
 A cached browser 301 to `:3000` will still fail; use a private window.
 

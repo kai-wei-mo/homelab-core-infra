@@ -4,14 +4,14 @@ kind: Kustomization
 namespace: plane
 
 resources:
-  - sealed-plane-app-secrets.yaml
-  - sealed-plane-pgdb-secrets.yaml
-  - sealed-plane-rabbitmq-secrets.yaml
-  - sealed-plane-doc-store-secrets.yaml
-  - sealed-plane-live-secrets.yaml
-  - slash-redirect.yaml
   - caddy.yaml
   - install.yaml
+  - sealed-plane-app-secrets.yaml
+  - sealed-plane-doc-store-secrets.yaml
+  - sealed-plane-live-secrets.yaml
+  - sealed-plane-pgdb-secrets.yaml
+  - sealed-plane-rabbitmq-secrets.yaml
+  - slash-redirect.yaml
 
 images:
   - name: artifacts.plane.so/makeplane/plane-frontend
@@ -62,7 +62,3 @@ patches:
         path: /spec/routes/5/middlewares/0
         value:
           name: plane-trailing-slash
-      - op: add
-        path: /spec/routes/7/middlewares/0
-        value:
-          name: plane-root-to-god-mode
