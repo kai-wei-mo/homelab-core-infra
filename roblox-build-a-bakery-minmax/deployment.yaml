@@ -24,7 +24,7 @@ spec:
           effect: NoSchedule
       containers:
         - name: roblox-build-a-bakery-minmax
-          image: harbor.home.chaewon.io/kaiweimo/roblox-build-a-bakery-minmax:0.2.2@sha256:69a35b79e7de2a389f868846e5fa0d1786fee9a64c831b4ab7980cdeff3b65a5
+          image: harbor.home.chaewon.io/kaiweimo/roblox-build-a-bakery-minmax:0.3.1@sha256:3d77cc2daeaf642b51390de32102f1fedb3def57781d2b49cb453062cc28c051
           ports:
             - name: http
               containerPort: 8080
