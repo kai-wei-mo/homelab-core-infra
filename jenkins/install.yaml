@@ -11,7 +11,7 @@ metadata:
     "app.kubernetes.io/managed-by": "Helm"
     "app.kubernetes.io/instance": "jenkins"
     "app.kubernetes.io/component": "jenkins-controller"
-    "helm.sh/chart": "jenkins-5.13.3"
+    "helm.sh/chart": "jenkins-5.15.20"
 ---
 # Source: jenkins/templates/config.yaml
 apiVersion: v1
@@ -25,7 +25,7 @@ metadata:
     "app.kubernetes.io/managed-by": "Helm"
     "app.kubernetes.io/instance": "jenkins"
     "app.kubernetes.io/component": "jenkins-controller"
-    "helm.sh/chart": "jenkins-5.13.3"
+    "helm.sh/chart": "jenkins-5.15.20"
 data:
   apply_config.sh: |-
     set -e
@@ -48,13 +48,13 @@ data:
     fi
     echo "copy plugins to shared volume"
     # Copy plugins to shared volume
-    yes n | cp -i /usr/share/jenkins/ref/plugins/* /var/jenkins_plugins/;
+    cp -f /usr/share/jenkins/ref/plugins/* /var/jenkins_plugins/;
     echo "finished initialization"
   plugins.txt: |-
-    kubernetes:4560.vc25b_83890c34
+    kubernetes:4568.v451eb_61b_83ea_
     workflow-aggregator:608.v67378e9d3db_1
-    git:5.11.0
-    configuration-as-code:2147.v8a_8d38668c72
+    git:5.11.1
+    configuration-as-code:2160.v83dd55ee0c65
     aws-credentials:265.v8422a_f384cd9
     ec2:2068.vd80935072db_b_
     job-dsl:3752.vb_199526b_20c3
@@ -70,7 +70,7 @@ metadata:
     "app.kubernetes.io/managed-by": "Helm"
     "app.kubernetes.io/instance": "jenkins"
     "app.kubernetes.io/component": "jenkins-controller"
-    "helm.sh/chart": "jenkins-5.13.3"
+    "helm.sh/chart": "jenkins-5.15.20"
     jenkins-jenkins-config: "true"
 data:
   ec2-agents.yaml: |-
@@ -212,7 +212,7 @@ metadata:
     "app.kubernetes.io/managed-by": "Helm"
     "app.kubernetes.io/instance": "jenkins"
     "app.kubernetes.io/component": "jenkins-controller"
-    "helm.sh/chart": "jenkins-5.13.3"
+    "helm.sh/chart": "jenkins-5.15.20"
     jenkins-jenkins-config: "true"
 data:
   litmus-job.yaml: |-
@@ -249,7 +249,7 @@ metadata:
     "app.kubernetes.io/managed-by": "Helm"
     "app.kubernetes.io/instance": "jenkins"
     "app.kubernetes.io/component": "jenkins-controller"
-    "helm.sh/chart": "jenkins-5.13.3"
+    "helm.sh/chart": "jenkins-5.15.20"
     jenkins-jenkins-config: "true"
 data:
   jcasc-default-config.yaml: |-
@@ -282,6 +282,7 @@ data:
           jenkinsTunnel: "jenkins-agent.jenkins.svc.cluster.local:50000"
           skipTlsVerify: false
           usageRestricted: false
+          activeContainers: true
           maxRequestsPerHostStr: "32"
           retentionTimeout: "5"
           waitForPodSec: "600"
@@ -297,7 +298,7 @@ data:
           templates:
             - name: "default"
               namespace: "jenkins"
-              id: c9d68c4ec3d804b12d6c05fe566fc5cfdcb80e116b1b756f0af8c7fdef33b706
+              id: bf50b004e8b39811581dfd9f31e3ed9391cf5c3c6f430d4e58f082a788a48495
               containers:
               - name: "jnlp"
                 alwaysPullImage: false
@@ -306,7 +307,7 @@ data:
                   - envVar:
                       key: "JENKINS_URL"
                       value: "http://jenkins.jenkins.svc.cluster.local:8080/"
-                image: "jenkins/inbound-agent:3395.v6e5377b_0fb_3c-5-jdk25"
+                image: "jenkins/inbound-agent:3398.v6017b_7079644-1-jdk25"
                 privileged: "false"
                 resourceLimitCpu: 512m
                 resourceLimitMemory: 512Mi
@@ -345,7 +346,7 @@ metadata:
     "app.kubernetes.io/managed-by": "Helm"
     "app.kubernetes.io/instance": "jenkins"
     "app.kubernetes.io/component": "jenkins-controller"
-    "helm.sh/chart": "jenkins-5.13.3"
+    "helm.sh/chart": "jenkins-5.15.20"
 spec:
   accessModes:
     - "ReadWriteOnce"
@@ -365,7 +366,7 @@ metadata:
     "app.kubernetes.io/managed-by": "Helm"
     "app.kubernetes.io/instance": "jenkins"
     "app.kubernetes.io/component": "jenkins-controller"
-    "helm.sh/chart": "jenkins-5.13.3"
+    "helm.sh/chart": "jenkins-5.15.20"
 rules:
 - apiGroups: [""]
   resources: ["pods", "pods/exec", "pods/log", "persistentvolumeclaims", "events"]
@@ -387,7 +388,7 @@ metadata:
     "app.kubernetes.io/managed-by": "Helm"
     "app.kubernetes.io/instance": "jenkins"
     "app.kubernetes.io/component": "jenkins-controller"
-    "helm.sh/chart": "jenkins-5.13.3"
+    "helm.sh/chart": "jenkins-5.15.20"
 rules:
 - apiGroups: [""]
   resources: ["configmaps"]
@@ -406,7 +407,7 @@ metadata:
     "app.kubernetes.io/managed-by": "Helm"
     "app.kubernetes.io/instance": "jenkins"
     "app.kubernetes.io/component": "jenkins-controller"
-    "helm.sh/chart": "jenkins-5.13.3"
+    "helm.sh/chart": "jenkins-5.15.20"
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
@@ -427,7 +428,7 @@ metadata:
     "app.kubernetes.io/managed-by": "Helm"
     "app.kubernetes.io/instance": "jenkins"
     "app.kubernetes.io/component": "jenkins-controller"
-    "helm.sh/chart": "jenkins-5.13.3"
+    "helm.sh/chart": "jenkins-5.15.20"
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
@@ -448,7 +449,7 @@ metadata:
     "app.kubernetes.io/managed-by": "Helm"
     "app.kubernetes.io/instance": "jenkins"
     "app.kubernetes.io/component": "jenkins-controller"
-    "helm.sh/chart": "jenkins-5.13.3"
+    "helm.sh/chart": "jenkins-5.15.20"
 spec:
   ports:
     - port: 50000
@@ -470,7 +471,7 @@ metadata:
     "app.kubernetes.io/managed-by": "Helm"
     "app.kubernetes.io/instance": "jenkins"
     "app.kubernetes.io/component": "jenkins-controller"
-    "helm.sh/chart": "jenkins-5.13.3"
+    "helm.sh/chart": "jenkins-5.15.20"
 spec:
   ports:
     - port: 8080
@@ -492,7 +493,7 @@ metadata:
     "app.kubernetes.io/managed-by": "Helm"
     "app.kubernetes.io/instance": "jenkins"
     "app.kubernetes.io/component": "jenkins-controller"
-    "helm.sh/chart": "jenkins-5.13.3"
+    "helm.sh/chart": "jenkins-5.15.20"
 spec:
   serviceName: jenkins
   replicas: 0
@@ -508,7 +509,7 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: jenkins
       annotations:
-        checksum/config: 5c50961bad7d348f4b69c5f74aceb1492f7e6186882328add8a97bda6ae61ce3
+        checksum/config: ddbf358341a5e6329301d6ba51114f4104db3f8fdfb3f8330f6fdcc29a5b40c2
     spec:
       enableServiceLinks: false
       securityContext:
@@ -521,7 +522,7 @@ spec:
       automountServiceAccountToken: true
       initContainers:
         - name: config-reload-init
-          image: "docker.io/kiwigrid/k8s-sidecar:2.14.3"
+          image: "docker.io/kiwigrid/k8s-sidecar:2.18.0"
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
@@ -563,7 +564,7 @@ spec:
               mountPath: /tmp
 
         - name: "init"
-          image: "docker.io/jenkins/jenkins:2.580.2-jdk25"
+          image: "docker.io/jenkins/jenkins:2.580.3-jdk25"
           imagePullPolicy: "Always"
           securityContext:
             allowPrivilegeEscalation: false
@@ -596,7 +597,7 @@ spec:
               name: tmp-volume
       containers:
         - name: jenkins
-          image: "docker.io/jenkins/jenkins:2.580.2-jdk25"
+          image: "docker.io/jenkins/jenkins:2.580.3-jdk25"
           imagePullPolicy: "Always"
           securityContext:
             allowPrivilegeEscalation: false
@@ -682,7 +683,7 @@ spec:
             - mountPath: /tmp
               name: tmp-volume
         - name: config-reload
-          image: "docker.io/kiwigrid/k8s-sidecar:2.14.3"
+          image: "docker.io/kiwigrid/k8s-sidecar:2.18.0"
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
@@ -785,7 +786,7 @@ metadata:
     "app.kubernetes.io/managed-by": "Helm"
     "app.kubernetes.io/instance": "jenkins"
     "app.kubernetes.io/component": "jenkins-controller"
-    "helm.sh/chart": "jenkins-5.13.3"
+    "helm.sh/chart": "jenkins-5.15.20"
   annotations:
     traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
   name: jenkins
@@ -825,7 +826,7 @@ data:
 apiVersion: v1
 kind: Pod
 metadata:
-  name: "jenkins-ui-test-45lsa"
+  name: "jenkins-ui-test-uuvnh"
   namespace: jenkins
   annotations:
     "helm.sh/hook": test-success
@@ -846,7 +847,7 @@ spec:
         name: tools
   containers:
     - name: jenkins-ui-test
-      image: "docker.io/jenkins/jenkins:2.580.2-jdk25"
+      image: "docker.io/jenkins/jenkins:2.580.3-jdk25"
       command: ["/tools/bats/bin/bats", "-t", "/tests/run.sh"]
       volumeMounts:
       - mountPath: /tests

@@ -26,6 +26,9 @@ kubernetesURL: "https://kubernetes.default"
 # -- The Jenkins credentials to access the Kubernetes API server. For the default cluster it is not needed.
 credentialsId:
 
+# -- PEM encoded CA certificate used to verify the Kubernetes API server, for example a remote cluster signed by a private CA. This corresponds to the "Kubernetes server certificate key" field in the kubernetes plugin UI. It is ignored when `agent.skipTlsVerify` is `true`. Never put a private key here.
+kubernetesServerCertificate:
+
 # -- Enables rendering of the helm.sh/chart label to the annotations
 renderHelmLabels: true
 
@@ -167,9 +170,9 @@ controller:
   #     value: "http://192.168.64.1:3128"
 
   # Set min/max heap here if needed with "-Xms512m -Xmx512m"
-  # -- Append to `JAVA_OPTS` env var
+  # -- Append to `JAVA_OPTS` env var. Put JVM options and system properties (`-D...`) here. Line breaks are replaced with spaces
   javaOpts:
-  # -- Append to `JENKINS_OPTS` env var
+  # -- Append to `JENKINS_OPTS` env var. These are Jenkins command line arguments (`--...`), so system properties (`-D...`) belong in `javaOpts`. Line breaks are replaced with spaces
   jenkinsOpts:
 
   # If you are using the ingress definitions provided by this chart via the `controller.ingress` block,
@@ -190,7 +193,7 @@ controller:
   # -- Enable pod security context (must be `true` if podSecurityContextOverride, runAsUser or fsGroup are set)
   usePodSecurityContext: true
 
-  # Note that `runAsUser`, `fsGroup`, and `securityContextCapabilities` are
+  # Note that `runAsUser` and `fsGroup` are
   # being deprecated and replaced by `podSecurityContextOverride`.
   # Set runAsUser to 1000 to let Jenkins run as non-root user 'jenkins', which exists in 'jenkins/jenkins' docker image.
   # When configuring runAsUser to a different value than 0 also set fsGroup to the same value:
@@ -203,10 +206,7 @@ controller:
   #  -- Deprecated in favor of `controller.podSecurityContextOverride`. fsGroupChangePolicy for the pod security context
   fsGroupChangePolicy: OnRootMismatch
 
-  # If you have PodSecurityPolicies that require dropping of capabilities as suggested by CIS K8s benchmark, put them here
-  # securityContextCapabilities:
-  #  drop:
-  #    - NET_RAW
+  # -- Deprecated and ignored, because Kubernetes does not allow `capabilities` in the pod security context. Set capabilities with `controller.containerSecurityContext.capabilities` instead.
   securityContextCapabilities: {}
 
   # In the case of mounting an ext4 filesystem, it might be desirable to use `supplementalGroups` instead of `fsGroup` in
@@ -215,8 +215,7 @@ controller:
   #   runAsUser: 1000
   #   runAsNonRoot: true
   #   supplementalGroups: [1000]
-  #   capabilities: {}
-  # -- Completely overwrites the contents of the pod security context, ignoring the values provided for `runAsUser`, `fsGroup`, and `securityContextCapabilities`
+  # -- Completely overwrites the contents of the pod security context, ignoring the values provided for `runAsUser` and `fsGroup`
   podSecurityContextOverride: ~
 
   # -- Allow controlling the securityContext for the jenkins container
@@ -423,10 +422,10 @@ controller:
   # Plugins will be installed during Jenkins controller start
   # -- List of Jenkins plugins to install. If you don't want to install plugins, set it to `false`
   installPlugins:
-    - kubernetes:4560.vc25b_83890c34
+    - kubernetes:4568.v451eb_61b_83ea_
     - workflow-aggregator:608.v67378e9d3db_1
-    - git:5.11.0
-    - configuration-as-code:2147.v8a_8d38668c72
+    - git:5.11.1
+    - configuration-as-code:2160.v83dd55ee0c65
 
   # If set to false, Jenkins will download the minimum required version of all dependencies.
   # -- Download the minimum required version or latest version of all dependencies
@@ -549,22 +548,26 @@ controller:
         tokenGenerationOnCreationEnabled: false
         usageStatisticsEnabled: true
 
-    # Ignored if securityRealm is defined in controller.JCasC.configScripts
+    # Ignored if securityRealm is defined in controller.JCasC.configScripts.
+    # When unset and defaultConfig is true, the chart uses a local realm with the admin user:
+    #  local:
+    #    allowsSignup: false
+    #    enableCaptcha: false
+    #    users:
+    #    - id: "${chart-admin-username}"
+    #      name: "Jenkins Admin"
+    #      password: "${chart-admin-password}"
+    # Set it to an empty string to leave the securityRealm out of the default config.
     # -- Jenkins Config as Code Security Realm-section
-    securityRealm: |-
-      local:
-        allowsSignup: false
-        enableCaptcha: false
-        users:
-        - id: "${chart-admin-username}"
-          name: "Jenkins Admin"
-          password: "${chart-admin-password}"
+    securityRealm:
 
-    # Ignored if authorizationStrategy is defined in controller.JCasC.configScripts
+    # Ignored if authorizationStrategy is defined in controller.JCasC.configScripts.
+    # When unset and defaultConfig is true, the chart uses:
+    #  loggedInUsersCanDoAnything:
+    #    allowAnonymousRead: false
+    # Set it to an empty string to leave the authorizationStrategy out of the default config.
     # -- Jenkins Config as Code Authorization Strategy-section
-    authorizationStrategy: |-
-      loggedInUsersCanDoAnything:
-        allowAnonymousRead: false
+    authorizationStrategy:
 
     # -- Annotations for the JCasC ConfigMap
     configMapAnnotations: {}
@@ -590,7 +593,7 @@ controller:
         # -- Repository of the image that triggers the reload
         repository: kiwigrid/k8s-sidecar
         # -- Tag for the image that triggers the reload
-        tag: 2.14.3
+        tag: 2.18.0
       imagePullPolicy: IfNotPresent
       # -- Port for sidecar health probes
       healthPort: 8060
@@ -639,12 +642,6 @@ controller:
       #   - name: REQ_TIMEOUT
       #     value: "30"
 
-      # SSH port value can be set to any unused TCP port. The default, 1044, is a non-standard SSH port that has been chosen at random.
-      # This is only used to reload JCasC config from the sidecar container running in the Jenkins controller pod.
-      # This TCP port will not be open in the pod (unless you specifically configure this), so Jenkins will not be
-      # accessible via SSH from outside the pod. Note if you use non-root pod privileges (runAsUser & fsGroup),
-      # this must be > 1024:
-      sshTcpPort: 1044
       # folder in the pod that should hold the collected dashboards:
       folder: "/var/jenkins_home/casc_configs"
 
@@ -811,15 +808,15 @@ controller:
     #   hosts:
     #     - jenkins-external.example.com
 
-  # If you're running on GKE and need to configure a backendconfig
-  # to finish ingress setup, use the following values.
+  # If you're running on GKE and need to configure a backendconfig to finish ingress setup, use the following values,
+  # and set controller.serviceAnnotations."cloud.google.com/backend-config" to '{"default": "<backendconfig name>"}'.
   # Docs: https://cloud.google.com/kubernetes-engine/docs/concepts/backendconfig
   backendconfig:
     # -- Enables backendconfig
     enabled: false
     # -- backendconfig API version
-    apiVersion: "extensions/v1beta1"
-    # -- backendconfig name
+    apiVersion: "cloud.google.com/v1"
+    # -- backendconfig name, the name of the controller Service when empty
     name:
     # -- backendconfig labels
     labels: {}
@@ -851,7 +848,7 @@ controller:
     #   namespace: envoy-gateway-system
     # Reuse ingress host information if true; set to false to manage hostnames below
     reuseIngressConfiguration: false
-    # Hostnames to use for the http route, only used if reuseIngressConfiguration is false.
+    # -- Hostnames to use for the http route, only used if reuseIngressConfiguration is false. They can use templates, such as `{{ .Release.Name }}`.
     hostnames: []
     # Extra HTTPRoute rules that will be appended before the default backend
     extraRules: []
@@ -910,9 +907,8 @@ controller:
 
   googlePodMonitor:
     # If enabled, It creates Google Managed Prometheus scraping config
+    # The PodMonitoring is created in the Jenkins namespace, because it only scrapes pods in its own namespace
     enabled: false
-    # Set a custom namespace where to deploy PodMonitoring resource
-    # serviceMonitorNamespace: ""
     scrapeInterval: 60s
     # This is the default endpoint used by the prometheus plugin
     scrapeEndpoint: /prometheus
@@ -1019,6 +1015,8 @@ agent:
   agentInjection: false
   # -- Connect to the Kubernetes API through the proxy configured in Jenkins (Manage Jenkins > System > HTTP Proxy). This flag corresponds to the "Use Jenkins Proxy" flag in kubernetes plugin UI
   useJenkinsProxy: false
+  # -- Switch `container` steps (on Linux nodes) to use an active listener over the Remoting channel instead of WebSocket exec via the Kubernetes API server. This flag corresponds to the "Use active containers" flag in kubernetes plugin UI
+  activeContainers: true
   # -- The connection timeout in seconds for connections to Kubernetes API. The minimum value is 5
   kubernetesConnectTimeout: 5
   # -- The read timeout in seconds for connections to Kubernetes API. The minimum value is 15
@@ -1041,7 +1039,7 @@ agent:
     # -- Repository to pull the agent jnlp image from
     repository: "jenkins/inbound-agent"
     # -- Tag of the image to pull
-    tag: "3395.v6e5377b_0fb_3c-5-jdk25"
+    tag: "3398.v6017b_7079644-1-jdk25"
   # -- Configure working directory for default agent
   workingDir: "/home/jenkins/agent"
   nodeUsageMode: "NORMAL"
@@ -1234,7 +1232,7 @@ agent:
   # -- Annotations to apply to the pod
   annotations: {}
 
-  # Containers specified here are added to all agents. Set key empty to remove container from additional agents.
+  # Containers specified here are added to all agents. Set key empty to remove container from additional agents. A container without resources uses those of the agent it is added to; a missing limits or requests map stays empty.
   # -- Add additional containers to the agents
   additionalContainers: []
   #  - sideContainerName: dind
@@ -1305,10 +1303,11 @@ additionalAgents: {}
 
 # Here you can add additional clouds
 # They inherit all values from the default cloud (including the main agent), so
-# you only need to specify values which differ. If you want to override
-# default additionalAgents with the additionalClouds.additionalAgents set
-# additionalAgentsOverride to `true`.
-# To override inherited cloud traits, set controller.cloudTraits for that cloud (use [] to clear them).
+# you only need to specify values which differ, including false, 0, "" or [] (for example
+# agent.websocket: false). If you want to override default additionalAgents with the
+# additionalClouds.additionalAgents set additionalAgentsOverride to `true`.
+# To override inherited cloud traits, set controller.cloudTraits for that cloud (any empty value, such as [] or null, clears them).
+# To override the inherited server certificate, set kubernetesServerCertificate for that cloud (any empty value, such as "" or null, clears it). An empty value other than [] where a whole section or list is inherited, such as agent.nodeSelector: false, keeps it.
 additionalClouds: {}
 #  remote-cloud-1:
 #    kubernetesURL: https://api.remote-cloud.com
@@ -1386,9 +1385,9 @@ networkPolicy:
   internalAgents:
     # -- Allow internal agents (from the same cluster) to connect to controller. Agent pods will be filtered based on PodLabels
     allowed: true
-    # -- A map of labels (keys/values) that agent pods must have to be able to connect to controller
+    # -- A map of labels (keys/values) that agent pods must have to be able to connect to controller. Quote values such as `010`, `1.10` or `yes`
     podLabels: {}
-    # -- A map of labels (keys/values) that agents namespaces must have to be able to connect to controller
+    # -- A map of labels (keys/values) that agents namespaces must have to be able to connect to controller. Quote values such as `010`, `1.10` or `yes`
     namespaceLabels:
       {}
       # project: myproject
