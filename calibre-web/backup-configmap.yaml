@@ -10,7 +10,8 @@ data:
   run.sh: |
     #!/bin/sh
     # backup: consistent sqlite dumps, then restic of the library and those dumps.
-    #          forget 7 daily / 4 weekly / 12 monthly, then prune.
+    #          forget 5 daily / 2 weekly / 3 monthly, then prune.
+    #          fails if the repository is missing.
     # check:   restic check of one 1/20 slice, rotating with the ISO week.
     # watch:   fail when the newest snapshot is older than 36h.
     set -eu
@@ -83,19 +84,19 @@ data:
       cat /tmp/run.log
     }
 
-    ensure_repo() {
-      if restic cat config >/tmp/run.log 2>&1; then
-        return 0
-      fi
-      cat /tmp/run.log >&2
-      if grep -qi 'wrong password' /tmp/run.log; then
-        fail "restic password was rejected"
-      fi
-      if ! restic init >/tmp/run.log 2>&1; then
-        cat /tmp/run.log >&2
-        fail "restic init failed"
-      fi
-      echo "initialized restic repository"
+    require_repo() {
+      code=0
+      restic cat config --no-lock >/tmp/run.log 2>&1 || code=$?
+      case "$code" in
+        0) ;;
+        10) fail "restic repository is missing. If it was deleted, recover the old S3 object versions within 30 days" ;;
+        12) fail "restic password was rejected" ;;
+        *) fail "could not open the restic repository" ;;
+      esac
+    }
+
+    clear_stale_locks() {
+      run restic unlock
     }
 
     case "$mode" in
@@ -126,15 +127,18 @@ data:
           fi
           exclude_args="$exclude_args --exclude ${db} --exclude ${db}-wal --exclude ${db}-shm --exclude ${db}-journal"
         done
-        ensure_repo
+        require_repo
+        clear_stale_locks
         # Paths and exclude flags have no spaces. Live sqlite files stay out of the snapshot.
         # shellcheck disable=SC2086
         run restic backup --one-file-system --host "$BACKUP_NAME" --tag "$BACKUP_NAME" \
           $exclude_args $BACKUP_PATHS
         run restic forget --host "$BACKUP_NAME" --tag "$BACKUP_NAME" \
-          --keep-daily 7 --keep-weekly 4 --keep-monthly 12 --prune
+          --keep-daily 5 --keep-weekly 2 --keep-monthly 3 --prune
         ;;
       check)
+        require_repo
+        clear_stale_locks
         week=$(date -u +%V)
         week=${week#0}
         part=$(((week - 1) % 20 + 1))

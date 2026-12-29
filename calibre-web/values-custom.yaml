@@ -80,15 +80,10 @@ ingress:
         paths:
           - path: /
             pathType: Prefix
-      # - host: books.chaewon.io
-      #   paths:
-      #     - path: /
-      #       pathType: Prefix
     tls:
       - secretName: home-chaewon-io-wildcard
         hosts:
           - books.home.chaewon.io
-          # - books.chaewon.io
 
 persistence:
   config:

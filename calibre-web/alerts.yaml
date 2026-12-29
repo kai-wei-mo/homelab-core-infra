@@ -12,24 +12,15 @@ spec:
     - name: calibre-web-backup
       rules:
         - alert: CalibreWebBackupStale
+          # absent() covers both a missing CronJob and one that has never succeeded.
           expr: |
-            absent(kube_cronjob_info{namespace="calibre-web", cronjob="calibre-web-backup"})
-            or
             (
               time() - max by (namespace, cronjob) (
                 kube_cronjob_status_last_successful_time{namespace="calibre-web", cronjob="calibre-web-backup"}
               )
             ) > 36 * 3600
             or
-            (
-              max by (namespace, cronjob) (
-                kube_cronjob_info{namespace="calibre-web", cronjob="calibre-web-backup"}
-              )
-                unless on (namespace, cronjob)
-              max by (namespace, cronjob) (
-                kube_cronjob_status_last_successful_time{namespace="calibre-web", cronjob="calibre-web-backup"}
-              )
-            )
+            absent(kube_cronjob_status_last_successful_time{namespace="calibre-web", cronjob="calibre-web-backup"})
           for: 30m
           labels:
             severity: high
@@ -38,24 +29,15 @@ spec:
             description: "No successful `{{ $labels.cronjob }}` job in over `36h` (namespace `{{ $labels.namespace }}`). Or cronjob is missing, stuck, suspended."
 
         - alert: CalibreWebBackupCheckStale
+          # absent() covers both a missing CronJob and one that has never succeeded.
           expr: |
-            absent(kube_cronjob_info{namespace="calibre-web", cronjob="calibre-web-backup-check"})
-            or
             (
               time() - max by (namespace, cronjob) (
                 kube_cronjob_status_last_successful_time{namespace="calibre-web", cronjob="calibre-web-backup-check"}
               )
             ) > 8 * 24 * 3600
             or
-            (
-              max by (namespace, cronjob) (
-                kube_cronjob_info{namespace="calibre-web", cronjob="calibre-web-backup-check"}
-              )
-                unless on (namespace, cronjob)
-              max by (namespace, cronjob) (
-                kube_cronjob_status_last_successful_time{namespace="calibre-web", cronjob="calibre-web-backup-check"}
-              )
-            )
+            absent(kube_cronjob_status_last_successful_time{namespace="calibre-web", cronjob="calibre-web-backup-check"})
           for: 1h
           labels:
             severity: medium
