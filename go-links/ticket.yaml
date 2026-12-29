@@ -1,0 +1,26 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: ticket
+spec:
+  redirectRegex:
+    regex: "^https?://[^/]+/(.*)$"
+    replacement: "https://plane.home.chaewon.io/homelab/browse/${1}"
+    permanent: false
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: ticket
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: Host(`ticket`) || Host(`tickets`) || Host(`ticket.go.chaewon.io`) || Host(`tickets.go.chaewon.io`)
+      kind: Rule
+      middlewares:
+        - name: ticket
+      # required by Traefik, but never reached bc middleware redirects
+      services:
+        - kind: TraefikService
+          name: noop@internal

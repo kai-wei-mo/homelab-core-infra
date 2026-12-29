@@ -1,0 +1,82 @@
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: go-same-name
+spec:
+  redirectRegex:
+    regex: "(?i)^https?://[^/]+/(grafana|immich|immich-private|jellyfin|argocd|plane|milan|rome|shanghai|beijing)/?$"
+    replacement: "https://${1}.home.chaewon.io/"
+    permanent: false
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: go-grafana
+spec:
+  redirectRegex:
+    regex: "(?i)^https?://[^/]+/(graf)/?$"
+    replacement: "https://grafana.home.chaewon.io/"
+    permanent: false
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: go-immich-private
+spec:
+  redirectRegex:
+    regex: "(?i)^https?://[^/]+/(immichprivate)/?$"
+    replacement: "https://immich-private.home.chaewon.io/"
+    permanent: false
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: go-argocd
+spec:
+  redirectRegex:
+    regex: "(?i)^https?://[^/]+/(argo)/?$"
+    replacement: "https://argocd.home.chaewon.io/"
+    permanent: false
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: go-plane
+spec:
+  redirectRegex:
+    regex: "(?i)^https?://[^/]+/(ticket|tickets|jira)/?$"
+    replacement: "https://plane.home.chaewon.io/"
+    permanent: false
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: go-calibre-web
+spec:
+  redirectRegex:
+    regex: "(?i)^https?://[^/]+/(calibre|calibre-web|calibreweb|book|books)/?$"
+    replacement: "https://books.home.chaewon.io/"
+    permanent: false
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: go
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: Host(`go`) || Host(`go.go.chaewon.io`)
+      kind: Rule
+      middlewares:
+        - name: go-same-name
+        - name: go-grafana
+        - name: go-immich-private
+        - name: go-argocd
+        - name: go-plane
+        - name: go-calibre-web
+      # unknown names end up here and get empty 418
+      services:
+        - kind: TraefikService
+          name: noop@internal
