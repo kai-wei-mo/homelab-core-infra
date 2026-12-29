@@ -10,6 +10,7 @@ data:
   run.sh: |
     #!/bin/sh
     # backup: restic backup, then forget 7 daily / 4 weekly / 12 monthly, then prune.
+    #          fails if the repository is missing, or if the newest Immich database dump is over 36h old.
     # check:   restic check of one 1/20 slice, rotating with the ISO week.
     # watch:   fail when the newest snapshot is older than 36h.
     # Immich's own database dump lands at 02:00 UTC; the backup CronJob is 04:15 UTC.
@@ -73,19 +74,30 @@ data:
       cat /tmp/run.log
     }
 
-    ensure_repo() {
-      if restic cat config >/tmp/run.log 2>&1; then
-        return 0
+    require_repo() {
+      code=0
+      restic cat config --no-lock >/tmp/run.log 2>&1 || code=$?
+      case "$code" in
+        0) ;;
+        10) fail "restic repository is missing. If it was deleted, recover the old S3 object versions within 30 days" ;;
+        12) fail "restic password was rejected" ;;
+        *) fail "could not open the restic repository" ;;
+      esac
+    }
+
+    clear_stale_locks() {
+      run restic unlock
+    }
+
+    # Immich writes to .sql.gz.tmp and renames when the dump is complete.
+    require_fresh_db_dump() {
+      if [ ! -d "$DB_DUMP_DIR" ]; then
+        fail "database dump folder ${DB_DUMP_DIR} is missing"
       fi
-      cat /tmp/run.log >&2
-      if grep -qi 'wrong password' /tmp/run.log; then
-        fail "restic password was rejected"
+      fresh=$(find "$DB_DUMP_DIR" -maxdepth 1 -type f -name 'immich-db-backup-*.sql.gz' -size +0 -mmin -2160)
+      if [ -z "$fresh" ]; then
+        fail "no Immich database dump newer than 36h in ${DB_DUMP_DIR}. Files were backed up, old snapshots were not pruned"
       fi
-      if ! restic init >/tmp/run.log 2>&1; then
-        cat /tmp/run.log >&2
-        fail "restic init failed"
-      fi
-      echo "initialized restic repository"
     }
 
     # Parse restic snapshot RFC3339 timestamps with busybox date.
@@ -99,14 +111,20 @@ data:
     case "$mode" in
       backup)
         : "${BACKUP_PATHS:?BACKUP_PATHS is required}"
-        ensure_repo
+        : "${DB_DUMP_DIR:?DB_DUMP_DIR is required}"
+        require_repo
+        clear_stale_locks
         # Word-splitting on BACKUP_PATHS is intentional. Paths have no spaces.
         # shellcheck disable=SC2086
         run restic backup --one-file-system --host "$BACKUP_NAME" --tag "$BACKUP_NAME" $BACKUP_PATHS
+        # After the backup so files are still saved, before forget so old dumps are kept.
+        require_fresh_db_dump
         run restic forget --host "$BACKUP_NAME" --tag "$BACKUP_NAME" \
           --keep-daily 7 --keep-weekly 4 --keep-monthly 12 --prune
         ;;
       check)
+        require_repo
+        clear_stale_locks
         week=$(date -u +%V)
         week=${week#0}
         part=$(((week - 1) % 20 + 1))

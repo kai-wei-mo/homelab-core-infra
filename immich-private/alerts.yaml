@@ -12,24 +12,15 @@ spec:
     - name: immich-private-backup
       rules:
         - alert: ImmichPrivateBackupStale
+          # absent() covers both a missing CronJob and one that has never succeeded.
           expr: |
-            absent(kube_cronjob_info{namespace="immich-private", cronjob="immich-private-backup"})
-            or
             (
               time() - max by (namespace, cronjob) (
                 kube_cronjob_status_last_successful_time{namespace="immich-private", cronjob="immich-private-backup"}
               )
             ) > 36 * 3600
             or
-            (
-              max by (namespace, cronjob) (
-                kube_cronjob_info{namespace="immich-private", cronjob="immich-private-backup"}
-              )
-                unless on (namespace, cronjob)
-              max by (namespace, cronjob) (
-                kube_cronjob_status_last_successful_time{namespace="immich-private", cronjob="immich-private-backup"}
-              )
-            )
+            absent(kube_cronjob_status_last_successful_time{namespace="immich-private", cronjob="immich-private-backup"})
           for: 30m
           labels:
             severity: high
@@ -38,39 +29,18 @@ spec:
             description: "No successful `{{ $labels.cronjob }}` job in over `36h` (namespace `{{ $labels.namespace }}`). Or cronjob is missing, stuck, suspended."
 
         - alert: ImmichPrivateBackupCheckStale
+          # absent() covers both a missing CronJob and one that has never succeeded.
           expr: |
-            absent(kube_cronjob_info{namespace="immich-private", cronjob="immich-private-backup-check"})
-            or
             (
               time() - max by (namespace, cronjob) (
                 kube_cronjob_status_last_successful_time{namespace="immich-private", cronjob="immich-private-backup-check"}
               )
             ) > 8 * 24 * 3600
             or
-            (
-              max by (namespace, cronjob) (
-                kube_cronjob_info{namespace="immich-private", cronjob="immich-private-backup-check"}
-              )
-                unless on (namespace, cronjob)
-              max by (namespace, cronjob) (
-                kube_cronjob_status_last_successful_time{namespace="immich-private", cronjob="immich-private-backup-check"}
-              )
-            )
+            absent(kube_cronjob_status_last_successful_time{namespace="immich-private", cronjob="immich-private-backup-check"})
           for: 1h
           labels:
             severity: medium
           annotations:
             summary: "`immich-private` `restic` integrity check has not succeeded recently"
             description: "No successful `{{ $labels.cronjob }}` job in over `8 days` (namespace `{{ $labels.namespace }}`). Or cronjob is missing, stuck, suspended."
-
-#        - alert: ImmichPrivateDatabaseBackupStale
-#          expr: |
-#            absent(barman_cloud_cloudnative_pg_io_last_available_backup_timestamp{namespace="immich-private"})
-#            or
-#            (time() - max by (namespace) (barman_cloud_cloudnative_pg_io_last_available_backup_timestamp{namespace="immich-private"})) > 36 * 3600
-#          for: 30m
-#          labels:
-#            severity: high
-#          annotations:
-#            summary: "`immich-private` CloudNativePG cluster `immich-private-database` has no recent backup"
-#            description: "No CloudNativePG base backup in over `36h`, or the cluster has no backup configured. Immich's own nightly dump in the library is still covered by restic."

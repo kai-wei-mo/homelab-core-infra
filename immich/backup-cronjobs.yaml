@@ -53,6 +53,8 @@ spec:
                   value: immich
                 - name: BACKUP_PATHS
                   value: /var/lib/immich
+                - name: DB_DUMP_DIR
+                  value: /var/lib/immich/backups
                 - name: HOME
                   value: /tmp
                 - name: RESTIC_REPOSITORY

@@ -55,6 +55,8 @@ spec:
                   value: immich-private
                 - name: BACKUP_PATHS
                   value: /var/lib/immich2 /mnt/seagate/immich2
+                - name: DB_DUMP_DIR
+                  value: /var/lib/immich2/backups
                 - name: HOME
                   value: /tmp
                 - name: RESTIC_REPOSITORY
