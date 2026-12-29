@@ -1,6 +1,4 @@
-# Admin nginx 301s /god-mode → http://host:3000/god-mode/. Nothing in this
-# homelab listens on 3000 (Traefik/Tailscale are 80/443 only). 302 on the
-# exact path so browsers are not stuck on a cached :3000 Location.
+# Admin nginx 301s /god-mode to :3000; 302 here so browsers are not stuck on that Location.
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:

@@ -1,0 +1,147 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: plane-backup
+  namespace: plane
+spec:
+  schedule: "0 11 * * *"
+  timeZone: Etc/UTC
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 21600
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 7200
+      template:
+        spec:
+          restartPolicy: Never
+          serviceAccountName: plane-backup
+          automountServiceAccountToken: false
+          enableServiceLinks: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            fsGroup: 65532
+            seccompProfile:
+              type: RuntimeDefault
+          # An init container, so a failed dump stops the run before anything is
+          # uploaded.
+          initContainers:
+            - name: dump
+              # Keep on the same major version as plane-pgdb: pg_dump refuses to
+              # dump a newer server.
+              image: docker.io/library/postgres:15.7-alpine@sha256:468d34fefd6338031787c7b8e94078975b3aaf4d66c7ead25c39cd3ba46a15c6
+              command: ["sh", "-euc"]
+              args:
+                - |
+                  pg_dump --format=custom --no-owner --no-privileges --file=/work/plane.dump
+                  pg_restore --file=/dev/null /work/plane.dump
+                  ls -lh /work/plane.dump
+              env:
+                - name: PGHOST
+                  value: plane-pgdb
+                - name: PGDATABASE
+                  valueFrom:
+                    secretKeyRef:
+                      name: plane-pgdb-secrets
+                      key: POSTGRES_DB
+                - name: PGUSER
+                  valueFrom:
+                    secretKeyRef:
+                      name: plane-pgdb-secrets
+                      key: POSTGRES_USER
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: plane-pgdb-secrets
+                      key: POSTGRES_PASSWORD
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+                limits:
+                  memory: 256Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              volumeMounts:
+                - name: work
+                  mountPath: /work
+          containers:
+            - name: upload
+              image: docker.io/rclone/rclone:1.76.1@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134
+              command: ["sh", "-euc"]
+              # The dump goes last, so every file it refers to is already in the
+              # bucket. "copy" never deletes, so files removed in Plane remain
+              # available to older dumps.
+              args:
+                - |
+                  rclone copy "plane:$UPLOADS_BUCKET" "backup:$BACKUP_BUCKET/uploads" --stats-one-line -v
+                  rclone copyto /work/plane.dump "backup:$BACKUP_BUCKET/postgres/plane.dump" --ignore-times --stats-one-line -v
+              env:
+                - name: BACKUP_BUCKET
+                  value: kwm-plane-backup
+                - name: UPLOADS_BUCKET
+                  valueFrom:
+                    secretKeyRef:
+                      name: plane-doc-store-secrets
+                      key: AWS_S3_BUCKET_NAME
+                - name: RCLONE_CONFIG
+                  value: /work/rclone.conf
+                - name: RCLONE_CONFIG_BACKUP_TYPE
+                  value: s3
+                - name: RCLONE_CONFIG_BACKUP_PROVIDER
+                  value: AWS
+                - name: RCLONE_CONFIG_BACKUP_REGION
+                  value: us-east-1
+                - name: RCLONE_CONFIG_BACKUP_NO_CHECK_BUCKET
+                  value: "true"
+                - name: RCLONE_CONFIG_BACKUP_ACCESS_KEY_ID
+                  valueFrom:
+                    secretKeyRef:
+                      name: plane-backup-secrets
+                      key: AWS_ACCESS_KEY_ID
+                - name: RCLONE_CONFIG_BACKUP_SECRET_ACCESS_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: plane-backup-secrets
+                      key: AWS_SECRET_ACCESS_KEY
+                - name: RCLONE_CONFIG_PLANE_TYPE
+                  value: s3
+                - name: RCLONE_CONFIG_PLANE_PROVIDER
+                  value: Minio
+                - name: RCLONE_CONFIG_PLANE_ENDPOINT
+                  value: http://plane-minio:9000
+                - name: RCLONE_CONFIG_PLANE_ACCESS_KEY_ID
+                  valueFrom:
+                    secretKeyRef:
+                      name: plane-doc-store-secrets
+                      key: AWS_ACCESS_KEY_ID
+                - name: RCLONE_CONFIG_PLANE_SECRET_ACCESS_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: plane-doc-store-secrets
+                      key: AWS_SECRET_ACCESS_KEY
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+                limits:
+                  memory: 256Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              volumeMounts:
+                - name: work
+                  mountPath: /work
+          volumes:
+            - name: work
+              emptyDir:
+                sizeLimit: 5Gi

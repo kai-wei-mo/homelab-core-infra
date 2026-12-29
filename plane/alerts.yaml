@@ -1,0 +1,26 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: plane
+  namespace: plane
+  labels:
+    release: prometheus
+spec:
+  groups:
+    - name: plane-backup
+      rules:
+        - alert: PlaneBackupOverdue
+          expr: |
+            (
+              time() - max by (namespace, cronjob) (
+                kube_cronjob_status_last_successful_time{namespace="plane", cronjob="plane-backup"}
+              )
+            ) > 26 * 3600
+            or
+            absent(kube_cronjob_status_last_successful_time{namespace="plane", cronjob="plane-backup"})
+          for: 1h
+          labels:
+            severity: high
+          annotations:
+            summary: "Plane has no recent backup"
+            description: "No successful `{{ $labels.cronjob }}` run in over `27h`, or no success on record. Check `kubectl -n {{ $labels.namespace }} get cronjob,jobs,pods`."

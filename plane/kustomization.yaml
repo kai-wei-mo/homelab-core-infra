@@ -4,9 +4,13 @@ kind: Kustomization
 namespace: plane
 
 resources:
+  - alerts.yaml
+  - backup-cronjob.yaml
+  - backup-serviceaccount.yaml
   - caddy.yaml
   - install.yaml
   - sealed-plane-app-secrets.yaml
+  - sealed-plane-backup-secrets.yaml
   - sealed-plane-doc-store-secrets.yaml
   - sealed-plane-live-secrets.yaml
   - sealed-plane-pgdb-secrets.yaml
@@ -25,9 +29,6 @@ images:
   - name: artifacts.plane.so/makeplane/plane-backend
     newTag: v1.5.0@sha256:386f659e0e43c9cb29050fb71439f04f40c5c7e1d93cca2c810bc7e2b1134daf
 
-# Chart PathPrefix routes send /god-mode to admin nginx, which 301s to :3000.
-# Insert a 302 trailing-slash middleware ahead of the service (regex is exact
-# path only, so /god-mode/ is unchanged).
 patches:
   - path: patch-web-url.yaml
   - path: patch-caddy.yaml
