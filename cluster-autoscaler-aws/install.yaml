@@ -7,7 +7,7 @@ metadata:
     app.kubernetes.io/instance: "cluster-autoscaler-aws"
     app.kubernetes.io/name: "aws-cluster-autoscaler"
     app.kubernetes.io/managed-by: "Helm"
-    helm.sh/chart: "cluster-autoscaler-9.51.0"
+    helm.sh/chart: "cluster-autoscaler-9.61.0"
   name: cluster-autoscaler-aws
   namespace: cluster-autoscaler-aws
 spec:
@@ -25,7 +25,7 @@ metadata:
     app.kubernetes.io/instance: "cluster-autoscaler-aws"
     app.kubernetes.io/name: "aws-cluster-autoscaler"
     app.kubernetes.io/managed-by: "Helm"
-    helm.sh/chart: "cluster-autoscaler-9.51.0"
+    helm.sh/chart: "cluster-autoscaler-9.61.0"
   name: cluster-autoscaler-aws
   namespace: cluster-autoscaler-aws
 automountServiceAccountToken: true
@@ -38,7 +38,7 @@ metadata:
     app.kubernetes.io/instance: "cluster-autoscaler-aws"
     app.kubernetes.io/name: "aws-cluster-autoscaler"
     app.kubernetes.io/managed-by: "Helm"
-    helm.sh/chart: "cluster-autoscaler-9.51.0"
+    helm.sh/chart: "cluster-autoscaler-9.61.0"
   name: cluster-autoscaler-aws
 rules:
   - apiGroups:
@@ -77,10 +77,29 @@ rules:
     verbs:
     - watch
     - list
-    - create
-    - delete
     - get
     - update
+  - apiGroups:
+      - ""
+    resources:
+      - podtemplates
+    verbs:
+    - get
+    - list
+    - watch
+    - create
+    - update
+    - patch
+  - apiGroups:
+    - resource.k8s.io
+    resources:
+      - resourceslices
+      - deviceclasses
+      - resourceclaims
+    verbs:
+      - watch
+      - list
+      - get
   - apiGroups:
     - ""
     resources:
@@ -133,6 +152,7 @@ rules:
     - apps
     resources:
     - daemonsets
+    - deployments
     - replicasets
     - statefulsets
     verbs:
@@ -174,6 +194,34 @@ rules:
     verbs:
     - get
     - update
+  - apiGroups:
+    - autoscaling.x-k8s.io
+    resources:
+    - provisioningrequests
+    - provisioningrequests/status
+    verbs:
+    - get
+    - list
+    - watch
+    - update
+    - patch
+  - apiGroups:
+    - autoscaling.x-k8s.io
+    resources:
+    - capacitybuffers
+    - capacityquotas
+    verbs:
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - autoscaling.x-k8s.io
+    resources:
+    - capacityquotas/status
+    - capacitybuffers/status
+    verbs:
+    - update
+    - patch
 ---
 # Source: cluster-autoscaler/templates/clusterrolebinding.yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -183,7 +231,7 @@ metadata:
     app.kubernetes.io/instance: "cluster-autoscaler-aws"
     app.kubernetes.io/name: "aws-cluster-autoscaler"
     app.kubernetes.io/managed-by: "Helm"
-    helm.sh/chart: "cluster-autoscaler-9.51.0"
+    helm.sh/chart: "cluster-autoscaler-9.61.0"
   name: cluster-autoscaler-aws
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -202,7 +250,7 @@ metadata:
     app.kubernetes.io/instance: "cluster-autoscaler-aws"
     app.kubernetes.io/name: "aws-cluster-autoscaler"
     app.kubernetes.io/managed-by: "Helm"
-    helm.sh/chart: "cluster-autoscaler-9.51.0"
+    helm.sh/chart: "cluster-autoscaler-9.61.0"
   name: cluster-autoscaler-aws
   namespace: cluster-autoscaler-aws
 rules:
@@ -231,7 +279,7 @@ metadata:
     app.kubernetes.io/instance: "cluster-autoscaler-aws"
     app.kubernetes.io/name: "aws-cluster-autoscaler"
     app.kubernetes.io/managed-by: "Helm"
-    helm.sh/chart: "cluster-autoscaler-9.51.0"
+    helm.sh/chart: "cluster-autoscaler-9.61.0"
   name: cluster-autoscaler-aws
   namespace: cluster-autoscaler-aws
 roleRef:
@@ -251,7 +299,7 @@ metadata:
     app.kubernetes.io/instance: "cluster-autoscaler-aws"
     app.kubernetes.io/name: "aws-cluster-autoscaler"
     app.kubernetes.io/managed-by: "Helm"
-    helm.sh/chart: "cluster-autoscaler-9.51.0"
+    helm.sh/chart: "cluster-autoscaler-9.61.0"
   name: cluster-autoscaler-aws
   namespace: cluster-autoscaler-aws
 spec:
@@ -275,7 +323,7 @@ metadata:
     app.kubernetes.io/instance: "cluster-autoscaler-aws"
     app.kubernetes.io/name: "aws-cluster-autoscaler"
     app.kubernetes.io/managed-by: "Helm"
-    helm.sh/chart: "cluster-autoscaler-9.51.0"
+    helm.sh/chart: "cluster-autoscaler-9.61.0"
   name: cluster-autoscaler-aws
   namespace: cluster-autoscaler-aws
 spec:
