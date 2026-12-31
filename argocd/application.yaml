@@ -9,8 +9,6 @@ spec:
     repoURL: https://github.com/kai-wei-mo/homelab-core-infra.git
     targetRevision: main
     path: argocd/applications
-    directory:
-      recurse: false
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd
