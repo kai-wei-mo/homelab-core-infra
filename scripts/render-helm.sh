@@ -44,7 +44,6 @@ HELM_APPS=(
   mcp-kubernetes
   minio
   node-exporter
-  plex
   plane
   policy-reporter
   prometheus

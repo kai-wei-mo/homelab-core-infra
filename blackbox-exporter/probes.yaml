@@ -28,8 +28,6 @@ spec:
         - https://jellyfin.home.chaewon.io/
         - https://jellyfin.chaewon.io/
         - https://jenkins.home.chaewon.io/
-        - https://plex.home.chaewon.io/
-        - https://plex.chaewon.io/
         - https://price-watcher.home.chaewon.io/
         - https://grafana.home.chaewon.io/
         - https://alertmanager.home.chaewon.io/

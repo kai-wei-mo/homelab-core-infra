@@ -1,6 +1,6 @@
 # Ingress controllers and DNS
 
-This repo uses **Traefik** for most ingresses (grafana, health, jellyfin, plex, prometheus, price-watcher). Argo CD's ingress is applied by Ansible with no `ingressClassName`; on k3s the default class is usually Traefik, so it's served by the same controller.
+This repo uses **Traefik** for most ingresses (grafana, health, jellyfin, prometheus, price-watcher). Argo CD's ingress is applied by Ansible with no `ingressClassName`; on k3s the default class is usually Traefik, so it's served by the same controller.
 
 ## Hostname scheme
 
@@ -8,8 +8,8 @@ This repo uses **Traefik** for most ingresses (grafana, health, jellyfin, plex, 
   (`*.home` → the k3s node's Tailscale IP, `100.112.46.91`, DNS only / grey cloud)
   resolves everywhere, but the IP is only reachable from devices on the tailnet.
   No local DNS server or `/etc/hosts` entries needed.
-- **`health.chaewon.io`, `immich.chaewon.io`, `jellyfin.chaewon.io`,
-  `plex.chaewon.io` — public.** Reach the cluster through the Cloudflare tunnel
+- **`health.chaewon.io`, `immich.chaewon.io`,
+  `jellyfin.chaewon.io` — public.** Reach the cluster through the Cloudflare tunnel
   (`cloudflare-tunnel-remote`); the ingress has a rule for both the public and
   the `.home.` hostname.
 
