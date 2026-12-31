@@ -18,13 +18,13 @@ spec:
             summary: ARC controller is not being scraped
             description: Prometheus has not scraped a healthy controller pod in github-actions-runner-systems for 5 minutes.
         - alert: ARCListenerDown
-          expr: absent(up{namespace="github-actions-runners",pod=~".*-listener"}) or max(up{namespace="github-actions-runners",pod=~".*-listener"}) == 0
+          expr: absent(up{namespace="github-actions-runner-systems",pod=~".*-listener"}) or max(up{namespace="github-actions-runner-systems",pod=~".*-listener"}) == 0
           for: 5m
           labels:
             severity: low
           annotations:
             summary: ARC scale-set listener is not being scraped
-            description: Prometheus has not scraped a healthy listener pod in github-actions-runners for 5 minutes.
+            description: Prometheus has not scraped a healthy listener pod in github-actions-runner-systems for 5 minutes.
         - alert: ARCFailedEphemeralRunners
           expr: gha_controller_failed_ephemeral_runners > 0
           for: 10m

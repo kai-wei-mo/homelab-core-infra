@@ -5,6 +5,9 @@ metadata:
   labels:
     release: prometheus
 spec:
+  namespaceSelector:
+    matchNames:
+      - github-actions-runner-systems
   selector:
     matchLabels:
       app.kubernetes.io/component: runner-scale-set-listener
