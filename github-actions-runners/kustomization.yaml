@@ -12,6 +12,7 @@ resources:
   - install-finance-statements.yaml
   - install-fx-watchdog.yaml
   - install-kasa-autoscaler.yaml
+  - install-market-exporter.yaml
   - install-phishing.yaml
   - install-roblox-build-a-bakery-minmax.yaml
   - install-terraform.yaml

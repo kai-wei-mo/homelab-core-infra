@@ -21,6 +21,8 @@ additionalReleases:
     githubConfigUrl: https://github.com/kai-wei-mo/fx-watchdog
   - releaseName: kasa-autoscaler
     githubConfigUrl: https://github.com/kai-wei-mo/kasa-autoscaler
+  - releaseName: market-exporter
+    githubConfigUrl: https://github.com/kai-wei-mo/market-exporter
   - releaseName: phishing
     githubConfigUrl: https://github.com/kai-wei-mo/phishing
   - releaseName: roblox-build-a-bakery-minmax
