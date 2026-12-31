@@ -2,6 +2,9 @@ apiVersion: keda.sh/v1alpha1
 kind: ScaledObject
 metadata:
   name: worker
+  annotations:
+    # Polls the controller, which sleeps when idle, so its trigger errors are expected
+    argocd.argoproj.io/ignore-healthcheck: "true"
 spec:
   scaleTargetRef:
     name: worker
