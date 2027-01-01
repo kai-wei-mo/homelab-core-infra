@@ -6,11 +6,11 @@ metadata:
   name: agentgateway
   namespace: agentgateway-system
   labels:
-    helm.sh/chart: agentgateway-v1.8.1
+    helm.sh/chart: agentgateway-v1.9.0
     agentgateway: agentgateway
     app.kubernetes.io/name: agentgateway
     app.kubernetes.io/instance: agentgateway
-    app.kubernetes.io/version: "v1.8.1"
+    app.kubernetes.io/version: "v1.9.0"
     app.kubernetes.io/managed-by: Helm
 ---
 # Source: agentgateway/templates/role.yaml
@@ -95,6 +95,7 @@ rules:
   - referencegrants
   - tcproutes
   - tlsroutes
+  - udproutes
   verbs:
   - get
   - list
@@ -122,6 +123,7 @@ rules:
   - listenersets/status
   - tcproutes/status
   - tlsroutes/status
+  - udproutes/status
   verbs:
   - patch
   - update
@@ -252,11 +254,11 @@ metadata:
   name: agentgateway
   namespace: agentgateway-system
   labels:
-    helm.sh/chart: agentgateway-v1.8.1
+    helm.sh/chart: agentgateway-v1.9.0
     agentgateway: agentgateway
     app.kubernetes.io/name: agentgateway
     app.kubernetes.io/instance: agentgateway
-    app.kubernetes.io/version: "v1.8.1"
+    app.kubernetes.io/version: "v1.9.0"
     app.kubernetes.io/managed-by: Helm
 spec:
   type: ClusterIP
@@ -285,11 +287,11 @@ metadata:
   name: agentgateway
   namespace: agentgateway-system
   labels:
-    helm.sh/chart: agentgateway-v1.8.1
+    helm.sh/chart: agentgateway-v1.9.0
     agentgateway: agentgateway
     app.kubernetes.io/name: agentgateway
     app.kubernetes.io/instance: agentgateway
-    app.kubernetes.io/version: "v1.8.1"
+    app.kubernetes.io/version: "v1.9.0"
     app.kubernetes.io/managed-by: Helm
 spec:
   replicas: 1
@@ -316,12 +318,19 @@ spec:
         app.kubernetes.io/instance: agentgateway
     spec:
       serviceAccountName: agentgateway
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: controller
           securityContext:
             allowPrivilegeEscalation: false
+            privileged: false
             readOnlyRootFilesystem: true
             runAsNonRoot: true
+            seccompProfile:
+              type: RuntimeDefault
             capabilities:
               drop:
               - ALL
@@ -400,11 +409,11 @@ metadata:
   name: agentgateway-proxy
   namespace: agentgateway-system
   labels:
-    helm.sh/chart: agentgateway-v1.8.1
+    helm.sh/chart: agentgateway-v1.9.0
     agentgateway: agentgateway
     app.kubernetes.io/name: agentgateway
     app.kubernetes.io/instance: agentgateway
-    app.kubernetes.io/version: "v1.8.1"
+    app.kubernetes.io/version: "v1.9.0"
     app.kubernetes.io/managed-by: Helm
     release: prometheus
 spec:
@@ -434,11 +443,11 @@ metadata:
   name: agentgateway
   namespace: agentgateway-system
   labels:
-    helm.sh/chart: agentgateway-v1.8.1
+    helm.sh/chart: agentgateway-v1.9.0
     agentgateway: agentgateway
     app.kubernetes.io/name: agentgateway
     app.kubernetes.io/instance: agentgateway
-    app.kubernetes.io/version: "v1.8.1"
+    app.kubernetes.io/version: "v1.9.0"
     app.kubernetes.io/managed-by: Helm
     release: prometheus
 spec:
