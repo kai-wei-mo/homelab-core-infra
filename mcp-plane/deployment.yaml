@@ -29,7 +29,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: mcp-plane
-          image: docker.io/makeplane/plane-mcp-server:v0.3.7@sha256:535b7c250e81eeb078d62f487162b8b86d82c882373dd323137f788db7336d39
+          image: docker.io/makeplane/plane-mcp-server:v4.3.0@sha256:2b68956263bd98cca571de592804cc3638e8c693f592c1036ff648981cc1ffe5
           imagePullPolicy: IfNotPresent
           args:
             - http
