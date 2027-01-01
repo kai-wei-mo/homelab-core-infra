@@ -1,0 +1,199 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: mealie-backup
+  labels:
+    app: mealie-backup
+spec:
+  schedule: "15 13 * * *"  # daily at 13:15 America/Toronto, while fx-watchdog already has the spot node on.
+  timeZone: America/Toronto
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 10800
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 7200  # includes time spent pending while the spot node powers on.
+      template:
+        metadata:
+          labels:
+            app: mealie-backup
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          enableServiceLinks: false
+          nodeSelector:
+            chaewon.io/machine: thinkcentre-m93p
+          tolerations:
+            - key: chaewon.io/capacity-type
+              operator: Equal
+              value: spot
+              effect: NoSchedule
+          securityContext:
+            fsGroup: 911
+            runAsNonRoot: true
+            runAsUser: 911
+            runAsGroup: 911
+            seccompProfile:
+              type: RuntimeDefault
+          initContainers:
+            - name: snapshot-database
+              image: ghcr.io/mealie-recipes/mealie:v3.33.0@sha256:43e341f29ce3929e90ba3492e6f72046793bb18833d81138b0b0149903882392
+              imagePullPolicy: IfNotPresent
+              command:
+                - python
+                - -c
+                - |
+                  import sqlite3
+                  source = sqlite3.connect("file:/data/mealie.db?mode=ro", uri=True)
+                  snapshot = sqlite3.connect("/snapshot/mealie.db")
+                  source.backup(snapshot)
+                  result = snapshot.execute("PRAGMA integrity_check").fetchone()[0]
+                  if result != "ok":
+                      raise SystemExit(f"integrity_check failed: {result}")
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+                limits:
+                  cpu: 500m
+                  memory: 256Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop:
+                    - ALL
+              volumeMounts:
+                - name: data
+                  mountPath: /data
+                  readOnly: true
+                - name: snapshot
+                  mountPath: /snapshot
+          containers:
+            - name: restic
+              image: docker.io/restic/restic:0.19.1@sha256:136600b6ff6843d61d355f7f71f460a166429f35de6fd11b568fece3c9a4d510
+              imagePullPolicy: IfNotPresent
+              command:
+                - /bin/sh
+                - -euc
+                - |
+                  restic unlock
+                  restic backup --host mealie --exclude '/data/mealie.db*' /data /snapshot
+              env:
+                - name: RESTIC_REPOSITORY
+                  value: s3:s3.us-east-1.amazonaws.com/kwm-mealie-backup
+                - name: RESTIC_CACHE_DIR
+                  value: /cache
+              envFrom:
+                - secretRef:
+                    name: mealie-backup
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 256Mi
+                limits:
+                  cpu: "1"
+                  memory: 1Gi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop:
+                    - ALL
+              volumeMounts:
+                - name: data
+                  mountPath: /data
+                  readOnly: true
+                - name: snapshot
+                  mountPath: /snapshot
+                  readOnly: true
+                - name: cache
+                  mountPath: /cache
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: data
+              persistentVolumeClaim:
+                claimName: mealie
+            - name: snapshot
+              emptyDir: {}
+            - name: cache
+              emptyDir: {}
+            - name: tmp
+              emptyDir: {}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: mealie-backup-check
+  labels:
+    app: mealie-backup-check
+spec:
+  schedule: "0 20 * * 0"  # Sundays at 20:00 America/Toronto
+  timeZone: America/Toronto
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 10800
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 7200
+      template:
+        metadata:
+          labels:
+            app: mealie-backup-check
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          enableServiceLinks: false
+          securityContext:
+            fsGroup: 911
+            runAsNonRoot: true
+            runAsUser: 911
+            runAsGroup: 911
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: restic
+              image: docker.io/restic/restic:0.19.1@sha256:136600b6ff6843d61d355f7f71f460a166429f35de6fd11b568fece3c9a4d510
+              imagePullPolicy: IfNotPresent
+              command:
+                - /bin/sh
+                - -euc
+                - |
+                  restic unlock
+                  restic check --read-data
+              env:
+                - name: RESTIC_REPOSITORY
+                  value: s3:s3.us-east-1.amazonaws.com/kwm-mealie-backup
+                - name: RESTIC_CACHE_DIR
+                  value: /cache
+              envFrom:
+                - secretRef:
+                    name: mealie-backup
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 256Mi
+                limits:
+                  cpu: "1"
+                  memory: 1Gi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop:
+                    - ALL
+              volumeMounts:
+                - name: cache
+                  mountPath: /cache
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: cache
+              emptyDir: {}
+            - name: tmp
+              emptyDir: {}

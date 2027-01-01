@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: mealie
+
+resources:
+  - alerts.yaml
+  - backup-cronjobs.yaml
+  - deployment.yaml
+  - ingress.yaml
+  - pvc.yaml
+  - scaling.yaml
+  - sealed-backup-secret.yaml
+  - service.yaml

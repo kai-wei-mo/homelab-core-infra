@@ -1,0 +1,41 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: mealie-backup
+  labels:
+    release: prometheus
+spec:
+  groups:
+    - name: mealie-backup
+      rules:
+        - alert: MealieBackupStale
+          expr: |
+            (
+              time() - max by (namespace, cronjob) (
+                kube_cronjob_status_last_successful_time{namespace="mealie", cronjob="mealie-backup"}
+              )
+            ) > 36 * 3600
+            or
+            absent(kube_cronjob_status_last_successful_time{namespace="mealie", cronjob="mealie-backup"})
+          for: 30m
+          labels:
+            severity: high
+          annotations:
+            summary: "`mealie` backup has not succeeded recently"
+            description: "No successful `{{ $labels.cronjob }}` job in over `36h` (namespace `{{ $labels.namespace }}`). Or cronjob is missing, stuck, suspended."
+
+        - alert: MealieBackupCheckStale
+          expr: |
+            (
+              time() - max by (namespace, cronjob) (
+                kube_cronjob_status_last_successful_time{namespace="mealie", cronjob="mealie-backup-check"}
+              )
+            ) > 8 * 24 * 3600
+            or
+            absent(kube_cronjob_status_last_successful_time{namespace="mealie", cronjob="mealie-backup-check"})
+          for: 1h
+          labels:
+            severity: medium
+          annotations:
+            summary: "`mealie` `restic` integrity check has not succeeded recently"
+            description: "No successful `{{ $labels.cronjob }}` job in over `8 days` (namespace `{{ $labels.namespace }}`). Or cronjob is missing, stuck, suspended."
