@@ -132,6 +132,8 @@ defaultRules:
 
 kube-state-metrics:
   priorityClassName: homelab-high
+  metricLabelsAllowlist:
+    - nodes=[*]
   image:
     tag: v2.17.0
     sha: "sha256:2bbc915567334b13632bf62c0a97084aff72a36e13c4dabd5f2f11c898c5bacd"
